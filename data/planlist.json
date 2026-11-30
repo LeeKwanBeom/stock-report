@@ -106,6 +106,35 @@
                                        "plan":  false
                                    }
                                ]
+                 },
+                 {
+                     "date":  "20261127",
+                     "items":  [
+                                   {
+                                       "name":  "레인보우로보틱스",
+                                       "sector":  "로봇2",
+                                       "amt":  4257,
+                                       "plan":  false
+                                   },
+                                   {
+                                       "name":  "로보티즈",
+                                       "sector":  "로봇2",
+                                       "amt":  3231,
+                                       "plan":  false
+                                   },
+                                   {
+                                       "name":  "클로봇",
+                                       "sector":  "로봇1",
+                                       "amt":  1441,
+                                       "plan":  true
+                                   },
+                                   {
+                                       "name":  "주성엔지니어링",
+                                       "sector":  "반도체소부장",
+                                       "amt":  3358,
+                                       "plan":  false
+                                   }
+                               ]
                  }
              ]
 }
