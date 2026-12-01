@@ -77,7 +77,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 "Pretendard 
 /* 9/13 : 윗변은 폰 상태 표시줄 색(theme-color = --heroA) 한 색으로 시작해 아래로 대각선 그라데이션에 섞임 */
 .hero{color:#fff;background:linear-gradient(180deg,var(--heroA) calc(env(safe-area-inset-top, 0px) + 6px),var(--heroFade) calc(env(safe-area-inset-top, 0px) + 44px)),linear-gradient(135deg,var(--heroA) 0%,var(--heroB) 58%,var(--heroC) 100%);box-shadow:var(--heroShadow)}
 .hero .wrap{padding:calc(14px + env(safe-area-inset-top, 0px)) 18px 18px}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:rgba(0,0,0,.18);margin-bottom:18px}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:rgba(0,0,0,.18);margin-bottom:18px}
 .tabs button{padding:6px 0;border:0;border-radius:9px;background:transparent;color:rgba(255,255,255,.72);font:inherit;font-size:12.5px;cursor:pointer}
 .tabs button.on{background:#fff;color:#7a0c17;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .tabs button:focus-visible{outline:2px solid #fff;outline-offset:1px}
@@ -464,6 +464,55 @@ button.pk-cell.pk-on{background:var(--rose);box-shadow:inset 0 0 0 1.5px var(--w
 .rt-frame{display:block;width:100%;height:640px;border:0;background:transparent}
 .rt-note{margin:10px 0 0;font-size:12px;color:var(--sub);text-align:center}
 .rt-note a{color:var(--wine);font-weight:700}
+/* 12/1 `하락률탭` (사용자 결정 — 승인 시안 세 줄판, 원본 D:\stock docs\하락률탭\시안\drop.css 그대로 · 안 쓰는 두 벌의 줄만 뺌) : 하락률 탭. 접두사 dr- */
+.dr-sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 8px}
+.dr-sum>div{grid-column:span 2;min-width:0}
+.dr-sum>div.dr-w{grid-column:span 3}
+.dr-k{font-size:11.5px;color:var(--sub);white-space:nowrap}
+.dr-v{display:block;font-size:18px;font-weight:800;color:var(--text);line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dr-wt>div+div{border-top:1px solid var(--line2)}
+.dr-wn{width:52px;text-align:right}
+.dr-wt>div{display:flex;align-items:baseline;gap:10px;padding:4px 0;font-size:13px;min-width:0}
+.dr-wt .dr-n{flex:1;min-width:0}
+.dr-up,.dr-up .dr-m{color:var(--up)!important;font-weight:700}
+.dr-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-m{color:var(--sub);white-space:nowrap}
+.dr-h{display:grid;grid-template-columns:92px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:12px;padding:2px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dr-h>span:last-child{text-align:right;color:var(--sub)}
+.dr-hb{display:flex;gap:2px;height:14px}
+.dr-hb i{display:block;height:14px;border-radius:2px;box-sizing:border-box}
+.dr-c0{background:#8c8580}.dr-c1{background:#1baf7a}.dr-c3{border:1px solid #8c8580}
+.dr-h.dr-z{border-top:1px dashed var(--roseDash);margin-top:3px;padding-top:5px}
+.dr-sn{display:block;font-size:11px;min-height:1.5em;color:var(--sub);font-variant-numeric:tabular-nums}
+.dr-sn.dr-on{color:#12865c;font-weight:700}
+:root[data-theme="dark"] .dr-sn.dr-on{color:#4cc79a}
+.dr-sn.dr-ov{color:var(--alert);font-weight:700}
+.dr-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 2px 8px}
+.dr-ctl .rv-grp{margin:0}
+.dr-ctl select,.dr-ctl input{font:inherit;font-size:12px;padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);min-width:0}
+.dr-ctl input{flex:1;width:80px}
+.dr-ctl .rv-grp button{padding:7px 9px}
+.dr-r{padding:6px 0 6px;border-top:1px solid var(--line2);font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--text);cursor:pointer}
+.dr-r:first-child{border-top:0}
+.dr-l1{display:flex;align-items:baseline;gap:6px}
+.dr-l1 .dr-n{flex:0 1 auto;min-width:0;font-weight:700}
+.dr-l1 .dr-res{margin-left:auto;white-space:nowrap;font-size:12px}
+.dr-b{position:relative;display:block;height:11px;border-radius:2px;background:var(--chip)}
+.dr-b i{position:absolute;display:block}
+.dr-b .dr-f{top:0;bottom:0;border-radius:2px;box-sizing:border-box}
+.dr-b .dr-t{top:-3px;bottom:-3px;width:2px;background:var(--up)}
+.dr-b .dr-s{top:-3px;bottom:-3px;width:2px;background:var(--down)}
+.dr-dt{font-size:12px;color:var(--sub);line-height:1.65;padding:6px 0 2px}
+.dr-dt svg{display:block;width:100%;margin:2px 0 4px}
+.dr-dt b{color:var(--text);font-weight:700}
+.dr-dh{font-size:12px;font-weight:700;color:var(--wine);padding:10px 0 4px}
+.dr-lg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11px;color:var(--sub);margin:0 2px 10px}
+.dr-lg i{display:inline-block;margin-right:4px;vertical-align:-1px}
+.dr-more{display:block;width:100%;margin-top:8px;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--wine);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.dr-l3{display:grid;grid-template-columns:74px 90px minmax(0,1fr) 50px;gap:3px;margin-top:4px;font-size:11.5px;color:var(--sub);white-space:nowrap}
+.dr-l3>span:last-child{text-align:right}
+.dr-g{color:var(--text)}
+.dr-up .dr-l3,.dr-up .dr-g{color:var(--up)}
 </style>
 </head>
 <body>
@@ -474,6 +523,7 @@ button.pk-cell.pk-on{background:var(--rose);box-shadow:inset 0 0 0 1.5px var(--w
       <button data-tab="hoga">호가창</button><!-- 11/17 `호가창탭` : 장중 바로 오른쪽 (.tabs 칸 수 repeat 4 · TAB_ORDER) -->
       <button data-tab="rt">실시간</button><!-- 11/23 `실시간탭` : 호가창과 선별 사이 (사용자 "호가창과 선별 사이에 탭 하나") · 회차 3 (사용자 결정 — 배치 예시 승인) : 새 창 링크 → 탭 안 iframe(#rt) · TAB_ORDER · 밀기 안 (.tabs 칸 수 repeat 5) -->
       <!-- 11/12 시계열숨김 (사용자 "시계열 탭 사용 안 함 · 추천대로 숨겨") : 탭 버튼만 뺌. 화면 코드 · JSON 칸(condFlow · condTimes · inqFlow)은 그대로 — 되살리려면 이 버튼 · .tabs 칸 수(repeat 2 → 3) · TAB_ORDER · loadDate 의 renderSeries 호출 네 곳 -->
+      <button data-tab="drop">하락률</button><!-- 12/1 `하락률탭` : 실시간과 선별 사이 (사용자 "실시간과 선별 사이") (.tabs 칸 수 repeat 6 · TAB_ORDER) -->
       <button data-tab="pick">선별</button><!-- 11/16 `선별탭` : 장중과 복기 사이 (.tabs 칸 수 repeat 3 · TAB_ORDER) — 시계열을 되살리면 4 -->
       <button data-tab="review">복기</button>
     </div>
@@ -490,6 +540,7 @@ button.pk-cell.pk-on{background:var(--rose);box-shadow:inset 0 0 0 1.5px var(--w
   <section id="hoga" hidden><div class="empty">불러오는 중</div></section>
   <section id="rt" hidden><iframe class="rt-frame" id="rtFrame" title="호가 금액 실시간" src="about:blank" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe><div class="rt-note">안 보이면 Tailscale 을 켜세요 · <a href="https://node.tail180b94.ts.net/hoga/" target="_blank" rel="noopener">새 창으로 열기 ↗</a></div></section><!-- 11/23 `실시간탭` 회차 3 : 보일 때만 src(테마 붙여) · 다른 탭으로 가면 about:blank(보는 사람 0 → 키움 연결 끊김) -->
   <section id="series" hidden><div class="empty">불러오는 중</div></section>
+  <section id="drop" hidden><div class="empty">불러오는 중</div></section>
   <section id="pick" hidden><div class="empty">불러오는 중</div></section>
   <section id="review" hidden><div class="empty">불러오는 중</div></section>
 </div>
@@ -2307,6 +2358,176 @@ function drawHoga() {
   add(box, card);
 }
 
+/* ── 12/1 `하락률탭` (사용자 결정 — 승인 시안 세 줄판, 원본 D:\stock docs\하락률탭\시안\ · 기록 docs\하락률탭_기록.md) ─────────────────
+   실시간과 선별 사이 '하락률' 탭 — 계획 조건을 통과한 종목이 다음 날 매수 창(NXT 08:00 · KRX 09:00 부터 15분)까지 내려온 거리와, 그 자리대로 샀다면의 가상 결과.
+   자료 data/drop.json(pages-export v3.16 — 매수일 · 장 · 종목명 · N · 고가라인 · 저가 · 시각 · 결과, 산 줄만 가상 손익 · 2분봉. 종목코드 · 계좌 · 계획 여부 없음.
+   대기 줄은 다음 거래일 09:00 뒤 회차부터). 기간 둘(조건을 고른 past · 그 뒤 since 부터)은 안 섞는다 — 단추로 하나씩. 대기는 어느 기간이든 보이고 0 이면 구역째 없음.
+   처음 열면 since 에 끝난 줄이 하나라도 있으면 그쪽, 없으면 past. 다시 불러와도 보던 상태(기간 · 거르기 · 펼친 줄 · 달)는 그대로.
+   1차 자리 = 고가라인 × (100 − N)% 를 호가단위로 내린 값까지의 깊이(시안 식 그대로). 표시만 — 판정 · 채점 · 표본 · 조건 · N 무관. 자료가 없거나 틀려도 이 탭만 안내 한 줄 */
+const DR = { rows: [], wait: [], past: null, since: '', user: '', per: '', mode: 'g', day: '', f: 'a', mk: '', so: 'g', q: '', open: '', lim: 20, ym: '' };
+const drE = s => String(s === undefined || s === null ? '' : s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+const drTick = p => p < 2000 ? 1 : p < 5000 ? 5 : p < 20000 ? 10 : p < 50000 ? 50 : p < 200000 ? 100 : p < 500000 ? 500 : 1000;
+const drFl = p => { const t = drTick(p); return Math.floor(p / t + 1e-9) * t; };
+const drCell = (l, N, k) => (1 - drFl(l * (100 - N - k) / 100) / l) * 100;
+const drMd = d => `${+d.slice(4, 6)}/${+d.slice(6, 8)}`;
+const drWn = v => (v < 0 ? '−' : '+') + Math.abs(Math.round(v)).toLocaleString('ko-KR');
+const drSg = (v, u) => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2) + (u || '');
+const drNn = (N, o) => N + (o ? ' (' + o + ')' : '');
+const drL = r => r.s === 1 ? '샀음 ' + r.k + '차' : r.s === 0 ? '안 옴' : '칸 빠짐';
+const drQ = r => r.q === 0 ? '0.00%' : (r.q > 0 ? '−' : '+') + Math.abs(r.q).toFixed(2) + '%';
+const drP = r => (r.p < 0 ? '+' : '−') + Math.abs(r.p).toFixed(2) + '%';
+const drTm = r => r.t.slice(0, 2) + ':' + r.t.slice(2) + (r.f ? ' 첫' : '');
+const drX = v => (Math.max(-9, Math.min(5, v)) + 9) / 14 * 100;   // 막대 가로 — 0 = 1차 자리, 왼쪽 끝 9%p 남음 ~ 오른쪽 끝 5%p 넘김
+const drH = (t, c, h) => { const e = el(t, c); if (h !== undefined) e.innerHTML = h; return e; };
+function drRow(r) {
+  const x = { d: String(r.d), m: String(r.m), n: String(r.nm), N: +r.n, o: r.o ? +r.o : 0, l: +r.l, q: +r.q, t: String(r.t), f: +r.f === 1, s: +r.s, k: r.k ? +r.k : 0, x: +r.s === 1 ? r : null };
+  x.p = (1 - r.w / r.l) * 100;
+  x.c = [0, 1, 2].map(k => drCell(x.l, x.N, k));
+  x.g = x.p - x.c[0];   // 1차까지 남은(−) · 넘긴(+) %p
+  x.key = x.d + x.n;
+  return x;
+}
+function drBar(r) {
+  const a = drX(-r.c[0]), b = drX(r.g);
+  let h = `<i class="dr-f dr-c${r.s}" style="left:${a.toFixed(2)}%;width:${(b - a).toFixed(2)}%"></i>`;
+  h += (r.s === 1 ? [0, 1, 2] : [0]).map(k => `<i class="dr-t" style="left:calc(${drX(r.c[k] - r.c[0]).toFixed(2)}% - 1px)"></i>`).join('');
+  if (r.s === 1) h += `<i class="dr-s" style="left:calc(${drX(r.N + 4 - r.c[0]).toFixed(2)}% - 1px)"></i>`;
+  return `<span class="dr-b">${h}</span>`;
+}
+function drPer() { return DR.rows.filter(r => DR.per === 'n' ? r.d >= DR.since : r.d <= DR.past.to); }
+function drReset() { DR.day = ''; DR.f = 'a'; DR.mk = ''; DR.so = 'g'; DR.q = ''; DR.open = ''; DR.lim = 20; DR.ym = ''; }
+function renderDrop(j) {
+  const ok = s => /^\d{8}$/.test(String(s || ''));
+  if (!j || !j.past || !ok(j.past.from) || !ok(j.past.to) || !ok(j.since) || !Array.isArray(j.rows) || !Array.isArray(j.wait)) throw new Error('자료 모양이 다릅니다');
+  DR.rows = j.rows.map(drRow); DR.past = { from: String(j.past.from), to: String(j.past.to) }; DR.since = String(j.since);
+  DR.wait = j.wait.map((w, i) => ({ d: String(w.d), m: String(w.m), n: String(w.nm), N: +w.n, o: w.o ? +w.o : 0, i })).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.N - b.N || a.i - b.i);
+  const per = DR.user || (DR.rows.some(r => r.d >= DR.since) ? 'n' : 'p');   // 사용자가 고른 기간이 먼저
+  if (per !== DR.per) { DR.per = per; drReset(); }
+  drDraw();
+}
+function drDraw() {
+  const box = document.getElementById('drop'); box.innerHTML = '';
+  const R = drPer(), B = R.filter(r => r.s === 1), NB = R.filter(r => r.s !== 1), sum = B.reduce((a, r) => a + r.x.pnl, 0);
+  const pg = el('div', 'rv-grp'); pg.setAttribute('role', 'group'); pg.setAttribute('aria-label', '기간 고르기');
+  [['p', `${drMd(DR.past.from)} ~ ${drMd(DR.past.to)}`], ['n', `${drMd(DR.since)} 부터`]].forEach(([k, t]) => {
+    const b = el('button', null, t); b.type = 'button'; b.setAttribute('aria-pressed', DR.per === k ? 'true' : 'false');
+    b.onclick = () => { DR.user = k; if (DR.per === k) return; DR.per = k; drReset(); drDraw(); };
+    add(pg, b);
+  });
+  add(box, pg);
+  if (R.length) {
+    const up = R.filter(r => r.o).length;
+    add(box, drH('div', 'card', '<div class="dr-sum">' + [['통과', R.length + '건', `하락 ${R.length - up} · 강세 ${up}`], ['샀음', B.length + '건', new Set(B.map(r => r.d)).size + '일에 몰림'], ['1차까지 1%p 안', NB.filter(r => r.g > -1).length + '건', '안 산 ' + NB.length + '건 중'],
+      ['저가가 창 첫 1분', R.filter(r => r.f).length + '건', `산 ${B.length}건 중 ` + B.filter(r => r.f).length, 1], [`산 ${B.length}건 손익(원)`, B.length ? drWn(sum) : '0', '800만씩 · 세금 전', 1]]
+      .map(c => `<div${c[3] ? ' class="dr-w"' : ''}><span class="dr-k">${c[0]}</span><span class="dr-v">${c[1]}</span><span class="dr-k">${c[2]}</span></div>`).join('') + '</div>'));
+  } else add(box, add(el('div', 'card'), el('div', 'pk-none', '아직 끝난 날 없음')));
+  drWait(box);
+  if (!R.length) return;
+  drHist(box, R);
+  add(box, labelWith('날짜별 통과 · 산 종목', 'drop.cal'));
+  const cal = el('div', 'card'); add(box, cal);
+  drList(box, R, drCal(cal, R));
+}
+function drWait(box) {
+  if (!DR.wait.length) return;
+  const ds = [...new Set(DR.wait.map(w => w.d))];
+  const l = labelWith(`대기 ${DR.wait.length}건 `, 'drop.wait');
+  l.insertBefore(el('span', 'sub', ds.map(drMd).join(' · ') + ' 매수 창'), l.childNodes[1] || null); add(box, l);
+  const one = w => `<div${w.o ? ' class="dr-up"' : ''}><span class="dr-n">${drE(w.n)}</span><span class="dr-m">${drE(w.m)}</span><span class="dr-m dr-wn">${drNn(w.N, w.o)}</span></div>`;
+  add(box, drH('div', 'card', ds.map(d => (ds.length > 1 ? `<div class="dr-dh">${drMd(d)}</div>` : '') + '<div class="dr-wt">' + DR.wait.filter(w => w.d === d).map(one).join('') + '</div>').join('')));
+}
+function drHist(box, R) {
+  const l = labelWith('거리별 건수', 'drop.hist');
+  const g = el('span', 'ix-mode'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', '거리 기준 고르기');
+  const hc = el('div', 'card'), bs = [];
+  const draw = () => {
+    bs.forEach(([k, b]) => b.setAttribute('aria-pressed', DR.mode === k ? 'true' : 'false'));
+    const v = r => DR.mode === 'g' ? r.g : r.p, fl = R.map(r => Math.floor(v(r)));
+    const lo = Math.min(DR.mode === 'g' ? -9 : 0, ...fl), hi = Math.max(DR.mode === 'g' ? 3 : 9, ...fl);   // 시안 칸(1차 자리 −9 ~ 4 · 고가라인 0 ~ 10) 밖 값이 있으면 칸을 늘린다 — 합 = 건수
+    const rows = [];
+    for (let a = lo; a <= hi; a++) rows.push({ b: [a, a + 1], x: R.filter((r, i) => fl[i] === a) });
+    const vis = rows.filter(o => o.x.length || DR.mode !== 'g'), mx = Math.max(1, ...vis.map(o => o.x.length)); let z = false;
+    hc.innerHTML = vis.map(o => {
+      const bar = [0, 3, 1].map(k => { const n = o.x.filter(r => r.s === k).length; return n ? `<i class="dr-c${k}" style="width:${(n / mx * 100).toFixed(1)}%"></i>` : ''; }).join('');
+      const lab = DR.mode === 'g' ? (o.b[0] < 0 ? `${-o.b[1]} ~ ${-o.b[0]}%p 남음` : `${o.b[0]} ~ ${o.b[1]}%p 넘김`) : `${o.b[0]} ~ ${o.b[1]}%`;
+      const c = DR.mode === 'g' && o.b[0] >= 0 && !z ? (z = true, ' dr-z') : '';
+      return `<div class="dr-h${c}"><span>${lab}</span><span class="dr-hb">${bar}</span><span>${o.x.length}</span></div>`;
+    }).join('');
+  };
+  [['g', '1차 자리'], ['p', '고가라인']].forEach(([k, t]) => { const b = el('button', null, t); b.type = 'button'; b.onclick = () => { DR.mode = k; draw(); }; bs.push([k, b]); add(g, b); });
+  l.insertBefore(g, l.firstChild); add(box, l, hc); draw();
+}
+function drCal(cal, R) {   // → 달력을 그리는 함수. 날짜를 누르면 draw.after(목록 다시 그리기 — drList 가 채운다)
+  const m = {}; R.forEach(r => { const c = m[r.d] = m[r.d] || [0, 0]; c[0]++; if (r.s === 1) c[1]++; });
+  const ks = Object.keys(m).sort(), lo = ks[0].slice(0, 6), hi = ks[ks.length - 1].slice(0, 6);
+  const draw = () => {
+    if (!DR.ym || DR.ym < lo || DR.ym > hi) DR.ym = hi;
+    const y = +DR.ym.slice(0, 4), mo = +DR.ym.slice(4, 6), last = new Date(y, mo, 0).getDate(); let pad = 0; const days = [];
+    for (let d = 1; d <= last; d++) { const w = new Date(y, mo - 1, d).getDay(); if (w === 0 || w === 6) continue; if (!days.length) pad = w - 1; days.push(d); }
+    const cells = '<div class="pk-cell"></div>'.repeat(pad) + days.map(d => {
+      const k = DR.ym + pad2(d), v = m[k];
+      if (!v) return `<div class="pk-cell"><span class="pk-dn">${d}</span></div>`;
+      return `<button type="button" class="pk-cell${DR.day === k ? ' pk-on' : ''}" aria-pressed="${DR.day === k}" data-d="${k}"><span class="pk-dn">${d}</span><span class="pk-cn">${v[0]}</span><span class="dr-sn${v[1] > 2 ? ' dr-ov' : v[1] ? ' dr-on' : ''}">${v[1] ? '산 ' + v[1] : ''}</span></button>`;
+    }).join('');
+    cal.innerHTML = `<div class="pk-mh"><button type="button" class="pk-nav" aria-label="이전 달"${DR.ym <= lo ? ' disabled' : ''}>‹</button><span class="pk-mt">${y}년 ${mo}월</span><button type="button" class="pk-nav" aria-label="다음 달"${DR.ym >= hi ? ' disabled' : ''}>›</button></div><div class="pk-grid">${'월화수목금'.split('').map(w => `<div class="pk-wd">${w}</div>`).join('')}${cells}</div><div class="pk-lg">날짜 = 매수하는 날 · 큰 숫자 = 통과 · 산 n = 가상으로 산 종목 · <span class="dr-sn dr-ov" style="display:inline">주황</span> = 동시 2종목 한도 넘음 · 누르면 그 날만</div>`;
+    const nv = cal.querySelectorAll('.pk-nav'); nv[0].onclick = () => { DR.ym = pkShiftYm(DR.ym, -1); draw(); }; nv[1].onclick = () => { DR.ym = pkShiftYm(DR.ym, 1); draw(); };
+    cal.querySelectorAll('[data-d]').forEach(e => { e.onclick = () => { DR.day = DR.day === e.dataset.d ? '' : e.dataset.d; DR.lim = 20; DR.open = ''; draw(); if (draw.after) draw.after(); }; });
+  };
+  draw(); return draw;
+}
+function drDetail(r) {
+  let h = '';
+  if (r.x) {
+    const t0 = String(r.x.t0), h0 = +t0.slice(0, 2) * 60 + +t0.slice(2), pts = []; let k = -1;
+    String(r.x.ser || '').split(';').filter(Boolean).forEach(s => { if (s[0] === '@') { const j = s.indexOf(':'); k = +s.slice(1, j) - 1; s = s.slice(j + 1); } k++; const a = s.split(',').map(v => v / 10); pts.push([k * 2, a[0], a[1], a[2]]); });
+    const top = Math.min(0, ...pts.map(p => p[2])) - .5, bot = Math.max(r.N + 4, ...pts.map(p => p[1])) + .6, Y = v => 6 + (v - top) / (bot - top) * 186, Xx = m => 6 + m / 46 * 268;
+    const ln = (v, c, d, t) => `<line x1="4" x2="278" y1="${Y(v)}" y2="${Y(v)}" style="stroke:${c};stroke-width:1.1;${d ? 'stroke-dasharray:4 3' : ''}"/><text x="282" y="${Y(v) + 4}" style="font-size:11px;fill:var(--sub)">${t}</text>`;
+    let s = '<svg viewBox="0 0 326 212">' + ln(0, 'var(--muted)', 1, '고가라인') + r.c.map((c, i) => ln(c, 'var(--up)', 0, (i + 1) + '차')).join('') + ln(r.N + 4, 'var(--down)', 0, '손절');
+    pts.forEach(p => { s += `<line x1="${Xx(p[0])}" x2="${Xx(p[0])}" y1="${Y(p[2])}" y2="${Y(p[1])}" style="stroke:var(--muted);stroke-width:3"/><circle cx="${Xx(p[0])}" cy="${Y(p[3])}" r="2" style="fill:var(--text)"/>`; });
+    const pick = (txt, buy) => String(txt || '').split(' / ').forEach(z => { const m = z.match(/(\d\d):(\d\d).*?([\d,]+)×/); if (!m) return; const mi = +m[1] * 60 + +m[2] - h0, v = (1 - (+m[3].replace(/,/g, '')) / r.l) * 100; s += buy ? `<path d="M${Xx(mi) - 5} ${Y(v) + 6}h10l-5-9z" style="fill:#1baf7a"/>` : `<path d="M${Xx(Math.min(mi, 46)) - 5} ${Y(v) - 6}h10l-5 9z" style="fill:var(--text)"/>`; });
+    pick(r.x.buys, 1); pick(r.x.sells, 0);
+    [0, 15, 30, 45].forEach(m => { s += `<text x="${Xx(m)}" y="208" text-anchor="${m ? 'middle' : 'start'}" style="font-size:11px;fill:var(--sub)">${pad2(Math.floor((h0 + m) / 60))}:${pad2((h0 + m) % 60)}</text>`; });
+    h += s + `</svg>▲ 산 자리 · ▼ 판 자리 (2분봉)<br><b>산 것</b> ${drE(r.x.buys)} · 평단 ${Math.round(r.x.avg).toLocaleString('ko-KR')}<br><b>판 것</b> ${drE(r.x.sells)}<br>정리까지 최저 −${(+r.x.dn).toFixed(2)}% · 손절 자리 −${r.N + 4}%<br>손익 <b>${drWn(r.x.pnl)}원</b> (세금 · 수수료 어림 뺀 값 ${drWn(r.x.net)}원)<br>`;
+  }
+  return h + `고가라인보다 <b>${drP(r)}</b> · 낮은 쪽보다 <b>${drQ(r)}</b> · 저가 ${drTm(r)}`;
+}
+function drLine(r) {
+  const res = drL(r) + (r.x ? ' ' + drWn(r.x.pnl) : '');
+  return `<div class="dr-r${r.o ? ' dr-up' : ''}" data-k="${drE(r.key)}"><div class="dr-l1"><span class="dr-m">${drMd(r.d)}</span><span class="dr-n">${drE(r.n)}</span><span class="dr-m" style="font-size:11.5px">${drE(r.m)} · ${drNn(r.N, r.o)}</span><span class="dr-res">${res}</span></div><div style="margin-top:5px">${drBar(r)}</div><div class="dr-l3"><span class="dr-g">1차 ${drSg(r.g, '%p')}</span><span>고가라인 ${drP(r)}</span><span>낮은 쪽 ${drQ(r)}</span><span>${drTm(r)}</span></div></div>`;
+}
+const DR_KY = { g: [r => r.g, -1], d: [r => r.d, -1], p: [r => r.p, -1], x: [r => r.x ? r.x.pnl : -1e12, -1], t: [r => r.t, 1] };
+function drList(box, R, drawCal) {
+  const n = k => R.filter(r => r.s === k).length;
+  const lt = labelWith(`전체 ${R.length}건`, 'drop.list'); add(box, lt);
+  const ctl = drH('div', 'dr-ctl', '<span class="rv-grp" role="group" aria-label="결과 거르기">' + [['a', '전체'], ['1', '샀음 ' + n(1)], ['0', '안 옴 ' + n(0)], ['3', '칸 빠짐 ' + n(3)]].map(b => `<button type="button" data-f="${b[0]}">${b[1]}</button>`).join('') + '</span><select data-k="mk" aria-label="장 고르기"><option value="">장 전체</option><option>NXT</option><option>KRX</option></select><select data-k="so" aria-label="순서"><option value="g">1차 기준 순</option><option value="d">날짜 순</option><option value="p">고가라인 순</option><option value="x">손익 순</option><option value="t">시각 순</option></select><input placeholder="종목 찾기" aria-label="종목 찾기">');
+  add(box, ctl);
+  add(box, drH('div', 'dr-lg', '<span><i style="width:2px;height:11px;background:var(--up)"></i>매수 자리(맨 왼쪽 = 1차)</span><span><i style="width:2px;height:11px;background:var(--down)"></i>손절</span><span><i class="dr-c1" style="width:10px;height:10px"></i>샀음</span><span><i class="dr-c0" style="width:10px;height:10px"></i>안 옴</span><span><i class="dr-c3" style="width:10px;height:10px;box-sizing:border-box"></i>칸 빠짐</span><span style="color:var(--up);font-weight:700">빨간 글자 = 강세장</span><span>첫 = 창 첫 1분이 저가</span>'));
+  const lc = el('div', 'card'); add(box, lc);
+  const draw = () => {
+    ctl.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === DR.f ? 'true' : 'false'));
+    const q = DR.q.trim().toLowerCase();
+    const x = R.filter(r => (DR.f === 'a' || r.s === +DR.f) && (!DR.mk || r.m === DR.mk) && (!q || r.n.toLowerCase().includes(q)) && (!DR.day || r.d === DR.day));
+    const [fn, dir] = DR_KY[DR.so];
+    x.sort((a, b) => { const u = fn(a), v = fn(b); return u < v ? -dir : u > v ? dir : b.g - a.g; });
+    lt.firstChild.textContent = (DR.day ? drMd(DR.day) + ' ' : '') + (DR.f === 'a' ? '전체 ' : DR.f === '1' ? '샀음 ' : DR.f === '0' ? '안 옴 ' : '칸 빠짐 ') + x.length + '건';
+    let h = '', last = '';
+    x.slice(0, DR.lim).forEach(r => {
+      if (DR.so === 'd' && r.d !== last) { last = r.d; h += `<div class="dr-dh">${drMd(r.d)}</div>`; }
+      h += drLine(r);
+      if (DR.open === r.key) h += `<div class="dr-dt">${drDetail(r)}</div>`;
+    });
+    if (x.length > DR.lim) h += `<button type="button" class="dr-more">${x.length - DR.lim}건 더 보기</button>`;
+    lc.innerHTML = h || '<div class="pk-none">해당 없음</div>';
+    lc.querySelectorAll('[data-k]').forEach(e => { e.onclick = () => { DR.open = DR.open === e.dataset.k ? '' : e.dataset.k; draw(); }; });
+    const mb = lc.querySelector('.dr-more'); if (mb) mb.onclick = () => { DR.lim = Infinity; draw(); };
+  };
+  ctl.querySelectorAll('[data-f]').forEach(b => { b.onclick = () => { DR.f = b.dataset.f; DR.open = ''; DR.lim = 20; draw(); }; });
+  const mk = ctl.querySelector('[data-k=mk]'), so = ctl.querySelector('[data-k=so]'), q = ctl.querySelector('input');
+  mk.value = DR.mk; so.value = DR.so; q.value = DR.q;
+  mk.onchange = () => { DR.mk = mk.value; draw(); }; so.onchange = () => { DR.so = so.value; draw(); }; q.oninput = () => { DR.q = q.value; draw(); };
+  drawCal.after = draw; draw();
+}
+
 /* ── 도움말 (9/15, 8-3 ⑩ · 같은 날 저녁 사용자 결정으로 구역별 ? 로 재배치) ─────────────────
    "폰 화면의 이 표시가 무슨 뜻이고 보고 나서 뭘 하나" 만 답한다. 규칙이 강의 어디서 왔나는 강의기준_대조표(M·T·D·C·P·E·S·U 번호),
    종목을 어떻게 고르나는 종목선정_종베기준.pdf 가 답한다. 기준 숫자(임계값)는 대조표·판정 CSV 가 원본이라 여기에는 새로 적지 않는다.
@@ -2399,7 +2620,29 @@ const HELP_SEC = {
     ['▸ 주문 기록', '펼친 카드 안에서도 접혀 있다 — 누르면 그 매매의 주문 줄(체결 · 미체결 · 취소 · 정정)이 펼쳐지고, 다시 누르면 접힌다. 기록일 뿐 검사가 아니고(전부 –), 몇 번 걸었는지 세지 않는다.'],
     ['예외', '당일 매도(자동매도 저녁 +4% 체결은 빼고) · 이틀 이상 보유 · 보유 중 · 전날 NXT·애프터 매수만 = 칩이 붙고 누적 · 네 칸에서 뺀다. 다음날 NXT 프리마켓(08:00~08:59) 추매는 추매 줄만 – 예외(9/15)이고 카드는 누적에 든다.'],
     ['시험 매매', '도구 시험으로 한 매매는 사람이 적은 기록대로 검사하지 않는다. 회색 띠와 주문 기록만 남고 누적 · 네 칸 · 어김 유형에서 뺀다.'],
-    ['공개 범위', '종목 · 계좌 별칭 · 시각 · 수익률 % · 비중 % · 규칙 체크 · 네 칸 · 금액 · 수량 × 단가 · 순손익 · 수수료 · 추매 금액 · 추정자산 (9/18 밤 사용자 결정으로 금액 공개). 주문번호 · 종목코드 · 계좌번호는 이 화면에 없다.']]
+    ['공개 범위', '종목 · 계좌 별칭 · 시각 · 수익률 % · 비중 % · 규칙 체크 · 네 칸 · 금액 · 수량 × 단가 · 순손익 · 수수료 · 추매 금액 · 추정자산 (9/18 밤 사용자 결정으로 금액 공개). 주문번호 · 종목코드 · 계좌번호는 이 화면에 없다.']],
+  // 12/1 `하락률탭` : 도움말 글은 초안(기록 D:\stock docs\하락률탭_기록.md '도움말 초안')
+  'drop.wait': [
+    ['대기', '계획 조건을 통과했고 매수 창 결과가 아직 안 채워진 종목 전부(계획을 걸었는지와 무관). 다음 거래일 09:00 뒤 회차부터 보이고, 그날 저녁 오후확인에서 결과를 채우면 여기서 빠져 아래 전체 목록으로 간다(화면에는 그 다음 갱신부터).'],
+    ['오른쪽 숫자', 'N — 1차 매수 자리 = 고가라인 × (100 − N)%. 빨간 글자 = 강세장 방식(그 종목 시장의 15:00 지수가 20일선 위인 날)으로 잰 종목이고, 괄호 = 지금 방식이면 N.'],
+    ['차례', 'N 이 작은 것부터. 같으면 기록에 적힌 차례.']],
+  'drop.hist': [
+    ['1차 자리', '매수 창 안 저가가 1차 매수 자리까지 몇 %p 남았나. 점선 아래는 1차 자리를 지나 더 내려간 것.'],
+    ['고가라인', '저가가 그때 고가라인에서 몇 % 내려왔나.'],
+    ['막대', '회색 = 안 옴 · 테두리만 = 칸 빠짐 · 초록 = 샀음. 오른쪽 숫자 = 그 칸 건수.']],
+  'drop.cal': [
+    ['칸', '날짜 = 매수하는 날. 큰 숫자 = 통과 종목 수, 산 n = 가상으로 산 종목 수. 빈칸 = 그날 실은 종목 없음.'],
+    ['주황', '그날 산 종목이 셋 이상. 동시 2종목 한도(U1)면 실제로는 다 못 산다 — 손익 합계에는 한도를 넣지 않았다.'],
+    ['누르면', '아래 전체 목록이 그날 것만 보인다. 다시 누르면 풀린다.']],
+  'drop.list': [
+    ['줄', '매수일 · 종목명 · 장 · N · 결과. 산 줄은 몇 차까지 샀나와 가상 손익(800만 원씩 · 세금 전).'],
+    ['막대', '칠한 길이 = 고가라인에서 저가까지 내려온 거리. 빨간 선 = 매수 자리(산 줄은 1 · 2 · 3차, 안 산 줄은 1차), 파란 선 = 손절(N + 4%).'],
+    ['1차', '저가가 1차 매수 자리에서 얼마나 — − 는 남은 %p, + 는 지나서 더 내려간 %p.'],
+    ['고가라인 · 낮은 쪽', '저가가 그 봉의 고가라인 · 낮은 쪽(전날 15:30 종가와 20:00 가격 중 낮은 값)에서 몇 %. 낮은 쪽의 + 는 저가가 낮은 쪽보다 위라는 뜻.'],
+    ['시각 · 첫', '저가가 난 1분. 첫 = 매수 창 첫 1분.'],
+    ['안 옴 · 칸 빠짐', '안 옴 = 매수 창 15분 안에 1차 자리까지 안 내려옴. 칸 빠짐 = 장 시작 뒤 고가라인이 올라, 매수 세 칸이 모두 진입 조건 ②(칸 × 1.04 ≤ 낮은 쪽 · 강세장 × 1.02)를 어겨 빠진 적이 있음.'],
+    ['빨간 글자', '강세장 방식으로 잰 종목(그 종목 시장의 전날 15:00 지수가 20일선 위). N 뒤 괄호 = 지금 방식이면 N.'],
+    ['줄을 누르면', '산 종목 = 2분봉(고가라인에서 내려온 %) · 산 것 · 판 것 · 손익. 안 산 종목 = 거리 한 줄. 다시 누르면 접힌다.']]
 };
 const HELP = {
   live: { title: '장중 탭', lead: '관찰 전용. 판정은 여기서 하지 않고, 후보는 15:50 확정 알림으로 한 번 온다. 구역별 표시의 뜻은 각 제목 옆 ? 로.', groups: [
@@ -2436,7 +2679,19 @@ const HELP = {
       ['창 시간', 'NXT 가능 종목 08:00 ~ 08:30 · KRX 전용 09:00 ~ 09:30 에만 키움에 붙어 호가가 움직인다. 그 밖은 "시간 밖".'],
       ['내 기기에서만', 'Tailscale(내 기기끼리만)로 PC 서버에 닿는다. 안 보이면 Tailscale 을 켜거나 아래 "새 창으로 열기".'],
       ['다른 탭으로 가면', '화면을 내려 키움 연결이 끊긴다. 돌아오면 다시 붙는다.'],
-      ['대기', '키움에 붙는 중이면 "대기". 두 번째 앱키를 써서 F존 자동매수 · 수집 회차가 도는 동안에도 비켜 주지 않고 붙어 있다(11/23 두 키 실측 6/6).']]]] }
+      ['대기', '키움에 붙는 중이면 "대기". 두 번째 앱키를 써서 F존 자동매수 · 수집 회차가 도는 동안에도 비켜 주지 않고 붙어 있다(11/23 두 키 실측 6/6).']]]] },
+  // 12/1 `하락률탭` : 도움말 글은 초안(기록 D:\stock docs\하락률탭_기록.md '도움말 초안')
+  drop: { title: '하락률 탭', lead: '계획 조건을 통과한 종목이 다음 거래일 매수 창에서 얼마나 내려왔나, 그 자리대로 샀다면 어떻게 됐나를 모은 기록. 가상 · 800만 원씩 · 세금 전. 조건을 고른 기간이라 N 을 새로 고르는 근거로 쓰지 않는다. 판정 · 채점 · 표본 · 계획 조건과 무관하다.', groups: [
+    ['읽기', [
+      ['기간 단추', '왼쪽 = 조건을 고른 기간(매수일 10/20 ~ 11/30), 오른쪽 = 12/1 매수일부터 매일 쌓는 기록. 둘은 섞지 않는다 — 누르면 요약 · 거리 · 달력 · 전체가 그 기간 값으로 바뀐다. 대기는 어느 기간이든 같다.'],
+      ['매수 창', 'NXT 되는 종목 08:00 ~ 08:15 · KRX 전용 09:00 ~ 09:15(개장이 늦는 날은 그만큼 뒤로). 이 탭의 저가 · 시각은 그 15분 안 값이다.'],
+      ['통과 · 하락 · 강세', '진입 조건 여섯을 통과해 최소 N 이 나온 종목 수. 강세 = 강세장 방식(그 종목 시장의 전날 15:00 지수가 20일선 위)으로 잰 종목, 하락 = 나머지(지금 방식).'],
+      ['샀음 · n일에 몰림', '매수 세 칸 중 하나라도 닿아 가상으로 산 종목 수 · 산 날 수. 종목마다 따로 세 칸 합쳐 800만 원까지 — 동시 2종목 한도는 넣지 않았다.'],
+      ['1차까지 1%p 안', '안 산 종목 가운데 저가가 1차 매수 자리까지 1%p 안으로 온 수.'],
+      ['저가가 창 첫 1분', '매수 창 첫 1분에 저가가 난 수 · 그 가운데 산 것.'],
+      ['손익', '산 종목마다 매수 · 매도 · 손절(N + 4%) · 정리(08:45 · 09:45) 규칙을 1분봉에 대 본 가상 손익의 합. 실제 체결이 아니다. 줄을 펼치면 세금 · 수수료 어림을 뺀 값도 있다.'],
+      ['안 싣는 종목', '내려온 폭이 N 을 넘었는데 칸이 먼저 빠져 안 산 종목(못 삼) · 1분봉을 못 구했거나 값이 어긋난 종목 — 건수에도 안 센다.'],
+      ['갱신', '결과는 매수일 저녁 오후확인(20:15 뒤)에서 채운다. 화면에는 그 다음 회차 갱신부터.']]]] }
 };
 const HELP_COMMON = [
   ['하루 루틴 — 언제 무엇을 보나', [
@@ -2490,7 +2745,7 @@ applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dar
 const AL_FROM = '20260917';
 let DATES = [];
 let CUR = 'live';   // 10/8 사용자 요청 : 처음 열면 언제나 장중 탭 (옛 8-3 ① '판정 전이면 장중, 판정 뒤엔 마감' 을 대신함)
-const HERO = { live: ['장중', '매시 07분 갱신 · 저녁 20:12 까지'], series: ['시계열', '강의 네 기준 · 1시간 격자 · 저녁 20:02 까지'], pick: ['선별', '오후확인 때 적은 계획매매 리스트'], review: ['복기', ''], hoga: ['호가창', '장중 회차마다 갱신 · 저녁 20:12 까지'], rt: ['실시간', 'NXT 08:00~08:30 · KRX 09:00~09:30'] };   // 11/18 `저녁호가` : 15:12 까지 → 저녁 20:12 까지
+const HERO = { drop: ['하락률', '계획 조건을 통과한 종목이 매수 창까지 내려온 거리'], live: ['장중', '매시 07분 갱신 · 저녁 20:12 까지'], series: ['시계열', '강의 네 기준 · 1시간 격자 · 저녁 20:02 까지'], pick: ['선별', '오후확인 때 적은 계획매매 리스트'], review: ['복기', ''], hoga: ['호가창', '장중 회차마다 갱신 · 저녁 20:12 까지'], rt: ['실시간', 'NXT 08:00~08:30 · KRX 09:00~09:30'] };   // 11/18 `저녁호가` : 15:12 까지 → 저녁 20:12 까지
 function setHero(tab) {
   document.getElementById('heroTitle').textContent = HERO[tab][0];
   document.getElementById('heroSub').textContent = tab === 'review' ? REVIEW_SUB : HERO[tab][1];
@@ -2535,7 +2790,7 @@ const HERO_TABS = HERO_EL.querySelector('.tabs');
 const STICK = document.getElementById('stick');
 STICK.firstElementChild.appendChild(HERO_TABS.cloneNode(true));
 
-const TAB_ORDER = ['live', 'hoga', 'rt', 'pick', 'review'];   // 11/12 시계열숨김 : 'series' 뺌 · 11/16 `선별탭` : 밀면 장중 ↔ 선별 ↔ 복기 · 11/17 `호가창탭` : 장중 ↔ 호가창 ↔ 선별 · 11/23 `실시간탭` 회차 3 : 호가창 ↔ 실시간 ↔ 선별
+const TAB_ORDER = ['live', 'hoga', 'rt', 'drop', 'pick', 'review'];   // 11/12 시계열숨김 : 'series' 뺌 · 11/16 `선별탭` : 밀면 장중 ↔ 선별 ↔ 복기 · 11/17 `호가창탭` : 장중 ↔ 호가창 ↔ 선별 · 11/23 `실시간탭` 회차 3 : 호가창 ↔ 실시간 ↔ 선별 · 12/1 `하락률탭` : 실시간 ↔ 하락률 ↔ 선별
 // 11/23 `실시간탭` 회차 3 : 호가 금액 실시간 화면(hoga-live)을 #rt 의 iframe 으로. 그 서버는 이 사이트(frameAncestor)만 끼울 수 있게 한다.
 const RT_URL = 'https://node.tail180b94.ts.net/hoga/';
 const RT_ORIGIN = 'https://node.tail180b94.ts.net';
@@ -2623,6 +2878,8 @@ async function loadAll() {
   catch (e) { const b = document.getElementById('review'); b.innerHTML = ''; add(b, el('div', 'empty', '복기 자료를 못 불러왔습니다 : ' + e.message)); }
   try { renderPick(await getJson('data/planlist.json')); }   // 11/16 `선별탭` : pages-export v3.13. 없거나 틀린 파일이면 이 구역만 글 한 줄
   catch (e) { const b = document.getElementById('pick'); b.innerHTML = ''; add(b, el('div', 'empty', '선별 자료를 못 불러왔습니다 : ' + e.message)); }
+  try { renderDrop(await getJson('data/drop.json')); }   // 12/1 `하락률탭` : pages-export v3.16. 없거나 틀린 파일이면 이 탭만 글 한 줄
+  catch (e) { const b = document.getElementById('drop'); b.innerHTML = ''; add(b, el('div', 'empty', '하락률 자료를 못 불러왔습니다 : ' + e.message)); }
 }
 loadAll();
 // 9/13 : 홈 화면 앱(특히 아이폰)은 새로고침 버튼이 없어서, 5분 넘게 떠나 있다 돌아오면 자료를 다시 불러온다
