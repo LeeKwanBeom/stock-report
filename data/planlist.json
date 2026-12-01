@@ -135,6 +135,29 @@
                                        "plan":  false
                                    }
                                ]
+                 },
+                 {
+                     "date":  "20261130",
+                     "items":  [
+                                   {
+                                       "name":  "레인보우로보틱스",
+                                       "sector":  "로봇2",
+                                       "amt":  5145,
+                                       "plan":  true
+                                   },
+                                   {
+                                       "name":  "원익홀딩스",
+                                       "sector":  "로못1",
+                                       "amt":  2615,
+                                       "plan":  true
+                                   },
+                                   {
+                                       "name":  "지니언스",
+                                       "sector":  "보안/양자2",
+                                       "amt":  2492,
+                                       "plan":  true
+                                   }
+                               ]
                  }
              ]
 }
