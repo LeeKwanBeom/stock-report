@@ -1974,13 +1974,14 @@ function drDraw() {
 /* ── 12/1 `하락률실시간` (사용자 결정 — 승인 시안 두 줄판, 기록 D:\stock docs\하락률실시간_기록.md) ─────────────────
    대기 막대를 매수 창(NXT 08:00 · KRX 09:00 부터 15분) 동안 1분봉으로 채운다. 자료 = 내 PC 의 drop-live 서버(Tailscale · 내 기기만) GET /drop/live —
    서버가 저녁 셈과 같은 함수로 '지금까지 가장 깊은 봉' 을 셈해 준 값(고가라인 · 저가 · 시각 · 차수 · 지금 가격)을 막대로만 옮긴다.
-   이 탭이 보이고 화면이 켜져 있을 때만 서버가 준 간격(창이 열린 동안 5초 · 그 밖 60초까지)으로 · 하나씩 · 4초 제한, 떠나면 요청 0.
+   이 탭이 보이고 화면이 켜져 있을 때만 서버가 준 간격(창 밖 60초까지)으로 · 하나씩 · 4초 제한, 떠나면 요청 0.
+   창이 열린 동안(응답 hold 1)은 가진 번호를 ?w= 로 주면 서버가 값이 바뀔 때까지 최대 1초 붙잡았다가 바로 답한다 — 잇달아 묻되 0.25초에 한 번까지(v1.1 · 12/1 `하락률빠르게`).
    못 닿거나(꺼짐 · 거부 · 시간 초과) 모양이 다르면 공개 자료(drop.json 대기)만 있는 화면 그대로 — 오류 글 없음. 새 값이 간격 두 번 + 10초 넘게 안 오면 그 화면으로 돌아간다 */
 const DR_LV_URL = 'https://node.tail180b94.ts.net/drop/live';   // 머리 '티마' 링크와 같은 이름
 const DRLV = { o: null, t: 0, poll: 5, fail: 0, tm: null, ac: null, seq: 0, at: null, l: null, c: null };   // o : 마지막 응답 · t : 받은 때 · at · l · c : 대기 구역 앞 요소 · 제목 · 카드
 function drLvOk(j) {   // 응답 모양 — 하나라도 다르면 안 쓴다
   const n = v => typeof v === 'number' && Number.isFinite(v), hm = v => typeof v === 'string' && /^([01]\d|2[0-3])[0-5]\d$/.test(v), it = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
-  if (!j || j.ok !== true || j.v !== 1 || !/^\d{8}$/.test(String(j.d)) || !n(j.poll) || !/^(\d\d:\d\d:\d\d)?$/.test(String(j.at)) || !/^(\d\d:\d\d)?$/.test(String(j.end)) || !Array.isArray(j.rows) || j.rows.length > 60) return false;
+  if (!j || j.ok !== true || j.v !== 1 || !/^\d{8}$/.test(String(j.d)) || !n(j.poll) || !/^(\d\d:\d\d:\d\d)?$/.test(String(j.at)) || !/^(\d\d:\d\d)?$/.test(String(j.end)) || !(j.q === undefined || it(j.q, 0, 15)) || !(j.hold === undefined || it(j.hold, 0, 1)) || !Array.isArray(j.rows) || j.rows.length > 60) return false;
   return j.rows.every(r => r && (r.m === 'NXT' || r.m === 'KRX') && typeof r.nm === 'string' && r.nm.length >= 1 && r.nm.length <= 40 && it(r.n, 1, 20) && it(r.o, 0, 20) && hm(r.b) && hm(r.e) && (r.s === 'w' || r.s === 'l' || r.s === 'e') && it(r.x, 0, 1)
     && (r.at === undefined || /^\d\d:\d\d:\d\d$/.test(String(r.at)))
     && (r.l === undefined ? (r.r === undefined || r.r === 4) : n(r.l) && r.l > 0 && n(r.w) && r.w > 0 && hm(r.t) && it(r.f, 0, 1) && it(r.r, 0, 3) && it(r.k, 0, 3) && (r.s !== 'l' || (n(r.p) && r.p > 0 && n(r.pl) && r.pl > 0))));
@@ -2048,7 +2049,7 @@ function drLvGo() {   // 탭 바꿈 · 화면 켜짐/꺼짐 때 — 보이면 �
 }
 function drLvReq() {
   if (typeof AbortController !== 'function') return;
-  const my = ++DRLV.seq, ac = DRLV.ac = new AbortController(); let done = false, lim = null;
+  const my = ++DRLV.seq, ac = DRLV.ac = new AbortController(), t0 = Date.now(), w = DRLV.o && DRLV.o.hold && DRLV.o.q !== undefined && !DRLV.fail ? '?w=' + DRLV.o.q : ''; let done = false, lim = null;
   const fin = j => {
     if (done) return; done = true; clearTimeout(lim);
     if (my !== DRLV.seq) return;   // 그사이 탭을 떠남
@@ -2056,11 +2057,11 @@ function drLvReq() {
     let ok = false; try { ok = drLvOk(j); } catch (e) { }
     if (ok) { DRLV.o = j; DRLV.t = Date.now(); DRLV.poll = Math.max(2, Math.min(60, j.poll)); DRLV.fail = 0; try { drWaitDraw(); } catch (e) { } } else { DRLV.fail++; try { drLvOld(); } catch (e) { } }
     if (!drLvOn()) return;
-    DRLV.tm = setTimeout(() => { DRLV.tm = null; if (drLvOn()) { try { drLvOld(); } catch (e) { } drLvReq(); } }, (ok ? DRLV.poll : DRLV.o ? Math.min(DRLV.poll, 10) : Math.min(60, 5 * Math.pow(2, Math.min(4, DRLV.fail)))) * 1000);
+    DRLV.tm = setTimeout(() => { DRLV.tm = null; if (drLvOn()) { try { drLvOld(); } catch (e) { } drLvReq(); } }, (ok ? (j.hold ? Math.max(0, 0.25 - Math.abs(Date.now() - t0) / 1000) : DRLV.poll) : DRLV.o && DRLV.o.hold && DRLV.fail < 4 ? 1 : DRLV.o ? Math.min(DRLV.poll, 10) : Math.min(60, 5 * Math.pow(2, Math.min(4, DRLV.fail)))) * 1000);
   };
   lim = setTimeout(() => { try { ac.abort(); } catch (e) { } fin(null); }, 4000);
   let p;
-  try { p = fetch(DR_LV_URL, { mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: ac.signal }); } catch (e) { p = Promise.reject(e); }
+  try { p = fetch(DR_LV_URL + w, { mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: ac.signal }); } catch (e) { p = Promise.reject(e); }
   Promise.resolve(p).then(r => (r && r.ok ? r.json() : null)).then(fin, () => fin(null));
 }
 document.addEventListener('visibilitychange', drLvGo);
@@ -2234,7 +2235,7 @@ const HELP_SEC = {
     ['대기', '계획 조건을 통과했고 매수 창 결과가 아직 안 채워진 종목 전부(계획을 걸었는지와 무관). 다음 거래일 09:00 뒤 회차부터 보이고, 그날 저녁 오후확인에서 결과를 채우면 여기서 빠져 아래 전체 목록으로 간다(화면에는 그 다음 갱신부터).'],
     ['오른쪽 숫자', 'N — 1차 매수 자리 = 고가라인 × (100 − N)%. 빨간 글자 = 강세장 방식(그 종목 시장의 15:00 지수가 20일선 위인 날)으로 잰 종목이고, 괄호 = 지금 방식이면 N.'],
     ['차례', 'N 이 작은 것부터. 같으면 기록에 적힌 차례.'],
-    ['실시간 막대', '내 기기(Tailscale 이 켜진 폰 · PC)에서 이 탭을 보고 있으면 매수 창(NXT 08:00 ~ 08:15 · KRX 09:00 ~ 09:15) 동안 1분봉으로 약 5초마다 찬다. 막대 · 빨간 선은 아래 전체 목록과 같은 자(빨간 선 = 1차, 닿으면 2 · 3차도), 검은 선 = 지금 가격. 회색 = 아직 · 안 옴, 초록 = 닿음, 테두리만 = 칸 빠짐.'],
+    ['실시간 막대', '내 기기(Tailscale 이 켜진 폰 · PC)에서 이 탭을 보고 있으면 매수 창(NXT 08:00 ~ 08:15 · KRX 09:00 ~ 09:15) 동안 약 0.5초마다 찬다(1분봉으로 다시 맞춤). 막대 · 빨간 선은 아래 전체 목록과 같은 자(빨간 선 = 1차, 닿으면 2 · 3차도), 검은 선 = 지금 가격. 회색 = 아직 · 안 옴, 초록 = 닿음, 테두리만 = 칸 빠짐.'],
     ['막대 옆 글', '시각 = 지금까지 가장 깊이 내려온 1분봉(첫 = 창 첫 1분). %p 남음 = 1차 자리까지. 닿음 = 그 자리까지 내려왔다는 것 — 실제 체결과 다르다. 못 받음 = 새 값을 못 받음(시각 = 마지막으로 받은 때 · 막대는 그때 값). 창이 끝난 값은 저녁에 채우는 결과와 같은 셈.'],
     ['막대가 없으면', 'Tailscale 이 꺼졌거나 PC 서버에 못 닿을 때 — 종목 · 장 · N 만 보인다(09:00 뒤 회차부터).']],
   'drop.hist': [
