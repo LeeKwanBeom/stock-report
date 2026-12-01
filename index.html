@@ -378,6 +378,8 @@ button.pk-cell.pk-on{background:var(--rose);box-shadow:inset 0 0 0 1.5px var(--w
 .dr-l1{display:flex;align-items:baseline;gap:6px}
 .dr-l1 .dr-n{flex:0 1 auto;min-width:0;font-weight:700}
 .dr-l1 .dr-res{margin-left:auto;white-space:nowrap;font-size:12px}
+.dr-l1 .dr-rl{flex:0 1000 auto;white-space:normal;text-align:right}
+.dr-rl span{white-space:nowrap}
 .dr-b{position:relative;display:block;height:11px;border-radius:2px;background:var(--chip)}
 .dr-b i{position:absolute;display:block}
 .dr-b .dr-f{top:0;bottom:0;border-radius:2px;box-sizing:border-box}
@@ -2040,8 +2042,33 @@ function drWaitDraw() {   // 대기 구역만 — 다시 받을 때는 제목 �
 }
 function drLvOld() { if (DRLV.o && Math.abs(Date.now() - DRLV.t) > DRLV.poll * 2000 + 10000) { DRLV.o = null; drWaitDraw(); } }   // 새 값이 끊김 → 공개 화면
 function drLvOn() { return CUR === 'drop' && document.visibilityState === 'visible'; }
+/* 12/1 `실제수익금` (사용자 승인 예시 '샀음 2차 +57,250 · 실제 +…') : 목록 줄에 계획으로 건 날의 실제 손익을 덧붙인다. 자료 = 내 PC drop-live GET /drop/real(Tailscale · 내 기기만)
+   — 공개 자료(drop.json)에는 없고, 이 화면도 메모리에만 둔다. 이 탭이 보일 때만 · 하나씩 · 4초 제한, 받으면 5분 · 못 받으면 1분 뒤 다시. 못 받거나 모양이 다르면 가상 값만 — 오류 글 없음 */
+const DR_RL_URL = 'https://node.tail180b94.ts.net/drop/real';
+const DRRL = { m: new Map(), t: 0, gap: 0, ac: null, seq: 0, redraw: null };   // m : 매수일+장+종목명 → 원
+const drRlOk = j => !!j && j.ok === true && j.v === 1 && Array.isArray(j.rows) && j.rows.length <= 2000 && j.rows.every(r => r && typeof r.d === 'string' && /^\d{8}$/.test(r.d) && (r.m === 'NXT' || r.m === 'KRX')
+  && typeof r.nm === 'string' && r.nm.length >= 1 && r.nm.length <= 40 && Number.isInteger(r.a) && Math.abs(r.a) < 1e10);
+function drRlGo() {
+  if (!drLvOn()) { if (DRRL.ac) { const a = DRRL.ac; DRRL.ac = null; DRRL.seq++; try { a.abort(); } catch (e) { } } return; }
+  if (typeof AbortController !== 'function' || DRRL.ac || Math.abs(Date.now() - DRRL.t) < DRRL.gap) return;
+  const my = ++DRRL.seq, ac = DRRL.ac = new AbortController(); let done = false, lim = null, p = null;
+  const fin = j => {
+    if (done) return; done = true; clearTimeout(lim);
+    if (my !== DRRL.seq) return;   // 그사이 탭을 떠남
+    const ok = drRlOk(j);
+    DRRL.ac = null; DRRL.t = Date.now(); DRRL.gap = ok ? 300000 : 60000;
+    if (!ok) return;
+    const m = new Map(j.rows.map(r => [r.d + r.m + r.nm, r.a])), same = m.size === DRRL.m.size && [...m].every(([k, v]) => DRRL.m.get(k) === v);
+    DRRL.m = m;
+    if (!same && DRRL.redraw) { try { DRRL.redraw(); } catch (e) { } }
+  };
+  lim = setTimeout(() => { try { ac.abort(); } catch (e) { } fin(null); }, 4000);
+  try { p = fetch(DR_RL_URL, { mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: ac.signal }); } catch (e) { p = Promise.reject(e); }
+  Promise.resolve(p).then(r => (r && r.ok ? r.json() : null)).then(fin, () => fin(null));
+}
 function drLvGo() {   // 탭 바꿈 · 화면 켜짐/꺼짐 때 — 보이면 바로 한 번, 안 보이면 멈춤
   const on = drLvOn();
+  drRlGo();
   if (on && (DRLV.tm || DRLV.ac)) return;
   clearTimeout(DRLV.tm); DRLV.tm = null;
   if (!on) { DRLV.seq++; if (DRLV.ac) { const a = DRLV.ac; DRLV.ac = null; try { a.abort(); } catch (e) { } } return; }
@@ -2057,7 +2084,7 @@ function drLvReq() {
     let ok = false; try { ok = drLvOk(j); } catch (e) { }
     if (ok) { DRLV.o = j; DRLV.t = Date.now(); DRLV.poll = Math.max(2, Math.min(60, j.poll)); DRLV.fail = 0; try { drWaitDraw(); } catch (e) { } } else { DRLV.fail++; try { drLvOld(); } catch (e) { } }
     if (!drLvOn()) return;
-    DRLV.tm = setTimeout(() => { DRLV.tm = null; if (drLvOn()) { try { drLvOld(); } catch (e) { } drLvReq(); } }, (ok ? (j.hold ? Math.max(0, 0.25 - Math.abs(Date.now() - t0) / 1000) : DRLV.poll) : DRLV.o && DRLV.o.hold && DRLV.fail < 4 ? 1 : DRLV.o ? Math.min(DRLV.poll, 10) : Math.min(60, 5 * Math.pow(2, Math.min(4, DRLV.fail)))) * 1000);
+    DRLV.tm = setTimeout(() => { DRLV.tm = null; if (drLvOn()) { try { drLvOld(); } catch (e) { } drLvReq(); drRlGo(); } }, (ok ? (j.hold ? Math.max(0, 0.25 - Math.abs(Date.now() - t0) / 1000) : DRLV.poll) : DRLV.o && DRLV.o.hold && DRLV.fail < 4 ? 1 : DRLV.o ? Math.min(DRLV.poll, 10) : Math.min(60, 5 * Math.pow(2, Math.min(4, DRLV.fail)))) * 1000);
   };
   lim = setTimeout(() => { try { ac.abort(); } catch (e) { } fin(null); }, 4000);
   let p;
@@ -2121,8 +2148,9 @@ function drDetail(r) {
   return h + `고가라인보다 <b>${drP(r)}</b> · 낮은 쪽보다 <b>${drQ(r)}</b> · 저가 ${drTm(r)}`;
 }
 function drLine(r) {
-  const res = drL(r) + (r.x ? ' ' + drWn(r.x.pnl) : '');
-  return `<div class="dr-r${r.o ? ' dr-up' : ''}" data-k="${drE(r.key)}"><div class="dr-l1"><span class="dr-m">${drMd(r.d)}</span><span class="dr-n">${drE(r.n)}</span><span class="dr-m" style="font-size:11.5px">${drE(r.m)} · ${drNn(r.N, r.o)}</span><span class="dr-res">${res}</span></div><div style="margin-top:5px">${drBar(r)}</div><div class="dr-l3"><span class="dr-g">1차 ${drSg(r.g, '%p')}</span><span>고가라인 ${drP(r)}</span><span>낮은 쪽 ${drQ(r)}</span><span>${drTm(r)}</span></div></div>`;
+  const a = DRRL.m.get(r.d + r.m + r.n), v = drL(r) + (r.x ? ' ' + drWn(r.x.pnl) : '');
+  const res = a === undefined ? `<span class="dr-res">${v}</span>` : `<span class="dr-res dr-rl"><span>${v} ·</span> <span>실제 ${drWn(a)}</span></span>`;
+  return `<div class="dr-r${r.o ? ' dr-up' : ''}" data-k="${drE(r.key)}"><div class="dr-l1"><span class="dr-m">${drMd(r.d)}</span><span class="dr-n">${drE(r.n)}</span><span class="dr-m" style="font-size:11.5px">${drE(r.m)} · ${drNn(r.N, r.o)}</span>${res}</div><div style="margin-top:5px">${drBar(r)}</div><div class="dr-l3"><span class="dr-g">1차 ${drSg(r.g, '%p')}</span><span>고가라인 ${drP(r)}</span><span>낮은 쪽 ${drQ(r)}</span><span>${drTm(r)}</span></div></div>`;
 }
 const DR_KY = { g: [r => r.g, -1], d: [r => r.d, -1], p: [r => r.p, -1], x: [r => r.x ? r.x.pnl : -1e12, -1], t: [r => r.t, 1] };
 function drList(box, R, drawCal) {
@@ -2154,7 +2182,7 @@ function drList(box, R, drawCal) {
   const mk = ctl.querySelector('[data-k=mk]'), so = ctl.querySelector('[data-k=so]'), q = ctl.querySelector('input');
   mk.value = DR.mk; so.value = DR.so; q.value = DR.q;
   mk.onchange = () => { DR.mk = mk.value; draw(); }; so.onchange = () => { DR.so = so.value; draw(); }; q.oninput = () => { DR.q = q.value; draw(); };
-  drawCal.after = draw; draw();
+  drawCal.after = draw; DRRL.redraw = () => { if (lc.isConnected) draw(); }; draw();
 }
 
 /* ── 도움말 (9/15, 8-3 ⑩ · 같은 날 저녁 사용자 결정으로 구역별 ? 로 재배치) ─────────────────
@@ -2248,6 +2276,7 @@ const HELP_SEC = {
     ['누르면', '아래 전체 목록이 그날 것만 보인다. 다시 누르면 풀린다.']],
   'drop.list': [
     ['줄', '매수일 · 종목명 · 장 · N · 결과. 산 줄은 몇 차까지 샀나와 가상 손익(400만 원씩 · 세금 전).'],
+    ['실제', '계획으로 건 날의 그 종목 당일 실현손익(키움 · 세금 · 수수료 뒤 · 그날 그 종목의 다른 매매도 들어간다). 내 기기(Tailscale)에서만 보이고 공개 자료에는 없다. 그때 실제로 건 금액 · 방식이라 400만 가상과 다르다.'],
     ['막대', '칠한 길이 = 고가라인에서 저가까지 내려온 거리. 빨간 선 = 매수 자리(산 줄은 1 · 2 · 3차, 안 산 줄은 1차), 파란 선 = 손절(N + 4%).'],
     ['1차', '저가가 1차 매수 자리에서 얼마나 — − 는 남은 %p, + 는 지나서 더 내려간 %p.'],
     ['고가라인 · 낮은 쪽', '저가가 그 봉의 고가라인 · 낮은 쪽(전날 15:30 종가와 20:00 가격 중 낮은 값)에서 몇 %. 낮은 쪽의 + 는 저가가 낮은 쪽보다 위라는 뜻.'],
