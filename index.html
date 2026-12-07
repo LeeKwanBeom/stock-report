@@ -181,6 +181,7 @@ button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px soli
 .iq3-tg{font:inherit;color:var(--sub);background:none;border:0;padding:0;margin:0;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap}.iq3-tl{padding:6px 0 2px 1em}.iq3-tl-g{display:grid;grid-template-columns:2.6em repeat(39,minmax(0,1fr));column-gap:1px;row-gap:2px;align-items:center}.iq3-tl-h{font-size:10.5px;line-height:13px;color:var(--sub);font-variant-numeric:tabular-nums}.iq3-tl-lb{font-size:11px;line-height:10px;color:var(--sub);white-space:nowrap}.iq3-c{height:9px;border-radius:1px}.iq3-tl-g .iq3-cr{margin-top:3px}.iq3-c1{background:var(--brand)}.iq3-c2{background:var(--roseDash)}.iq3-c0{background:var(--line)}.iq3-cv{background:var(--wine)}.iq3-tl-s{font-size:12px;color:var(--sub);padding-top:5px;font-variant-numeric:tabular-nums}   /* 11/11 `세표10분` : 세 표 겹침 카드 10분 칸 펼침 그래프(승인 시안 그대로 — docs\세표10분_시안) */
 .iq3-tl-ge{grid-template-columns:2.6em repeat(28,minmax(0,1fr))}.iq3-tl-ed{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)}.iq3-tl-es{padding:0 0 4px}   /* 11/16 `세표저녁` : 펼침 그래프 밑 저녁 줄(승인 시안 v4 그대로 — docs\세표저녁_시안) */
 .iq3-fvw{display:inline-flex;align-items:center;white-space:nowrap}.iq3-fvb{font:inherit;font-size:17px;line-height:1;color:var(--muted);background:none;border:0;padding:6px 0 6px 10px;margin:-6px 0;cursor:pointer}.iq3-fvb.on{color:var(--brand)}.iq3-fv{background:var(--card);border:1px solid var(--roseLine);border-radius:16px;padding:4px 14px 6px;margin:0 0 10px;box-shadow:var(--shadow)}.iq3-fvh{font-size:12px;font-weight:800;color:var(--wine);padding:4px 0 2px}.iq3-fvl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line2)}.iq3-fvh+.iq3-fvl{border-top:0}.iq3-fvl .iq3-fvb{padding:6px 6px 6px 0;font-size:15px}.iq3-fvn{display:flex;align-items:center;min-width:0;white-space:nowrap;overflow:hidden}.iq3-fvs{display:flex;align-items:center;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums}.iq3-fvr{font-size:12px;color:var(--sub)}.iq3-fvr b{color:var(--text);font-weight:700}.iq3-fvx{color:var(--muted);font-weight:400}   /* 시안 `세표관심` */
+.iq3-fvl.iq3-fvl2{display:block}.iq3-fv1,.iq3-fv2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:8px}.iq3-fv1>.iq3-fvn+span,.iq3-fv2>.iq-rt{margin-left:auto;white-space:nowrap}.iq3-fv2{padding:1px 0 0 19px;font-variant-numeric:tabular-nums}.iq3-fv2 .sub{font-size:12px}.iq3-fvn>.iq-sec{margin-right:.3em}.iq3-fv1>.iq3-fvn{flex-wrap:wrap;overflow:visible}   /* 12/7 `관심섹터대금` : 관심 띠 한 종목 = 두 줄(세 표 밖 종목은 그 전 한 줄) */
 .iq3-fvl{flex-wrap:wrap}.iq3-fvs{margin-left:auto}   /* 11/12 `세표관심` 사용자 결정 : 띠 줄은 넘칠 때만 순위 · 등락률을 아랫줄로(좁은 폭 · 긴 이름에서 이름이 잘리지 않게) — 다 들어가면 승인 시안 모양 그대로 */
 .hg-on,.hg-no,.hg-na{font-size:10.5px;padding:0 6px;border-radius:10px;white-space:nowrap}.hg-on{background:var(--rose);color:var(--wine);border:1px solid var(--roseLine)}.hg-no{border:1px dashed var(--sub);color:var(--sub)}.hg-na{border:1px solid var(--sub);color:var(--sub)}   /* 10/16 `호가1억칩` (사용자 결정 ③ — 추천대로) : 세 표 겹침 카드 셋째 줄 맨 앞. 통과 = 채움(복기 '지킴' .b-ok 와 같은 톤 — 경고칩 .wc-on 의 경고 색과 가른다) · 1억 없음 = 점선 회색 · 못 받음(호가?) = 실선 회색. 높이는 .wc-* 와 같게(테두리 1px + padding 0). 다크는 변수만 */
 .hg-c+.hg-c{border-left:1px solid var(--roseLine);margin-left:5px;padding-left:5px}.hg-no .hg-c+.hg-c{border-left:1px dashed var(--sub)}   /* 10/20 `호가칸막이` (사용자 결정 A — 375px 시안 그대로) : 호가 칩 안을 칸으로 나눠 얇은 세로 선 — 통과 '1억 | 가격 | 금액' 세 칸(실선 --roseLine = 칩 테두리 색) · 미달 '1억 없음 | 최대 n.nn억' 두 칸(점선 --sub = 칩 테두리 모양). 붙어 있으면 '1억 210,500원' 이 한 금액(1억 21만 500원)으로 읽혀서. 굵게 없음(굵게 = 종목명 · 순위). 호가? 는 그대로. 값 · 기준 그대로, 모양만 */
@@ -1257,14 +1258,14 @@ function iq3Section(d, c2) {
               const f = fvInfo[c];
               const b = el('button', 'iq3-fvb on', '♥︎'); b.type = 'button'; b.onclick = () => fvToggle(c, n);
               const nmE = el('span', 'iq3-name' + (!f ? ' iq3-fvx' : f.out ? ' iq-out' : ''), n);
-              const left = add(el('span', 'iq3-fvn'), b, f && f.star ? el('span', 'iq3-star', f.star) : null, heroLink(c, '1110', nmE) || nmE);
-              const right = el('span', 'iq3-fvs');
-              if (!f) add(right, el('span', 'iq3-fvr', '이 회차 세 표 밖'));
-              else {
-                const r = el('span', 'iq3-fvr'); [['누적 ', 0], [' · 1시간 ', 1], [' · 10분 ', 2]].forEach(([lb, i]) => add(r, document.createTextNode(lb), el('b', null, f.rk[i])));
-                add(right, r, f.pct !== null ? pctEl(f.pct) : null);
-              }
-              add(fvBox, add(el('div', 'iq3-fvl'), left, right));
+              const sc = iq3Sec[c];   // 12/7 `관심섹터대금` : 섹터 이름표 = 아래 카드와 같은 것(같은 회차 티마 카드)
+              const left = add(el('span', 'iq3-fvn'), b, f && f.star ? el('span', 'iq3-star', f.star) : null, sc ? el('span', 'iq-sec', sc.join('·') + ' ') : null, heroLink(c, '1110', nmE) || nmE);
+              if (!f) { add(fvBox, add(el('div', 'iq3-fvl'), left, add(el('span', 'iq3-fvs'), el('span', 'iq3-fvr', '이 회차 세 표 밖')))); return; }
+              /* 12/7 `관심섹터대금` : 두 줄 — 윗줄 섹터 · 종목명 · 등락률, 아랫줄 세 순위 · 거래대금 순위 칩 · 억(아래 카드 둘째 줄과 같은 모양 · 같은 값 inq3Card) */
+              const r = el('span', 'iq3-fvr'); [['누적 ', 0], [' · 1시간 ', 1], [' · 10분 ', 2]].forEach(([lb, i]) => add(r, document.createTextNode(lb), el('b', null, f.rk[i])));
+              const am = el('span', 'iq-rt');
+              if (f.amt) { add(am, el('span', 'iq-rk', f.amt.rk === null ? '100위 밖' : `${f.amt.rk}위`)); if (f.amt.rk !== null && f.amt.eok !== null) add(am, el('span', 'sub', `${f.amt.eok.toLocaleString()}억`)); }
+              add(fvBox, add(el('div', 'iq3-fvl iq3-fvl2'), add(el('div', 'iq3-fv1'), left, f.pct !== null ? pctEl(f.pct) : null), add(el('div', 'iq3-fv2'), r, am)));
             });
           };
           codes.forEach(c => {
@@ -1377,7 +1378,7 @@ function iq3Section(d, c2) {
             const fvB = el('button', 'iq3-fvb'); fvB.type = 'button'; fvB.onclick = () => fvToggle(c, nmTxt);
             const row = add(el('div', 'row iq3-row'), add(el('div', 'iq3-l1'), nm, add(el('span', 'iq3-fvw'), rt, fvB)), l2, add(el('div', 'iq3-l3'), hgC, n15S), wcL, srPanel);
             fvRows[c] = { row, btn: fvB, out35 }; fvCodes.push(c);
-            fvInfo[c] = { star, out: out35 || outT, pct: a ? a['등락률'] : null, rk: ['당일누적', '1시간', '10분'].map(g => rk3(c, g)) };
+            fvInfo[c] = { star, out: out35 || outT, pct: a ? a['등락률'] : null, rk: ['당일누적', '1시간', '10분'].map(g => rk3(c, g)), amt: a ? { rk: num(a['거래대금순위']), eok: num(a['거래대금억']) } : null };
             (out35 ? iq3Hide : iq3List).appendChild(row);   // 10/19 세표35숨김 : 35위 밖은 접힘 쪽 · 10/20 `세표네줄` : 네 줄
             (out35 ? pkOrdOut : pkOrd).push(c);   // 11/17 `호가창정렬` : 바로 위 줄과 같은 갈래
           });
@@ -2222,7 +2223,7 @@ const HELP_SEC = {
     ['-13% 칩 (코드 뒤)', '위 거리가 25% 안(화면 숫자로 -24% 까지)인 종목은 숫자를 칩으로 표시한다. 종목명이 그어진 종목은 칩 없이 숫자만 — 훑을 때 건너뛰라는 표시와 겹치지 않게. 25 는 사용자가 정한 숫자로 강의 기준이 아니다. 판정 · 채점에 안 쓴다.'],   // 11/2 `세표25칩`
     ['종목명 · (005930) 누르기', '안드로이드에서 종목명을 누르면 영웅문S# 호가주문, (005930) 을 누르면 종목차트가 그 종목으로 바로 바뀐다(확인 창 없음). 화면만 바꾸고 주문은 안 낸다 — 주문 전에 영웅문 쪽 종목명을 본다. 반응이 없거나 오류 화면이면 키움이 주소를 바꾼 것 — 뒤로 가기 뒤 돋보기로. PC 에서는 누를 수 없다.'],   // 10/22 `세표영웅문링크` · `세표차트링크` (사용자 결정 A안 — 예시 글자 그대로)
     ['♡ · ♥ (등락률 옆)', '눌러서 그 종목을 고른다(♥) — 고른 종목은 제목 밑 \'관심\' 띠에 모인다. 다시 누르면 빠진다(♡). 대금 35위 밖 접힘 안 종목도 고를 수 있다. 사람이 고른 표시일 뿐 — 판정 · 채점 · 정렬 · 기록에 안 쓴다.'],   // 11/12 `세표관심` (사용자 승인 문구 그대로)
-    ['관심 n (제목 밑 띠)', '고른 순서대로 한 종목 한 줄 : ★·☆ · 종목명(카드와 같은 취소선 · 안드로이드면 누르면 영웅문 호가주문) · 누적 · 1시간 · 10분 순위 · 등락률. 지금 회차 세 표에 없는 종목은 이름이 회색이고 \'이 회차 세 표 밖\'. 띠의 ♥ 를 누르면 빠진다. 날짜별로 PC(티마 \'계획\' 화면)와 호가창 탭 맨 위에 같이 보인다 — 다음 날은 빈 띠. PC 에 못 닿으면 이 폰에 두고 띠 머리에 \'PC 미반영 n\', 닿으면 저절로 맞춘다.'],
+    ['관심 n (제목 밑 띠)', '고른 순서대로 한 종목 두 줄 : 윗줄 ★·☆ · 섹터 이름표 · 종목명(카드와 같은 취소선 · 안드로이드면 누르면 영웅문 호가주문) · 등락률, 아랫줄 누적 · 1시간 · 10분 순위 · 거래대금 순위 칩 · 억 — 섹터 · 대금은 아래 카드와 같은 값. 지금 회차 세 표에 없는 종목은 한 줄 — 이름이 회색이고 \'이 회차 세 표 밖\'. 띠의 ♥ 를 누르면 빠진다. 날짜별로 PC(티마 \'계획\' 화면)와 호가창 탭 맨 위에 같이 보인다 — 다음 날은 빈 띠. PC 에 못 닿으면 이 폰에 두고 띠 머리에 \'PC 미반영 n\', 닿으면 저절로 맞춘다.'],
     ['~~종목명~~ 취소선', '훑을 때 건너뛰라는 표시 — 셋 중 하나면 긋는다. ① 거래대금 35위 밖(100위 밖 포함) — 이 종목은 위 목록에서 빠져 아래 ▸ 대금 35위 밖 접힘 안에 그어진 채로 있다. 35 = 강의 당일주도주 검색식의 "거래대금 순위 상위 35"(대조표 C4). 대금 순위 값이 없으면(윗줄 · 둘째 줄 오른쪽이 빈 줄) 이 이유로는 긋지 않고 위에 둔다. ② 종목명에 레버리지. ③ 신규주 = 상장 30일 이내("신규주" 표시와 같은 목록, 섹터명과 무관) — 상장일을 모르는 종목은 긋지 않는다. 판정에 안 쓴다 — ★ · ☆ · 코드 · 오른쪽 숫자 · 둘째 줄부터는 그대로 둔다.'],   // 10/19 세표35숨김 (사용자 결정) : ① 은 접힘 안에서 보인다
     ['15위 안 n/m회차 (셋째 줄 오른쪽)', '09:00 칸부터 제목 회차 칸까지 자료가 있는 10분 칸 m 개 중 이 종목이 세 표 모두 15위 안이었던 칸 n 개. 15:20 카드 화면에 저녁 칸(15:30 ~ 20:00)이 온 뒤엔 그 저녁 칸도 m · n 에 합쳐 센다(저녁만 센 수는 펼친 그래프 밑 "저녁 15위 안 n/m회차"). 칸 =키움 10분 표의 기준 시각(09:00 · 09:10 … 15:20, 하루 39칸) — 수집 회차의 칸(09:05 회차 = 09:00 칸 · 10:00 ~ 14:00 정각 · 14:50 · 15:00 · 15:10 · 15:20)은 수집 회차 자료, 나머지 29칸은 따로 10분마다 받는 자료다. 자료가 없는 칸은 m 에 안 세고, 한 간격만 못 받은 칸은 m 에 세고 n 에 안 센다. 카드에 나오는 종목은 제목 회차에 세 표 모두 20위 안인 종목 그대로 — 칸 수만 15위로 센다(사용자가 정한 숫자). 누르면 그래프가 펼쳐진다(▸ → ▾). 10분 자료가 없는 날(11/11 까지)은 칸 대신 수집 회차(약 1시간)로 센다 — ▸ · 그래프 없음.'],   // 11/11 `세표10분`
     ['★ (이름 앞)', '15위 안 n/m회차 에서 n = m — 09:00 칸부터 제목 회차까지(저녁 칸이 온 뒤엔 저녁 칸까지) 자료가 있는 모든 10분 칸에서 세 표 모두 15위 안이었던 종목. 첫 칸뿐인 아침엔 15위 안 종목이 모두 붙고, 한 간격이라도 못 받은 칸이 있는 날은 아무도 안 붙는다(n/m 과 같은 뜻 — 칸 수 하한은 두지 않는다). 10분 자료가 없는 날은 칸 대신 수집 회차로 같은 뜻(n = m).'],   // 11/11 `세표10분`
