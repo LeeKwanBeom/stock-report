@@ -6,7 +6,7 @@
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#fbf5f4",
   "theme_color": "#7a0c17",
