@@ -278,16 +278,11 @@ button.pk-cell.pk-on{background:var(--rose);box-shadow:inset 0 0 0 1.5px var(--w
    호가창 탭 열지도. --hcR = --up 의 RGB(밝게 #ff0000 · 다크 #ff4d4d) — 1억 미만 칸 바탕 · 합계 막대. 다크는 변수만 */
 :root{--hcR:255,0,0}
 :root[data-theme="dark"]{--hcR:255,77,77}
-.hc-lg{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--sub);margin:0 2px 10px}
-.hc-lg i{display:inline-block;width:16px;height:10px;border-radius:2px}
 .hc-row{display:flex;align-items:baseline;gap:6px;padding:9px 0;border-top:1px solid var(--line2);cursor:pointer}
-.hc-row.hc-first{border-top:0;padding-top:2px}
 .hc-nm{font-weight:700}
 .hc-cd{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
 .hc-cnt{margin-left:auto;font-size:12px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
 .hc-cnt b{color:var(--up);font-weight:700;font-size:13px}
-.hc-ar{color:var(--muted);font-size:11px;width:10px;text-align:right}
-.hc-sep{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);padding:10px 0 2px;border-top:1px dashed var(--line);cursor:pointer}
 .hc-box{padding:2px 0 10px}
 .hc-m{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-numeric:tabular-nums}
 .hc-m th{font-weight:400;color:var(--sub);padding:0 1px 2px;text-align:center;font-size:10.5px;letter-spacing:-.2px}
@@ -1073,8 +1068,7 @@ function renderLive(d) {
     }
   }
 
-  const iq3R = iq3Section(d, c2);   // 11/17 `선별카드` : 세 표 겹침 카드 구역을 아래 함수로 뺐다 (장중 화면은 그대로 · 같은 셈을 쓰던 선별 탭은 12/1 `탭삭제` 로 지움)
-  HC.ord = { date: String(d.date || ''), codes: iq3R.order };   // 11/17 `호가창정렬` : 호가창 탭 목록 차례 = 이 카드에 보이는 차례(카드를 못 셈한 회차는 null — 호가 파일 차례)
+  iq3Section(d, c2);   // 11/17 `선별카드` : 세 표 겹침 카드 구역을 아래 함수로 뺐다 (장중 화면은 그대로 · 같은 셈을 쓰던 선별 탭은 12/1 `탭삭제` 로 지움) · 12/7 `호가창목록지움` : 돌려주던 카드 차례(호가창 목록용)는 뺌
   add(box, el('div', 'foot', `관찰 전용 · 생성 ${d.generated || '—'}`));
 }
 
@@ -1143,7 +1137,6 @@ function iq3Section(d, c2) {
   const iq3 = arr(d.inq3Flow).filter(r => String(r['시각']) <= '1520');
   const iq3T = [...new Set(iq3.map(r => String(r['시각'])))].sort();
   const iq3At = iq3T.length ? iq3T[iq3T.length - 1] : '';
-  let pkOrd = null;   // 11/17 `호가창정렬` : 호가창 탭이 쓰는 돌려줄 값 — 카드에 보이는 차례(위 목록 → 대금 35위 밖 접힘)의 종목코드 · 셈하지 못한 회차는 null
   if (iq3At || ymd < IQ3_FROM) {
     add(c2, labelWith('조회순위 세 표 겹침' + (iq3At ? ` (${+iq3At.slice(0, 2)}:${iq3At.slice(2)} 키움 · 당일누적 · 1시간 · 10분 각 20위)` : ''), 'live.inq3'));
     if (!iq3At) add(c2, el('div', 'empty', '이날은 세 간격 수집 전 (지난 기록은 1분 간격뿐)'));
@@ -1171,7 +1164,6 @@ function iq3Section(d, c2) {
         const in3N = (t, c) => in3(t, c) && IQ3_GAPS.every(g => { const v = num(iq3By[t][g][c]['조회순위']); return v !== null && v <= IQ3_N; });   // 10/7 : 회차 수만 IQ3_N 위 안
         const rk3 = (c, g) => cur[g][c]['조회순위'];
         const codes = Object.keys(cur['당일누적'] || {}).filter(c => in3(iq3At, c)).sort((a, b) => (num(rk3(a, '당일누적')) ?? 99) - (num(rk3(b, '당일누적')) ?? 99));
-        pkOrd = []; const pkOrdOut = [];   // 11/17 `호가창정렬` : 위 목록 차례 · 대금 35위 밖 접힘 차례 — 끝에 이어 붙인다 (세 표에 모두 든 종목이 없으면 빈 배열)
         if (!codes.length) add(c2, el('div', 'empty', '세 표에 모두 든 종목 없음'));
         else {
           const iq3Sec = {};   // 해답지 iqSec 와 같은 규칙, 회차만 이 카드의 회차
@@ -1354,9 +1346,7 @@ function iq3Section(d, c2) {
             fvRows[c] = { row, btn: fvB, out35 }; fvCodes.push(c);
             fvInfo[c] = { star, out: out35 || outT, pct: a ? a['등락률'] : null, rk: ['당일누적', '1시간', '10분'].map(g => rk3(c, g)), amt: a ? { rk: num(a['거래대금순위']), eok: num(a['거래대금억']) } : null };
             (out35 ? iq3Hide : iq3List).appendChild(row);   // 10/19 세표35숨김 : 35위 밖은 접힘 쪽 · 10/20 `세표네줄` : 네 줄
-            (out35 ? pkOrdOut : pkOrd).push(c);   // 11/17 `호가창정렬` : 바로 위 줄과 같은 갈래
           });
-          pkOrd.push(...pkOrdOut);   // 11/17 `호가창정렬` : 위 목록 → 대금 35위 밖 접힘 = 화면에 보이는 차례
           add(c2, fvBox);
           add(c2, iq3List.childNodes.length ? iq3List : el('div', 'empty', `대금 ${IQ_OUT}위 안 종목 없음`));   // 10/19 세표35숨김
           if (iq3Hide.childNodes.length) add(c2, add(el('details', 'iq3-det'), el('summary', null, `대금 ${IQ_OUT}위 밖 ${iq3Hide.childNodes.length}종목`), iq3Hide));   // 10/19 세표35숨김 (사용자 결정) : 0 이면 줄 없음
@@ -1368,7 +1358,6 @@ function iq3Section(d, c2) {
       }
     }
   }
-  return { at: iq3At, order: pkOrd };
 }
 
 /* 12/7 `조건검색끄기` (사용자 결정 "추천대로 전부" — 솎아내기 · 기록 D:\stock docs\솎아내기_이행\조건검색끄기.md) : 숨긴 시계열 탭(9/14 밤 ~ 11/12 숨김)의
@@ -1489,11 +1478,13 @@ setInterval(() => { if (document.visibilityState === 'visible' && FS.date) fsSyn
    카드를 못 셈한 날(수집 전 · 수집 실패)은 모두 파일 차례. 1억 = 위와 같은 C10 강의 숫자 — 새 숫자 없음
    11/22 `호가창저녁합계` (사용자 요청) : 종목 줄 '1억 이상 n / m칸' 과 '1억 이상 한 번도 없는 종목' 줄은 저녁 회차(있는 날)까지 합친다 — 목록 · 차례는 그대로 장중
    같은 날 `카드밖접기` (사용자 결정 — 예시 그대로) : 카드를 셈한 날은 카드에 없는 종목(10분 표에만 — 11/17 KODEX 레버리지 등)을 1억과 상관없이 위 목록 · 1억 없는 줄에서
-   빼 '세 표 카드 밖 종목 n' 접힌 줄로(1억 없는 줄 밑 · 지난 회차 줄 위 · 안은 파일 차례 · 처음엔 접힘). 그래서 위 목록 = 라벨 그대로 세 표 겹침 종목. 카드를 못 셈한 날은 그 줄 없음 */
+   빼 '세 표 카드 밖 종목 n' 접힌 줄로(1억 없는 줄 밑 · 지난 회차 줄 위 · 안은 파일 차례 · 처음엔 접힘). 그래서 위 목록 = 라벨 그대로 세 표 겹침 종목. 카드를 못 셈한 날은 그 줄 없음
+   12/7 `호가창목록지움` (사용자 결정 — 예시 그대로 · "지금 해당 기능은 안 쓰고 있어") : 위 목록(제목 '세 표 겹침 종목 매수 1~10호가' · 색 설명 줄 · 종목 줄 · 접힌 줄 셋)을
+   지웠다 — 탭 = 맨 위 '관심 n' 묶음(hcFav)만, ♥ 가 없는 날은 안내 한 줄. 위 11/17 목록 · `호가창정렬` · `카드밖접기` 글은 지운 목록의 이력. 자료 파일 · 셈(hcPrep) 그대로 */
 const HC_EOK = 1e8, HC_FROM = '20261019';
 const HC_TL = ['9:05', '10시', '11시', '12시', '13시', '14시', '14:50', '15:00', '15:10'];
 const HC_GRP = [{ name: '장중', cols: [0, 1, 2, 3, 4, 5] }, { name: '종베 직전', z: 1, cols: [6, 7, 8] }];
-const HC = { date: null, err: null, gen: 0, dj: {}, open: {}, past: false, none: false, out: false, ord: null };   // dj : 날짜 → { v: 자료 | Error | undefined, gen, busy } · none · out : 11/17 `호가창정렬` · `카드밖접기` 1억 없는 종목 · 카드 밖 종목 줄 펼침 · ord : { date, codes } 장중 탭 세 표 카드 차례
+const HC = { date: null, err: null, gen: 0, dj: {} };   // dj : 날짜 → { v: 자료 | Error | undefined, gen, busy } · 12/7 `호가창목록지움` : 목록 펼침(open · past · none · out) · 카드 차례(ord) 칸 뺌
 const hcFmt = m => (Math.floor(m / 1e7) / 10).toFixed(1);
 function hcSet(ymd, err) {   // 장중 탭이 날짜 자료를 받을 때(loadDate) — 두 탭이 같은 날
   HC.date = ymd || null; HC.err = err || null;
@@ -1630,49 +1621,9 @@ function drawHoga() {
   }
   let D;
   try { D = hcPrep(e.v, ymd); } catch (x) { add(box, el('div', 'empty', '호가 자료를 못 불러왔습니다 : ' + x.message)); return; }
-  hcFav(box, ymd, D);   // 11/18 `관심연동` : 맨 위 '관심 n' 묶음 — 아래는 지금 목록 그대로(종목 줄 ♡/♥ 만 더함)
-  const fvOn = new Set(fsList(fsGet(ymd)).map(x => x[0]));
+  hcFav(box, ymd, D);   // 11/18 `관심연동` : 맨 위 '관심 n' 묶음 — 12/7 `호가창목록지움` : 그 아래 세 표 겹침 종목 목록(제목 · 색 설명 줄 · 접힌 줄 셋)은 지움(사용자 결정) · 이 묶음만
   if (!D.st.length) { add(box, el('div', 'empty', '이날 호가 기록 없음')); return; }
-  add(box, add(el('div', 'label'), el('span', null, `세 표 겹침 종목 매수 1~10호가 · 회차 ${D.nt}/9` + (D.ne === null ? '' : ` · 저녁 ${D.ne}/5`))));   // 11/18 `저녁호가` : 저녁 파일이 있는 날만 꼬리
-  const lg = el('div', 'hc-lg');
-  lg.innerHTML = '<i style="background:rgba(var(--hcR),0.05)"></i><i style="background:rgba(var(--hcR),0.17)"></i><i style="background:rgba(var(--hcR),0.30)"></i><span>1억에 가까울수록 진하게</span><i style="background:var(--up);margin-left:8px"></i><span>1억 이상</span><i style="background:rgba(var(--hcR),0.17);outline:2px solid var(--text);outline-offset:-2px;margin-left:8px"></i><span>회차 1위 칸</span><span style="margin-left:8px">숫자 단위 억</span>';
-  add(box, lg);
-  const card = el('div', 'card');
-  let first = true;
-  const line = s => {
-    const open = HC.open[s.c] === true;
-    const nr = s.nr, tot = s.tot;
-    const r = el('div', 'hc-row' + (first ? ' hc-first' : '')); first = false;
-    r.setAttribute('role', 'button'); r.setAttribute('aria-expanded', open ? 'true' : 'false');
-    const cnt = el('span', 'hc-cnt', '1억 이상 '); add(cnt, el('b', null, String(tot)), document.createTextNode(` / ${nr * 10}칸`));
-    add(r, hcFvBtn(ymd, s.c, s.n, fvOn.has(s.c)), el('span', 'hc-nm', s.n), el('span', 'hc-cd', `(${s.c})`), cnt, el('span', 'hc-ar', open ? '▾' : '▸'));   // 11/18 `관심연동` : 이름 앞 ♡/♥
-    r.onclick = () => { if (HC.open[s.c]) delete HC.open[s.c]; else HC.open[s.c] = true; drawHoga(); };
-    add(card, r);
-    if (open) add(card, add(el('div', 'hc-box'), hcHeat(s, D.maxS), hcEve(s, D.maxS)));   // 11/18 `저녁호가` : 저녁 표(저녁 파일이 있는 날만)
-  };
-  /* 11/17 `호가창정렬` : 카드 차례(HC.ord — 같은 날짜일 때만) → 그 밖은 파일 차례(안정 정렬). 1억 이상 칸이 한 번도 없던 종목은 아래 접힌 줄.
-     같은 날 `카드밖접기` : 카드를 셈한 날은 카드에 없는 종목(10분 표에만)을 1억과 상관없이 '세 표 카드 밖 종목' 접힌 줄로 — 카드를 못 셈한 날은 그 줄 없이 모두 위 */
-  const okOrd = !!HC.ord && HC.ord.date === ymd && Array.isArray(HC.ord.codes);
-  const ord = okOrd ? HC.ord.codes : [];
-  const oi = {}; ord.forEach((c, i) => { if (oi[c] === undefined) oi[c] = i; });
-  const byOrd = a => a.map((s, i) => [s, i]).sort((x, y) => ((oi[x[0].c] ?? 1e9) - (oi[y[0].c] ?? 1e9)) || (x[1] - y[1])).map(x => x[0]);
-  const all = byOrd(D.st.filter(s => s.in));
-  const inSt = okOrd ? all.filter(s => oi[s.c] !== undefined) : all;   // 카드 종목(카드를 못 셈한 날은 모두)
-  const outSt = okOrd ? all.filter(s => oi[s.c] === undefined) : [];   // 카드 밖 종목 — 파일 차례
-  inSt.filter(s => s.tot > 0).forEach(line);
-  const fold = (list, txt, k) => {   // 접힌 줄(누르면 펼침 · 다시 누르면 접힘) — k = HC 의 펼침 칸 이름
-    if (!list.length) return;
-    const sp = el('div', 'hc-sep'); sp.setAttribute('role', 'button'); sp.setAttribute('aria-expanded', HC[k] ? 'true' : 'false');
-    add(sp, document.createTextNode(`${txt} ${list.length} `), el('span', 'hc-ar', HC[k] ? '▾' : '▸'));
-    sp.onclick = () => { HC[k] = !HC[k]; drawHoga(); };
-    add(card, sp);
-    first = true;
-    if (HC[k]) list.forEach(line);
-  };
-  fold(inSt.filter(s => !s.tot), '1억 이상 한 번도 없는 종목', 'none');
-  fold(outSt, '세 표 카드 밖 종목', 'out');
-  fold(D.st.filter(s => !s.in), '지난 회차에만 든 종목', 'past');
-  add(box, card);
+  if (!fsList(fsGet(ymd)).length) add(box, el('div', 'empty', '관심 종목 없음 — 장중 탭 세 표 겹침 카드에서 ♡ 를 누르면 여기 보입니다'));   // 12/7 `호가창목록지움` (사용자 승인 글 그대로) : ♥ 가 없는 날 빈 화면 대신
 }
 
 /* ── 12/1 `하락률탭` (사용자 결정 — 승인 시안 세 줄판, 원본 D:\stock docs\하락률탭\시안\ · 기록 docs\하락률탭_기록.md) ─────────────────
@@ -2047,14 +1998,15 @@ const HELP = {
       ['9~10시', '보기만(M8 — 가장 손실이 많이 나는 구간). 장중 매매 판단을 이 탭으로 하지 않는다.'],
       ['오후', '어느 섹터가 가속 중인지 눈에 익혀 둔다.']]]] },
   // 11/17 `호가창탭` : 도움말 글은 초안 — 사용자 승인 대기(기록 D:\stock docs\호가창탭_기록.md '도움말 초안')
-  hoga: { title: '호가창 탭', lead: '그날 조회순위 세 표 카드에 든 종목의 매수 1~10호가에 걸린 돈(호가 × 잔량)을 회차별로 보는 표. 보기만 — 판정 · 채점 · 표본과 무관하다.', groups: [
+  // 12/7 `호가창목록지움` (사용자 승인 — 예시 그대로) : 첫 줄 · '종목' · '저녁' 끝 두 문장을 관심(♥) 묶음만 남은 탭에 맞춤
+  hoga: { title: '호가창 탭', lead: '관심(♥) 종목의 매수 1~10호가에 걸린 돈(호가 × 잔량)을 회차별로 보는 표. 보기만 — 판정 · 채점 · 표본과 무관하다.', groups: [
     ['읽기', [
-      ['종목', '장중 회차(9:05 · 10시 ~ 14시 매시 · 14:50 · 15:00 · 15:10)마다 그 회차 조회순위 10분 표 종목(세 표 카드 종목은 모두 든다)의 호가를 받는다. 목록 = 마지막 회차의 종목, 차례는 장중 탭 세 표 겹침 카드에 보이는 차례(위 목록 → 대금 35위 밖) 그대로. 그날 1억 이상 칸이 한 번도 없던 카드 종목은 맨 아래 "1억 이상 한 번도 없는 종목" 줄, 카드에 없는 종목(10분 표에만)은 1억과 상관없이 그 밑 "세 표 카드 밖 종목" 줄, 그 전 회차에만 들었던 종목은 "지난 회차에만 든 종목" 줄 — 누르면 펼쳐진다. 그날 카드를 못 셈했으면(수집 실패) 카드 밖 줄 없이 모두 위에 호가 파일 차례로. 종목을 누르면 그 아래 표가 열린다(여러 개 같이).'],
+      ['종목', '장중 탭 세 표 겹침 카드에서 ♥ 한 종목을 고른 차례대로, 표를 펼친 채 보인다. ♥ 를 누르면 빠진다. 호가는 장중 회차(9:05 · 10시 ~ 14시 매시 · 14:50 · 15:00 · 15:10)마다 그 회차 조회순위 10분 표 종목만 받으므로, 그날 그 표에 한 번도 안 든 종목은 \'호가 기록 없음\'.'],
       ['칸', '숫자 = 그 호가 칸에 걸린 매수 금액, 억 단위 소수 한 자리(0.1억 아래는 버림 — 9,800만 = 0.9). 1억 이상 = 꽉 찬 빨강, 그 밖은 1억에 가까울수록 진하게. 테두리 = 그 회차에서 가장 큰 칸.'],
       ['· 와 -', '· = 그 회차엔 그 종목이 카드에 없었음. - = 호가를 못 받았거나 그 칸에 호가가 없음.'],
       ['1억 · 합계', '1억 = 그 회차 10칸 중 1억 이상 칸 수. 합계 = 10칸 합(막대 높이는 그날 모든 종목 가운데 가장 큰 합계 기준). 종목 줄 오른쪽 "1억 이상 n / m칸" = 그날 그 종목이 든 회차(장중 · 저녁)를 모두 합친 수.'],
       ['15:20 · 1억', '15:20 회차는 종가 동시호가 중이라 매수 칸이 3칸뿐이어서 뺀다. 1억은 강의 숫자(C10 — 장중 탭 호가 1억 칩과 같은 표시).'],
-      ['저녁', '11/20 부터 저녁 회차(16시 · 17시 · 18시 · 19시 · 20시 — 20시는 20:00 장 끝 잔량)마다 그 회차 저녁 조회순위 10분 표 종목의 호가(KRX · NXT 저녁장 통합)를 받아, 종목을 펼치면 장중 표 아래 "저녁" 표로 보인다 — 칸 · 색 · 1억 · 합계는 장중과 같은 꼴 · 같은 자. 저녁 표의 · = 그 회차엔 저녁 세 표에 없었음. 저녁에 한 번도 안 든 종목은 "저녁 · 기록 없음" 한 줄. 목록 · 차례는 장중만 — 저녁에만 든 종목은 여기 안 나온다. 종목 줄 "1억 이상 n / m칸" 과 "1억 이상 한 번도 없는 종목" 줄은 저녁 회차까지 합친다.'],
+      ['저녁', '11/20 부터 저녁 회차(16시 · 17시 · 18시 · 19시 · 20시 — 20시는 20:00 장 끝 잔량)마다 그 회차 저녁 조회순위 10분 표 종목의 호가(KRX · NXT 저녁장 통합)를 받아, 종목을 펼치면 장중 표 아래 "저녁" 표로 보인다 — 칸 · 색 · 1억 · 합계는 장중과 같은 꼴 · 같은 자. 저녁 표의 · = 그 회차엔 저녁 세 표에 없었음. 저녁에 한 번도 안 든 종목은 "저녁 · 기록 없음" 한 줄. 저녁에만 든 종목은 \'호가 기록 없음\'. 종목 줄 "1억 이상 n / m칸" 은 저녁 회차까지 합친다.'],
       ['날짜 · 갱신', '날짜 줄은 장중 탭과 같다(고른 날을 두 탭이 같이 쓴다). 호가 기록은 10/19 부터. 장중엔 회차 갱신(09:12 ~ 15:12)마다 그날 회차가 늘어나고, 저녁엔 갱신(16:07 ~ 19:07 · 20:12)마다 저녁 칸이 늘어난다.']]]] },
   // 11/23 `실시간탭` 회차 3 : 도움말 글은 초안(기록 D:\stock docs\호가금액_기록.md 18절)
   rt: { title: '실시간 탭', lead: 'PC 의 호가 금액 화면(hoga-live)을 이 탭 안에 그대로 띄운다 — 고른 한 종목의 매도 · 매수 10호가와 칸마다 걸린 돈. 보기만 — 판정 · 채점 · 표본과 무관하다.', groups: [
