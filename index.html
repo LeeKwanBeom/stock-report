@@ -77,7 +77,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 "Pretendard 
 /* 9/13 : 윗변은 폰 상태 표시줄 색(theme-color = --heroA) 한 색으로 시작해 아래로 대각선 그라데이션에 섞임 */
 .hero{color:#fff;background:linear-gradient(180deg,var(--heroA) calc(env(safe-area-inset-top, 0px) + 6px),var(--heroFade) calc(env(safe-area-inset-top, 0px) + 44px)),linear-gradient(135deg,var(--heroA) 0%,var(--heroB) 58%,var(--heroC) 100%);box-shadow:var(--heroShadow)}
 .hero .wrap{padding:calc(14px + env(safe-area-inset-top, 0px)) 18px 18px}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:rgba(0,0,0,.18);margin-bottom:18px}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:rgba(0,0,0,.18);margin-bottom:18px}
 .tabs button{padding:6px 0;border:0;border-radius:9px;background:transparent;color:rgba(255,255,255,.72);font:inherit;font-size:12.5px;cursor:pointer}
 .tabs button.on{background:#fff;color:#7a0c17;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .tabs button:focus-visible{outline:2px solid #fff;outline-offset:1px}
@@ -93,7 +93,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 "Pretendard 
 .thm-btn span{display:inline-flex;align-items:center;gap:4px}
 .thm-btn svg{width:13px;height:13px;flex:none}
 .thm-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
-/* 11/12 티마계획링크 : 머리 줄 '티마 · 계획 ↗' = 티마 앱(Tailscale · 내 기기끼리만) 첫 화면을 새 탭으로 — 계획 화면은 거기 머리 '계획'(같은 출처 길). /plan/ 바로 링크는 계획 서버가 다른 사이트에서 연 창을 403 으로 막아 안 씀(plan-view.ps1 연속 클릭 가로채기 막기 · 사용자 승인 배치) */
+/* 11/12 티마계획링크 : 머리 줄 '티마 · 계획 ↗' = 티마 앱(Tailscale · 내 기기끼리만) 첫 화면을 새 탭으로 — 계획 화면은 거기 머리 '계획'(같은 출처 길). /plan/ 바로 링크는 계획 서버가 다른 사이트에서 연 창을 403 으로 막아 안 씀(plan-view.ps1 연속 클릭 가로채기 막기 · 사용자 승인 배치) · 12/11 `매매기능삭제` (사용자 결정 — 계획 화면 지움) : 글자 '티마 ↗'(주소 그대로) */
 .hd-tima{flex:none;margin-left:auto;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;border:1.5px solid rgba(255,255,255,.7);background:rgba(0,0,0,.15);color:#fff;font-size:12px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap}
 .hd-tima~.thm-btn{margin-left:0}
 .hd-tima:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -255,25 +255,6 @@ details summary{cursor:pointer;color:var(--sub);font-size:12px;padding:8px 0}
 .cols > *{min-width:0}   /* 9/19 시계열PC : 격자 열(1fr)의 min-width 기본값 auto 는 안쪽 표(첫 열 96 + 34px × 회차)의 폭이라 두 열이 wrap 밖으로 밀렸다(980px 에서 738+738). 0 이면 열이 반씩 나뉘고 넓은 표는 .sg 안에서 옆으로 스크롤 */
 }   /* 12/7 `조건검색끄기` : 시계열 탭 한 열 줄(#series .cols) 뺌 — @media 닫는 괄호 */
 
-/* 12/1 `탭삭제` (사용자 결정 — 선별 · 복기 탭 지움, 기록 D:\stock docs\탭삭제_기록.md) : 아래 rv-grp(묶음 단추) · pk-(달력)는 두 탭의 것이었고 하락률 탭이 빌려 쓰는 줄만 글자 그대로 남김 */
-.rv-grp{display:inline-flex;max-width:100%;margin:0 2px 12px;border:1px solid var(--roseDash);border-radius:9px;overflow:hidden}
-.rv-grp button{font:inherit;font-size:12px;font-weight:700;line-height:1;white-space:nowrap;margin:0;padding:8px 11px;border:0;background:var(--card);color:var(--wine);cursor:pointer}
-.rv-grp button + button{border-left:1px solid var(--roseDash)}
-.rv-grp button[aria-pressed="true"]{background:var(--wineFill);color:var(--onFill)}
-.rv-grp button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}   /* 전역 button:focus-visible(바깥 2px)는 틀의 overflow:hidden 에 잘린다 — 키보드 포커스 테를 단추 안쪽에, 글자색으로 */
-.pk-mh{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
-.pk-mt{font-size:15px;font-weight:700;color:var(--text)}
-.pk-nav{border:0;background:transparent;color:var(--wine);font:inherit;font-size:22px;line-height:1;padding:2px 14px;cursor:pointer}
-.pk-nav:disabled{color:var(--line);cursor:default}
-.pk-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;text-align:center}
-.pk-wd{font-size:11.5px;color:var(--sub);padding:2px 0 4px}
-.pk-cell{min-height:44px;border-radius:10px;padding:5px 0 4px;border:0;background:transparent;font:inherit;color:var(--text)}
-.pk-cell .pk-dn{display:block;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
-.pk-cell .pk-cn{display:block;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;min-height:1.4em}
-button.pk-cell{cursor:pointer;background:var(--soft)}
-button.pk-cell.pk-on{background:var(--rose);box-shadow:inset 0 0 0 1.5px var(--wine)}
-.pk-lg{margin-top:8px;font-size:11.5px;line-height:1.6;color:var(--sub)}
-.pk-none{padding:6px 0;color:var(--sub);font-size:13px}
 /* 11/17 `호가창탭` (사용자 결정 — 승인 시안 C, 원본 D:\stock docs\호가창탭_시안\mock.js ?v=D 의 CSS 그대로 · 그 판의 .hc-D th 10.5px · 자간 −0.2px 는 .hc-m th 에 합침) :
    호가창 탭 열지도. --hcR = --up 의 RGB(밝게 #ff0000 · 다크 #ff4d4d) — 1억 미만 칸 바탕 · 합계 막대. 다크는 변수만 */
 :root{--hcR:255,0,0}
@@ -312,65 +293,6 @@ button.pk-cell.pk-on{background:var(--rose);box-shadow:inset 0 0 0 1.5px var(--w
 .hc-fvh+.hc-row{border-top:0;padding-top:2px}
 .hc-fvb{font:inherit;font-size:15px;line-height:1;color:var(--muted);background:none;border:0;padding:6px 0;margin:-6px 0;cursor:pointer}
 .hc-fvb.on{color:var(--brand)}
-/* 11/23 `실시간탭` 회차 3 (사용자 결정 — 새 창 링크 → 탭 안) : 호가 금액 실시간 화면(hoga-live · Tailscale Serve /hoga · 내 기기만)을 iframe 으로. 높이는 그 화면이 postMessage 로 알려 준다(처음 값은 그 전까지만) */
-.rt-frame{display:block;width:100%;height:640px;border:0;background:transparent}
-.rt-note{margin:10px 0 0;font-size:12px;color:var(--sub);text-align:center}
-.rt-note a{color:var(--wine);font-weight:700}
-/* 12/1 `하락률탭` (사용자 결정 — 승인 시안 세 줄판, 원본 D:\stock docs\하락률탭\시안\drop.css 그대로 · 안 쓰는 두 벌의 줄만 뺌) : 하락률 탭. 접두사 dr- */
-.dr-sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 8px}
-.dr-sum>div{grid-column:span 2;min-width:0}
-.dr-sum>div.dr-w{grid-column:span 3}
-.dr-k{font-size:11.5px;color:var(--sub);white-space:nowrap}
-.dr-v{display:block;font-size:18px;font-weight:800;color:var(--text);line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
-.dr-wt>div+div{border-top:1px solid var(--line2)}
-.dr-wn{width:52px;text-align:right}
-.dr-wt>div{display:flex;align-items:baseline;gap:10px;padding:4px 0;font-size:13px;min-width:0}
-.dr-wt .dr-n{flex:1;min-width:0}
-.dr-up,.dr-up .dr-m{color:var(--up)!important;font-weight:700}
-.dr-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dr-m{color:var(--sub);white-space:nowrap}
-.dr-h{display:grid;grid-template-columns:92px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:12px;padding:2px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
-.dr-h>span:last-child{text-align:right;color:var(--sub)}
-.dr-hb{display:flex;gap:2px;height:14px}
-.dr-hb i{display:block;height:14px;border-radius:2px;box-sizing:border-box}
-.dr-c0{background:#8c8580}.dr-c1{background:#1baf7a}.dr-c3{border:1px solid #8c8580}
-.dr-h.dr-z{border-top:1px dashed var(--roseDash);margin-top:3px;padding-top:5px}
-.dr-sn{display:block;font-size:11px;min-height:1.5em;color:var(--sub);font-variant-numeric:tabular-nums}
-.dr-sn.dr-on{color:#12865c;font-weight:700}
-:root[data-theme="dark"] .dr-sn.dr-on{color:#4cc79a}
-.dr-sn.dr-ov{color:var(--alert);font-weight:700}
-.dr-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 2px 8px}
-.dr-ctl .rv-grp{margin:0}
-.dr-ctl select,.dr-ctl input{font:inherit;font-size:12px;padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);min-width:0}
-.dr-ctl input{flex:1;width:80px}
-.dr-ctl .rv-grp button{padding:7px 9px}
-.dr-r{padding:6px 0 6px;border-top:1px solid var(--line2);font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--text);cursor:pointer}
-.dr-r:first-child{border-top:0}
-.dr-l1{display:flex;align-items:baseline;gap:6px}
-.dr-l1 .dr-n{flex:0 1 auto;min-width:0;font-weight:700}
-.dr-l1 .dr-res{margin-left:auto;white-space:nowrap;font-size:12px}
-.dr-l1 .dr-rl{flex:0 1000 auto;white-space:normal;text-align:right}
-.dr-rl span{white-space:nowrap}
-.dr-b{position:relative;display:block;height:11px;border-radius:2px;background:var(--chip)}
-.dr-b i{position:absolute;display:block}
-.dr-b .dr-f{top:0;bottom:0;border-radius:2px;box-sizing:border-box}
-.dr-b .dr-t{top:-3px;bottom:-3px;width:2px;background:var(--up)}
-.dr-b .dr-s{top:-3px;bottom:-3px;width:2px;background:var(--down)}
-.dr-dt{font-size:12px;color:var(--sub);line-height:1.65;padding:6px 0 2px}
-.dr-dt svg{display:block;width:100%;margin:2px 0 4px}
-.dr-dt b{color:var(--text);font-weight:700}
-.dr-dh{font-size:12px;font-weight:700;color:var(--wine);padding:10px 0 4px}
-.dr-lg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11px;color:var(--sub);margin:0 2px 10px}
-.dr-lg i{display:inline-block;margin-right:4px;vertical-align:-1px}
-.dr-more{display:block;width:100%;margin-top:8px;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--wine);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
-.dr-l3{display:grid;grid-template-columns:74px 90px minmax(0,1fr) 50px;gap:3px;margin-top:4px;font-size:11.5px;color:var(--sub);white-space:nowrap}
-.dr-l3>span:last-child{text-align:right}
-.dr-g{color:var(--text)}
-.dr-up .dr-l3,.dr-up .dr-g{color:var(--up)}
-/* 12/1 `하락률실시간` (사용자 승인 시안 두 줄판, 원본 D:\stock docs\하락률실시간\시안\) : 대기 줄의 막대 · 지금 가격 선 */
-.dr-lv{padding:6px 0;border-top:1px solid var(--line2);font-size:12.5px;font-variant-numeric:tabular-nums}
-.dr-lv:first-child{border-top:0}
-.dr-b .dr-nw{top:-4px;bottom:-4px;width:2px;background:var(--text)}
 </style>
 </head>
 <body>
@@ -379,11 +301,10 @@ button.pk-cell.pk-on{background:var(--rose);box-shadow:inset 0 0 0 1.5px var(--w
     <div class="tabs">
       <button data-tab="live" class="on">장중</button>
       <button data-tab="hoga">호가창</button><!-- 11/17 `호가창탭` : 장중 바로 오른쪽 (.tabs 칸 수 repeat 4 · TAB_ORDER) -->
-      <button data-tab="rt">실시간</button><!-- 11/23 `실시간탭` : 호가창과 선별 사이 (사용자 "호가창과 선별 사이에 탭 하나") · 회차 3 (사용자 결정 — 배치 예시 승인) : 새 창 링크 → 탭 안 iframe(#rt) · TAB_ORDER · 밀기 안 (.tabs 칸 수 repeat 5) -->
       <!-- 11/12 시계열숨김 (사용자 "시계열 탭 사용 안 함 · 추천대로 숨겨") : 탭 버튼만 뺐다 · 12/7 `조건검색끄기` (사용자 결정 "추천대로 전부") : 화면 코드(renderSeries · #series · 도움말 · .sg CSS)와 JSON 칸(condFlow · condTimes · inqFlow — pages-export v3.18)도 지움. 되살리기는 git(stock-report 13b75260) -->
-      <button data-tab="drop">하락률</button><!-- 12/1 `하락률탭` : 실시간과 선별 사이 (사용자 "실시간과 선별 사이") (.tabs 칸 수 repeat 6 · TAB_ORDER) · 12/1 `탭삭제` (사용자 결정) : 오른쪽 선별 · 복기를 지워 맨 끝 (repeat 4) -->
+      <!-- 12/11 `매매기능삭제` (사용자 결정) : 실시간 · 하락률 탭 지움 — #rt · #drop 섹션 · 그 CSS · JS · 도움말 (.tabs 칸 수 repeat 2 · TAB_ORDER) -->
     </div>
-    <div class="hrow"><h1 id="heroTitle">장중</h1><button class="hbtn" id="helpBtn" aria-label="이 탭 읽는 법" aria-expanded="false" aria-controls="help">?</button><a class="hd-tima" href="https://node.tail180b94.ts.net/" target="_blank" rel="noopener">티마 · 계획 ↗</a><button class="thm-btn" id="themeBtn" type="button"><span class="thm-dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg>다크</span><span class="thm-lt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>밝게</span></button></div>
+    <div class="hrow"><h1 id="heroTitle">장중</h1><button class="hbtn" id="helpBtn" aria-label="이 탭 읽는 법" aria-expanded="false" aria-controls="help">?</button><a class="hd-tima" href="https://node.tail180b94.ts.net/" target="_blank" rel="noopener">티마 ↗</a><button class="thm-btn" id="themeBtn" type="button"><span class="thm-dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg>다크</span><span class="thm-lt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>밝게</span></button></div>
     <div class="hsrow"><div class="hsub" id="heroSub">매시 07분 갱신 · 저녁 20:12 까지</div></div>
   </div>
 </header>
@@ -393,8 +314,6 @@ button.pk-cell.pk-on{background:var(--rose);box-shadow:inset 0 0 0 1.5px var(--w
   <div class="datebar" id="datebar" hidden></div>
   <section id="live"><div class="empty">불러오는 중</div></section>
   <section id="hoga" hidden><div class="empty">불러오는 중</div></section>
-  <section id="rt" hidden><iframe class="rt-frame" id="rtFrame" title="호가 금액 실시간" src="about:blank" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe><div class="rt-note">안 보이면 Tailscale 을 켜세요 · <a href="https://node.tail180b94.ts.net/hoga/" target="_blank" rel="noopener">새 창으로 열기 ↗</a></div></section><!-- 11/23 `실시간탭` 회차 3 : 보일 때만 src(테마 붙여) · 다른 탭으로 가면 about:blank(보는 사람 0 → 키움 연결 끊김) -->
-  <section id="drop" hidden><div class="empty">불러오는 중</div></section>
 </div>
 <script>
 const WD = '일월화수목금토';
@@ -488,7 +407,8 @@ function nowLine(d) {
   const at = String(d.at || ''); const col = parseStamp((d.status || {})['수집']);
   const b = el('span');
   // 8-3 ① : 판정 전(stage 'live') 이면 "14:00 장중" (몇 시 자료까지 있나), 자료가 아직 없으면 "수집 전"
-  const atText = d.stage === 'live' ? (at ? `${at.slice(0, 2)}:${at.slice(2)} 장중` : '수집 전') : `${at.slice(0, 2)}:${at.slice(2)} 판정`;
+  // 12/11 `매매기능삭제` (사용자 승인 '추천대로') : 마감 꼴(stage 'close')의 글자 '판정' → '마감' — 판정을 꺼 15:50 뒤 자료는 판정 파일 없이 만들어진다
+  const atText = d.stage === 'live' ? (at ? `${at.slice(0, 2)}:${at.slice(2)} 장중` : '수집 전') : `${at.slice(0, 2)}:${at.slice(2)} 마감`;
   add(b, el('span', null, '자료 '), el('b', null, `${+ymd.slice(4, 6)}/${+ymd.slice(6, 8)} ${atText}`));
   const past = isPastView(ymd);
   if (col && !past) add(b, el('span', null, ` · 수집 ${pad2(col.getHours())}:${pad2(col.getMinutes())}`));   // 9/19 A안 : 지난 날짜에서는 재생성 시점 값이라 숨김
@@ -1363,10 +1283,6 @@ function iq3Section(d, c2) {
 /* 12/7 `조건검색끄기` (사용자 결정 "추천대로 전부" — 솎아내기 · 기록 D:\stock docs\솎아내기_이행\조건검색끄기.md) : 숨긴 시계열 탭(9/14 밤 ~ 11/12 숨김)의
    renderSeries 를 지웠다 — 재료(condFlow · condTimes · inqFlow)도 pages-export v3.18 에서 뺐고 collector v1.10 이 조건검색 · 1분 조회순위를 끔. 옛 코드는 git(stock-report 13b75260) */
 
-/* 12/1 `탭삭제` : 선별 탭의 달력 셈 — 하락률 탭 달력이 쓴다(글자 그대로) */
-const pkYmd = t => `${t.getFullYear()}${pad2(t.getMonth() + 1)}${pad2(t.getDate())}`;
-const pkShiftYm = (ym, k) => { const t = new Date(+ym.slice(0, 4), +ym.slice(4, 6) - 1 + k, 1); return pkYmd(t).slice(0, 6); };
-
 /* ── 11/18 `관심연동` (사용자 결정 — 기록 D:\stock docs\관심연동_기록.md) ─────────────────
    장중 탭 세 표 겹침 ♥(시안 `세표관심`)를 호가창 탭 맨 위 '관심 n' 묶음 · 티마 앱 '계획' 화면 위쪽과 잇는다 — 세 곳 어디서 넣고 빼도 같다.
    원본 = PC(plan-view /fav — Tailscale 안 내 기기만 · 공개 저장소 · pages-export 로 안 감). 이 폰 localStorage = 캐시 + 아직 못 보낸 변경 :
@@ -1626,287 +1542,7 @@ function drawHoga() {
   if (!fsList(fsGet(ymd)).length) add(box, el('div', 'empty', '관심 종목 없음 — 장중 탭 세 표 겹침 카드에서 ♡ 를 누르면 여기 보입니다'));   // 12/7 `호가창목록지움` (사용자 승인 글 그대로) : ♥ 가 없는 날 빈 화면 대신
 }
 
-/* ── 12/1 `하락률탭` (사용자 결정 — 승인 시안 세 줄판, 원본 D:\stock docs\하락률탭\시안\ · 기록 docs\하락률탭_기록.md) ─────────────────
-   실시간과 선별 사이 '하락률' 탭 — 계획 조건을 통과한 종목이 다음 날 매수 창(NXT 08:00 · KRX 09:00 부터 15분)까지 내려온 거리와, 그 자리대로 샀다면의 가상 결과.
-   자료 data/drop.json(pages-export v3.16 — 매수일 · 장 · 종목명 · N · 고가라인 · 저가 · 시각 · 결과, 산 줄만 가상 손익 · 2분봉. 종목코드 · 계좌 · 계획 여부 없음.
-   대기 줄은 다음 거래일 09:00 뒤 회차부터). 기간 둘(조건을 고른 past · 그 뒤 since 부터)은 안 섞는다 — 단추로 하나씩. 대기는 어느 기간이든 보이고 0 이면 구역째 없음.
-   처음 열면 since 에 끝난 줄이 하나라도 있으면 그쪽, 없으면 past. 다시 불러와도 보던 상태(기간 · 거르기 · 펼친 줄 · 달)는 그대로.
-   1차 자리 = 고가라인 × (100 − N)% 를 호가단위로 내린 값까지의 깊이(시안 식 그대로). 표시만 — 판정 · 채점 · 표본 · 조건 · N 무관. 자료가 없거나 틀려도 이 탭만 안내 한 줄 */
-const DR = { rows: [], wait: [], past: null, since: '', user: '', per: '', mode: 'g', day: '', f: 'a', mk: '', so: 'g', q: '', open: '', lim: 20, ym: '' };
-const drE = s => String(s === undefined || s === null ? '' : s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
-const drTick = p => p < 2000 ? 1 : p < 5000 ? 5 : p < 20000 ? 10 : p < 50000 ? 50 : p < 200000 ? 100 : p < 500000 ? 500 : 1000;
-const drFl = p => { const t = drTick(p); return Math.floor(p / t + 1e-9) * t; };
-const drCell = (l, N, k) => (1 - drFl(l * (100 - N - k) / 100) / l) * 100;
-const drMd = d => `${+d.slice(4, 6)}/${+d.slice(6, 8)}`;
-const drWn = v => (v < 0 ? '−' : '+') + Math.abs(Math.round(v)).toLocaleString('ko-KR');
-const drSg = (v, u) => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2) + (u || '');
-const drNn = (N, o) => N + (o ? ' (' + o + ')' : '');
-const drL = r => r.s === 1 ? '샀음 ' + r.k + '차' : r.s === 0 ? '안 옴' : '칸 빠짐';
-const drQ = r => r.q === 0 ? '0.00%' : (r.q > 0 ? '−' : '+') + Math.abs(r.q).toFixed(2) + '%';
-const drP = r => (r.p < 0 ? '+' : '−') + Math.abs(r.p).toFixed(2) + '%';
-const drTm = r => r.t.slice(0, 2) + ':' + r.t.slice(2) + (r.f ? ' 첫' : '');
-const drX = v => (Math.max(-9, Math.min(5, v)) + 9) / 14 * 100;   // 막대 가로 — 0 = 1차 자리, 왼쪽 끝 9%p 남음 ~ 오른쪽 끝 5%p 넘김
-const drH = (t, c, h) => { const e = el(t, c); if (h !== undefined) e.innerHTML = h; return e; };
-function drRow(r) {
-  const x = { d: String(r.d), m: String(r.m), n: String(r.nm), N: +r.n, o: r.o ? +r.o : 0, l: +r.l, q: +r.q, t: String(r.t), f: +r.f === 1, s: +r.s, k: r.k ? +r.k : 0, x: +r.s === 1 ? r : null };
-  x.p = (1 - r.w / r.l) * 100;
-  x.c = [0, 1, 2].map(k => drCell(x.l, x.N, k));
-  x.g = x.p - x.c[0];   // 1차까지 남은(−) · 넘긴(+) %p
-  x.key = x.d + x.n;
-  return x;
-}
-function drBar(r) {
-  const a = drX(-r.c[0]), b = drX(r.g);
-  let h = `<i class="dr-f dr-c${r.s}" style="left:${a.toFixed(2)}%;width:${(b - a).toFixed(2)}%"></i>`;
-  h += (r.s === 1 ? [0, 1, 2] : [0]).map(k => `<i class="dr-t" style="left:calc(${drX(r.c[k] - r.c[0]).toFixed(2)}% - 1px)"></i>`).join('');
-  if (r.s === 1) h += `<i class="dr-s" style="left:calc(${drX(r.N + 4 - r.c[0]).toFixed(2)}% - 1px)"></i>`;
-  return `<span class="dr-b">${h}</span>`;
-}
-function drPer() { return DR.rows.filter(r => DR.per === 'n' ? r.d >= DR.since : r.d <= DR.past.to); }
-function drReset() { DR.day = ''; DR.f = 'a'; DR.mk = ''; DR.so = 'g'; DR.q = ''; DR.open = ''; DR.lim = 20; DR.ym = ''; }
-function renderDrop(j) {
-  const ok = s => /^\d{8}$/.test(String(s || ''));
-  if (!j || !j.past || !ok(j.past.from) || !ok(j.past.to) || !ok(j.since) || !Array.isArray(j.rows) || !Array.isArray(j.wait)) throw new Error('자료 모양이 다릅니다');
-  DR.rows = j.rows.map(drRow); DR.past = { from: String(j.past.from), to: String(j.past.to) }; DR.since = String(j.since);
-  DR.wait = j.wait.map((w, i) => ({ d: String(w.d), m: String(w.m), n: String(w.nm), N: +w.n, o: w.o ? +w.o : 0, i })).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.N - b.N || a.i - b.i);
-  const per = DR.user || (DR.rows.some(r => r.d >= DR.since) ? 'n' : 'p');   // 사용자가 고른 기간이 먼저
-  if (per !== DR.per) { DR.per = per; drReset(); }
-  drDraw();
-}
-function drDraw() {
-  const box = document.getElementById('drop'); box.innerHTML = '';
-  const R = drPer(), B = R.filter(r => r.s === 1), NB = R.filter(r => r.s !== 1), sum = B.reduce((a, r) => a + r.x.pnl, 0);
-  const pg = el('div', 'rv-grp'); pg.setAttribute('role', 'group'); pg.setAttribute('aria-label', '기간 고르기');
-  [['p', `${drMd(DR.past.from)} ~ ${drMd(DR.past.to)}`], ['n', `${drMd(DR.since)} 부터`]].forEach(([k, t]) => {
-    const b = el('button', null, t); b.type = 'button'; b.setAttribute('aria-pressed', DR.per === k ? 'true' : 'false');
-    b.onclick = () => { DR.user = k; if (DR.per === k) return; DR.per = k; drReset(); drDraw(); };
-    add(pg, b);
-  });
-  add(box, pg);
-  if (R.length) {
-    const up = R.filter(r => r.o).length;
-    add(box, drH('div', 'card', '<div class="dr-sum">' + [['통과', R.length + '건', `하락 ${R.length - up} · 강세 ${up}`], ['샀음', B.length + '건', new Set(B.map(r => r.d)).size + '일에 몰림'], ['1차까지 1%p 안', NB.filter(r => r.g > -1).length + '건', '안 산 ' + NB.length + '건 중'],
-      ['저가가 창 첫 1분', R.filter(r => r.f).length + '건', `산 ${B.length}건 중 ` + B.filter(r => r.f).length, 1], [`산 ${B.length}건 손익(원)`, B.length ? drWn(sum) : '0', '400만씩 · 세금 전', 1]]
-      .map(c => `<div${c[3] ? ' class="dr-w"' : ''}><span class="dr-k">${c[0]}</span><span class="dr-v">${c[1]}</span><span class="dr-k">${c[2]}</span></div>`).join('') + '</div>'));
-  } else add(box, add(el('div', 'card'), el('div', 'pk-none', '아직 끝난 날 없음')));
-  drWait(box);
-  if (!R.length) return;
-  drHist(box, R);
-  add(box, labelWith('날짜별 통과 · 산 종목', 'drop.cal'));
-  const cal = el('div', 'card'); add(box, cal);
-  drList(box, R, drCal(cal, R));
-}
-/* ── 12/1 `하락률실시간` (사용자 결정 — 승인 시안 두 줄판, 기록 D:\stock docs\하락률실시간_기록.md) ─────────────────
-   대기 막대를 매수 창(NXT 08:00 · KRX 09:00 부터 15분) 동안 1분봉으로 채운다. 자료 = 내 PC 의 drop-live 서버(Tailscale · 내 기기만) GET /drop/live —
-   서버가 저녁 셈과 같은 함수로 '지금까지 가장 깊은 봉' 을 셈해 준 값(고가라인 · 저가 · 시각 · 차수 · 지금 가격)을 막대로만 옮긴다.
-   이 탭이 보이고 화면이 켜져 있을 때만 서버가 준 간격(창 밖 60초까지)으로 · 하나씩 · 4초 제한, 떠나면 요청 0.
-   창이 열린 동안(응답 hold 1)은 가진 번호를 ?w= 로 주면 서버가 값이 바뀔 때까지 최대 1초 붙잡았다가 바로 답한다 — 잇달아 묻되 0.25초에 한 번까지(v1.1 · 12/1 `하락률빠르게`).
-   못 닿거나(꺼짐 · 거부 · 시간 초과) 모양이 다르면 공개 자료(drop.json 대기)만 있는 화면 그대로 — 오류 글 없음. 새 값이 간격 두 번 + 10초 넘게 안 오면 그 화면으로 돌아간다 */
-const DR_LV_URL = 'https://node.tail180b94.ts.net/drop/live';   // 머리 '티마' 링크와 같은 이름
-const DRLV = { o: null, t: 0, poll: 5, fail: 0, tm: null, ac: null, seq: 0, at: null, l: null, c: null };   // o : 마지막 응답 · t : 받은 때 · at · l · c : 대기 구역 앞 요소 · 제목 · 카드
-function drLvOk(j) {   // 응답 모양 — 하나라도 다르면 안 쓴다
-  const n = v => typeof v === 'number' && Number.isFinite(v), hm = v => typeof v === 'string' && /^([01]\d|2[0-3])[0-5]\d$/.test(v), it = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
-  if (!j || j.ok !== true || j.v !== 1 || !/^\d{8}$/.test(String(j.d)) || !n(j.poll) || !/^(\d\d:\d\d:\d\d)?$/.test(String(j.at)) || !/^(\d\d:\d\d)?$/.test(String(j.end)) || !(j.q === undefined || it(j.q, 0, 15)) || !(j.hold === undefined || it(j.hold, 0, 1)) || !Array.isArray(j.rows) || j.rows.length > 60) return false;
-  return j.rows.every(r => r && (r.m === 'NXT' || r.m === 'KRX') && typeof r.nm === 'string' && r.nm.length >= 1 && r.nm.length <= 40 && it(r.n, 1, 20) && it(r.o, 0, 20) && hm(r.b) && hm(r.e) && (r.s === 'w' || r.s === 'l' || r.s === 'e') && it(r.x, 0, 1)
-    && (r.at === undefined || /^\d\d:\d\d:\d\d$/.test(String(r.at)))
-    && (r.l === undefined ? (r.r === undefined || r.r === 4) : n(r.l) && r.l > 0 && n(r.w) && r.w > 0 && hm(r.t) && it(r.f, 0, 1) && it(r.r, 0, 3) && it(r.k, 0, 3) && (r.s !== 'l' || (n(r.p) && r.p > 0 && n(r.pl) && r.pl > 0))));
-}
-function drLvRes(v) {   // 오른쪽 글
-  const hm = t => t.slice(0, 2) + ':' + t.slice(2);
-  if (v.s === 'w') return hm(v.b) + ' 부터';
-  if (v.r === 4) return '값다름';
-  if (v.l === undefined) return v.s === 'e' ? '거래 없음' : v.x ? '못 받음' : hm(v.b) + ' 부터';
-  if (v.x) return '못 받음' + (v.at ? ' · ' + v.at.slice(0, 5) : '');
-  const tm = hm(v.t) + (v.f ? ' 첫' : ''), g = (1 - v.w / v.l) * 100 - drCell(v.l, v.n, 0);
-  return (v.k ? '닿음 ' + v.k + '차' : v.r === 3 ? '칸 빠짐' : v.r === 2 ? '못 삼' : v.s === 'e' ? '안 옴' : Math.max(0, -g).toFixed(2) + '%p 남음') + ' · ' + tm;
-}
-function drLvBar(v) {
-  let h = '', ks = [0], c0 = 0;
-  if (v && v.l !== undefined) {
-    c0 = drCell(v.l, v.n, 0);
-    const a = drX(-c0), b = drX((1 - v.w / v.l) * 100 - c0);
-    if (v.k) ks = [0, 1, 2];
-    h = `<i class="dr-f dr-c${v.k ? 1 : v.r === 3 ? 3 : 0}" style="left:${a.toFixed(2)}%;width:${Math.max(0, b - a).toFixed(2)}%"></i>`;
-  }
-  h += ks.map(k => `<i class="dr-t" style="left:calc(${drX(k ? drCell(v.l, v.n, k) - c0 : 0).toFixed(2)}% - 1px)"></i>`).join('');
-  if (v && v.s === 'l' && v.l !== undefined) h += `<i class="dr-nw" style="left:calc(${drX((1 - v.p / v.pl) * 100 - drCell(v.pl, v.n, 0)).toFixed(2)}% - 1px)"></i>`;
-  return `<span class="dr-b">${h}</span>`;
-}
-function drWaitRows() {   // 공개 대기 + 서버 줄(같은 매수일 · 같은 이름이면 서버 것) · 이미 결과가 공개된 줄은 뺀다
-  const o = DRLV.o, done = o ? new Set(DR.rows.filter(r => r.d === o.d).map(r => r.n)) : null;
-  const L = o ? o.rows.filter(r => !done.has(r.nm)).map((r, i) => ({ d: o.d, m: r.m, n: r.nm, N: r.n, o: r.o, i, v: r })) : [];
-  if (!L.length) return { W: DR.wait, d: '' };
-  const has = new Set(L.map(w => w.n));
-  return { W: L.concat(DR.wait.filter(w => w.d !== o.d || !has.has(w.n)).map(w => Object.assign({}, w, { i: w.i + 1000 }))).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.N - b.N || a.i - b.i), d: o.d };
-}
-function drWait(box) { DRLV.at = box.lastElementChild; DRLV.l = DRLV.c = null; drWaitDraw(); }
-function drWaitDraw() {   // 대기 구역만 — 다시 받을 때는 제목 글과 카드 안만 바꾼다(도움말을 펴 둔 채 · 아래 목록 그대로)
-  if (!DRLV.at || !DRLV.at.isConnected) return;
-  const { W, d: ld } = drWaitRows(), o = ld ? DRLV.o : null;
-  if (!W.length) {
-    if (DRLV.l) { const nx = DRLV.l.nextElementSibling; if (nx && nx.classList.contains('help-inline')) nx.remove(); DRLV.l.remove(); DRLV.c.remove(); DRLV.l = DRLV.c = null; }
-    return;
-  }
-  const ds = [...new Set(W.map(w => w.d))];
-  if (!DRLV.l) {
-    DRLV.l = labelWith(' ', 'drop.wait'); DRLV.l.insertBefore(el('span', 'sub', ''), DRLV.l.childNodes[1] || null);
-    DRLV.c = el('div', 'card');
-    DRLV.at.insertAdjacentElement('afterend', DRLV.l); DRLV.l.insertAdjacentElement('afterend', DRLV.c);
-  }
-  const put = (e, t) => { if (e.textContent !== t) e.textContent = t; };
-  put(DRLV.l.firstChild, `대기 ${W.length}건 `);
-  put(DRLV.l.children[0], ds.map(drMd).join(' · ') + ' 매수 창');
-  const t2 = o ? (o.end ? o.end + ' 끝' : o.at ? o.at + ' 갱신' : '') : '', s2 = DRLV.l.querySelectorAll('.sub')[1];
-  if (!t2) { if (s2) s2.remove(); } else if (s2) put(s2, t2); else DRLV.l.children[0].insertAdjacentElement('afterend', el('span', 'sub', t2));
-  const one = w => `<div${w.o ? ' class="dr-up"' : ''}><span class="dr-n">${drE(w.n)}</span><span class="dr-m">${drE(w.m)}</span><span class="dr-m dr-wn">${drNn(w.N, w.o)}</span></div>`;
-  const bar = w => `<div class="dr-lv${w.o ? ' dr-up' : ''}"><div class="dr-l1"><span class="dr-n">${drE(w.n)}</span><span class="dr-m" style="font-size:11.5px">${drE(w.m)} · ${drNn(w.N, w.o)}</span>${w.v ? `<span class="dr-res">${drLvRes(w.v)}</span>` : ''}</div><div style="margin-top:5px">${drLvBar(w.v)}</div></div>`;
-  const h = ds.map(d => { const R = W.filter(w => w.d === d), hd = ds.length > 1 ? `<div class="dr-dh">${drMd(d)}</div>` : ''; return hd + (d === ld ? '<div>' + R.map(bar).join('') + '</div>' : '<div class="dr-wt">' + R.map(one).join('') + '</div>'); }).join('');
-  if (DRLV.c.innerHTML !== h) DRLV.c.innerHTML = h;
-}
-function drLvOld() { if (DRLV.o && Math.abs(Date.now() - DRLV.t) > DRLV.poll * 2000 + 10000) { DRLV.o = null; drWaitDraw(); } }   // 새 값이 끊김 → 공개 화면
-function drLvOn() { return CUR === 'drop' && document.visibilityState === 'visible'; }
-/* 12/1 `실제수익금` (사용자 승인 예시 '샀음 2차 +57,250 · 실제 +…') : 목록 줄에 계획으로 건 날의 실제 손익을 덧붙인다. 자료 = 내 PC drop-live GET /drop/real(Tailscale · 내 기기만)
-   — 공개 자료(drop.json)에는 없고, 이 화면도 메모리에만 둔다. 이 탭이 보일 때만 · 하나씩 · 4초 제한, 받으면 5분 · 못 받으면 1분 뒤 다시. 못 받거나 모양이 다르면 가상 값만 — 오류 글 없음 */
-const DR_RL_URL = 'https://node.tail180b94.ts.net/drop/real';
-const DRRL = { m: new Map(), t: 0, gap: 0, ac: null, seq: 0, redraw: null };   // m : 매수일+장+종목명 → 원
-const drRlOk = j => !!j && j.ok === true && j.v === 1 && Array.isArray(j.rows) && j.rows.length <= 2000 && j.rows.every(r => r && typeof r.d === 'string' && /^\d{8}$/.test(r.d) && (r.m === 'NXT' || r.m === 'KRX')
-  && typeof r.nm === 'string' && r.nm.length >= 1 && r.nm.length <= 40 && Number.isInteger(r.a) && Math.abs(r.a) < 1e10);
-function drRlGo() {
-  if (!drLvOn()) { if (DRRL.ac) { const a = DRRL.ac; DRRL.ac = null; DRRL.seq++; try { a.abort(); } catch (e) { } } return; }
-  if (typeof AbortController !== 'function' || DRRL.ac || Math.abs(Date.now() - DRRL.t) < DRRL.gap) return;
-  const my = ++DRRL.seq, ac = DRRL.ac = new AbortController(); let done = false, lim = null, p = null;
-  const fin = j => {
-    if (done) return; done = true; clearTimeout(lim);
-    if (my !== DRRL.seq) return;   // 그사이 탭을 떠남
-    const ok = drRlOk(j);
-    DRRL.ac = null; DRRL.t = Date.now(); DRRL.gap = ok ? 300000 : 60000;
-    if (!ok) return;
-    const m = new Map(j.rows.map(r => [r.d + r.m + r.nm, r.a])), same = m.size === DRRL.m.size && [...m].every(([k, v]) => DRRL.m.get(k) === v);
-    DRRL.m = m;
-    if (!same && DRRL.redraw) { try { DRRL.redraw(); } catch (e) { } }
-  };
-  lim = setTimeout(() => { try { ac.abort(); } catch (e) { } fin(null); }, 4000);
-  try { p = fetch(DR_RL_URL, { mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: ac.signal }); } catch (e) { p = Promise.reject(e); }
-  Promise.resolve(p).then(r => (r && r.ok ? r.json() : null)).then(fin, () => fin(null));
-}
-function drLvGo() {   // 탭 바꿈 · 화면 켜짐/꺼짐 때 — 보이면 바로 한 번, 안 보이면 멈춤
-  const on = drLvOn();
-  drRlGo();
-  if (on && (DRLV.tm || DRLV.ac)) return;
-  clearTimeout(DRLV.tm); DRLV.tm = null;
-  if (!on) { DRLV.seq++; if (DRLV.ac) { const a = DRLV.ac; DRLV.ac = null; try { a.abort(); } catch (e) { } } return; }
-  drLvOld(); drLvReq();
-}
-function drLvReq() {
-  if (typeof AbortController !== 'function') return;
-  const my = ++DRLV.seq, ac = DRLV.ac = new AbortController(), t0 = Date.now(), w = DRLV.o && DRLV.o.hold && DRLV.o.q !== undefined && !DRLV.fail ? '?w=' + DRLV.o.q : ''; let done = false, lim = null;
-  const fin = j => {
-    if (done) return; done = true; clearTimeout(lim);
-    if (my !== DRLV.seq) return;   // 그사이 탭을 떠남
-    DRLV.ac = null;
-    let ok = false; try { ok = drLvOk(j); } catch (e) { }
-    if (ok) { DRLV.o = j; DRLV.t = Date.now(); DRLV.poll = Math.max(2, Math.min(60, j.poll)); DRLV.fail = 0; try { drWaitDraw(); } catch (e) { } } else { DRLV.fail++; try { drLvOld(); } catch (e) { } }
-    if (!drLvOn()) return;
-    DRLV.tm = setTimeout(() => { DRLV.tm = null; if (drLvOn()) { try { drLvOld(); } catch (e) { } drLvReq(); drRlGo(); } }, (ok ? (j.hold ? Math.max(0, 0.25 - Math.abs(Date.now() - t0) / 1000) : DRLV.poll) : DRLV.o && DRLV.o.hold && DRLV.fail < 4 ? 1 : DRLV.o ? Math.min(DRLV.poll, 10) : Math.min(60, 5 * Math.pow(2, Math.min(4, DRLV.fail)))) * 1000);
-  };
-  lim = setTimeout(() => { try { ac.abort(); } catch (e) { } fin(null); }, 4000);
-  let p;
-  try { p = fetch(DR_LV_URL + w, { mode: 'cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: ac.signal }); } catch (e) { p = Promise.reject(e); }
-  Promise.resolve(p).then(r => (r && r.ok ? r.json() : null)).then(fin, () => fin(null));
-}
-document.addEventListener('visibilitychange', drLvGo);
-function drHist(box, R) {
-  const l = labelWith('거리별 건수', 'drop.hist');
-  const g = el('span', 'ix-mode'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', '거리 기준 고르기');
-  const hc = el('div', 'card'), bs = [];
-  const draw = () => {
-    bs.forEach(([k, b]) => b.setAttribute('aria-pressed', DR.mode === k ? 'true' : 'false'));
-    const v = r => DR.mode === 'g' ? r.g : r.p, fl = R.map(r => Math.floor(v(r)));
-    const lo = Math.min(DR.mode === 'g' ? -9 : 0, ...fl), hi = Math.max(DR.mode === 'g' ? 3 : 9, ...fl);   // 시안 칸(1차 자리 −9 ~ 4 · 고가라인 0 ~ 10) 밖 값이 있으면 칸을 늘린다 — 합 = 건수
-    const rows = [];
-    for (let a = lo; a <= hi; a++) rows.push({ b: [a, a + 1], x: R.filter((r, i) => fl[i] === a) });
-    const vis = rows.filter(o => o.x.length || DR.mode !== 'g'), mx = Math.max(1, ...vis.map(o => o.x.length)); let z = false;
-    hc.innerHTML = vis.map(o => {
-      const bar = [0, 3, 1].map(k => { const n = o.x.filter(r => r.s === k).length; return n ? `<i class="dr-c${k}" style="width:${(n / mx * 100).toFixed(1)}%"></i>` : ''; }).join('');
-      const lab = DR.mode === 'g' ? (o.b[0] < 0 ? `${-o.b[1]} ~ ${-o.b[0]}%p 남음` : `${o.b[0]} ~ ${o.b[1]}%p 넘김`) : `${o.b[0]} ~ ${o.b[1]}%`;
-      const c = DR.mode === 'g' && o.b[0] >= 0 && !z ? (z = true, ' dr-z') : '';
-      return `<div class="dr-h${c}"><span>${lab}</span><span class="dr-hb">${bar}</span><span>${o.x.length}</span></div>`;
-    }).join('');
-  };
-  [['g', '1차 자리'], ['p', '고가라인']].forEach(([k, t]) => { const b = el('button', null, t); b.type = 'button'; b.onclick = () => { DR.mode = k; draw(); }; bs.push([k, b]); add(g, b); });
-  l.insertBefore(g, l.firstChild); add(box, l, hc); draw();
-}
-function drCal(cal, R) {   // → 달력을 그리는 함수. 날짜를 누르면 draw.after(목록 다시 그리기 — drList 가 채운다)
-  const m = {}; R.forEach(r => { const c = m[r.d] = m[r.d] || [0, 0]; c[0]++; if (r.s === 1) c[1]++; });
-  const ks = Object.keys(m).sort(), lo = ks[0].slice(0, 6), hi = ks[ks.length - 1].slice(0, 6);
-  const draw = () => {
-    if (!DR.ym || DR.ym < lo || DR.ym > hi) DR.ym = hi;
-    const y = +DR.ym.slice(0, 4), mo = +DR.ym.slice(4, 6), last = new Date(y, mo, 0).getDate(); let pad = 0; const days = [];
-    for (let d = 1; d <= last; d++) { const w = new Date(y, mo - 1, d).getDay(); if (w === 0 || w === 6) continue; if (!days.length) pad = w - 1; days.push(d); }
-    const cells = '<div class="pk-cell"></div>'.repeat(pad) + days.map(d => {
-      const k = DR.ym + pad2(d), v = m[k];
-      if (!v) return `<div class="pk-cell"><span class="pk-dn">${d}</span></div>`;
-      return `<button type="button" class="pk-cell${DR.day === k ? ' pk-on' : ''}" aria-pressed="${DR.day === k}" data-d="${k}"><span class="pk-dn">${d}</span><span class="pk-cn">${v[0]}</span><span class="dr-sn${v[1] > 2 ? ' dr-ov' : v[1] ? ' dr-on' : ''}">${v[1] ? '산 ' + v[1] : ''}</span></button>`;
-    }).join('');
-    cal.innerHTML = `<div class="pk-mh"><button type="button" class="pk-nav" aria-label="이전 달"${DR.ym <= lo ? ' disabled' : ''}>‹</button><span class="pk-mt">${y}년 ${mo}월</span><button type="button" class="pk-nav" aria-label="다음 달"${DR.ym >= hi ? ' disabled' : ''}>›</button></div><div class="pk-grid">${'월화수목금'.split('').map(w => `<div class="pk-wd">${w}</div>`).join('')}${cells}</div><div class="pk-lg">날짜 = 매수하는 날 · 큰 숫자 = 통과 · 산 n = 가상으로 산 종목 · <span class="dr-sn dr-ov" style="display:inline">주황</span> = 동시 2종목 한도 넘음 · 누르면 그 날만</div>`;
-    const nv = cal.querySelectorAll('.pk-nav'); nv[0].onclick = () => { DR.ym = pkShiftYm(DR.ym, -1); draw(); }; nv[1].onclick = () => { DR.ym = pkShiftYm(DR.ym, 1); draw(); };
-    cal.querySelectorAll('[data-d]').forEach(e => { e.onclick = () => { DR.day = DR.day === e.dataset.d ? '' : e.dataset.d; DR.lim = 20; DR.open = ''; draw(); if (draw.after) draw.after(); }; });
-  };
-  draw(); return draw;
-}
-function drDetail(r) {
-  let h = '';
-  if (r.x) {
-    const t0 = String(r.x.t0), h0 = +t0.slice(0, 2) * 60 + +t0.slice(2), pts = []; let k = -1;
-    String(r.x.ser || '').split(';').filter(Boolean).forEach(s => { if (s[0] === '@') { const j = s.indexOf(':'); k = +s.slice(1, j) - 1; s = s.slice(j + 1); } k++; const a = s.split(',').map(v => v / 10); pts.push([k * 2, a[0], a[1], a[2]]); });
-    const top = Math.min(0, ...pts.map(p => p[2])) - .5, bot = Math.max(r.N + 4, ...pts.map(p => p[1])) + .6, Y = v => 6 + (v - top) / (bot - top) * 186, Xx = m => 6 + m / 46 * 268;
-    const ln = (v, c, d, t) => `<line x1="4" x2="278" y1="${Y(v)}" y2="${Y(v)}" style="stroke:${c};stroke-width:1.1;${d ? 'stroke-dasharray:4 3' : ''}"/><text x="282" y="${Y(v) + 4}" style="font-size:11px;fill:var(--sub)">${t}</text>`;
-    let s = '<svg viewBox="0 0 326 212">' + ln(0, 'var(--muted)', 1, '고가라인') + r.c.map((c, i) => ln(c, 'var(--up)', 0, (i + 1) + '차')).join('') + ln(r.N + 4, 'var(--down)', 0, '손절');
-    pts.forEach(p => { s += `<line x1="${Xx(p[0])}" x2="${Xx(p[0])}" y1="${Y(p[2])}" y2="${Y(p[1])}" style="stroke:var(--muted);stroke-width:3"/><circle cx="${Xx(p[0])}" cy="${Y(p[3])}" r="2" style="fill:var(--text)"/>`; });
-    const pick = (txt, buy) => String(txt || '').split(' / ').forEach(z => { const m = z.match(/(\d\d):(\d\d).*?([\d,]+)×/); if (!m) return; const mi = +m[1] * 60 + +m[2] - h0, v = (1 - (+m[3].replace(/,/g, '')) / r.l) * 100; s += buy ? `<path d="M${Xx(mi) - 5} ${Y(v) + 6}h10l-5-9z" style="fill:#1baf7a"/>` : `<path d="M${Xx(Math.min(mi, 46)) - 5} ${Y(v) - 6}h10l-5 9z" style="fill:var(--text)"/>`; });
-    pick(r.x.buys, 1); pick(r.x.sells, 0);
-    [0, 15, 30, 45].forEach(m => { s += `<text x="${Xx(m)}" y="208" text-anchor="${m ? 'middle' : 'start'}" style="font-size:11px;fill:var(--sub)">${pad2(Math.floor((h0 + m) / 60))}:${pad2((h0 + m) % 60)}</text>`; });
-    h += s + `</svg>▲ 산 자리 · ▼ 판 자리 (2분봉)<br><b>산 것</b> ${drE(r.x.buys)} · 평단 ${Math.round(r.x.avg).toLocaleString('ko-KR')}<br><b>판 것</b> ${drE(r.x.sells)}<br>정리까지 최저 −${(+r.x.dn).toFixed(2)}% · 손절 자리 −${r.N + 4}%<br>손익 <b>${drWn(r.x.pnl)}원</b> (세금 · 수수료 어림 뺀 값 ${drWn(r.x.net)}원)<br>`;
-  }
-  return h + `고가라인보다 <b>${drP(r)}</b> · 낮은 쪽보다 <b>${drQ(r)}</b> · 저가 ${drTm(r)}`;
-}
-function drLine(r) {
-  const a = DRRL.m.get(r.d + r.m + r.n), v = drL(r) + (r.x ? ' ' + drWn(r.x.pnl) : '');
-  const res = a === undefined ? `<span class="dr-res">${v}</span>` : `<span class="dr-res dr-rl"><span>${v} ·</span> <span>실제 ${drWn(a)}</span></span>`;
-  return `<div class="dr-r${r.o ? ' dr-up' : ''}" data-k="${drE(r.key)}"><div class="dr-l1"><span class="dr-m">${drMd(r.d)}</span><span class="dr-n">${drE(r.n)}</span><span class="dr-m" style="font-size:11.5px">${drE(r.m)} · ${drNn(r.N, r.o)}</span>${res}</div><div style="margin-top:5px">${drBar(r)}</div><div class="dr-l3"><span class="dr-g">1차 ${drSg(r.g, '%p')}</span><span>고가라인 ${drP(r)}</span><span>낮은 쪽 ${drQ(r)}</span><span>${drTm(r)}</span></div></div>`;
-}
-const DR_KY = { g: [r => r.g, -1], d: [r => r.d, -1], p: [r => r.p, -1], x: [r => r.x ? r.x.pnl : -1e12, -1], t: [r => r.t, 1] };
-function drList(box, R, drawCal) {
-  const n = k => R.filter(r => r.s === k).length;
-  const lt = labelWith(`전체 ${R.length}건`, 'drop.list'); add(box, lt);
-  const ctl = drH('div', 'dr-ctl', '<span class="rv-grp" role="group" aria-label="결과 거르기">' + [['a', '전체'], ['1', '샀음 ' + n(1)], ['0', '안 옴 ' + n(0)], ['3', '칸 빠짐 ' + n(3)]].map(b => `<button type="button" data-f="${b[0]}">${b[1]}</button>`).join('') + '</span><select data-k="mk" aria-label="장 고르기"><option value="">장 전체</option><option>NXT</option><option>KRX</option></select><select data-k="so" aria-label="순서"><option value="g">1차 기준 순</option><option value="d">날짜 순</option><option value="p">고가라인 순</option><option value="x">손익 순</option><option value="t">시각 순</option></select><input placeholder="종목 찾기" aria-label="종목 찾기">');
-  add(box, ctl);
-  add(box, drH('div', 'dr-lg', '<span><i style="width:2px;height:11px;background:var(--up)"></i>매수 자리(맨 왼쪽 = 1차)</span><span><i style="width:2px;height:11px;background:var(--down)"></i>손절</span><span><i class="dr-c1" style="width:10px;height:10px"></i>샀음</span><span><i class="dr-c0" style="width:10px;height:10px"></i>안 옴</span><span><i class="dr-c3" style="width:10px;height:10px;box-sizing:border-box"></i>칸 빠짐</span><span style="color:var(--up);font-weight:700">빨간 글자 = 강세장</span><span>첫 = 창 첫 1분이 저가</span>'));
-  const lc = el('div', 'card'); add(box, lc);
-  const draw = () => {
-    ctl.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === DR.f ? 'true' : 'false'));
-    const q = DR.q.trim().toLowerCase();
-    const x = R.filter(r => (DR.f === 'a' || r.s === +DR.f) && (!DR.mk || r.m === DR.mk) && (!q || r.n.toLowerCase().includes(q)) && (!DR.day || r.d === DR.day));
-    const [fn, dir] = DR_KY[DR.so];
-    x.sort((a, b) => { const u = fn(a), v = fn(b); return u < v ? -dir : u > v ? dir : b.g - a.g; });
-    lt.firstChild.textContent = (DR.day ? drMd(DR.day) + ' ' : '') + (DR.f === 'a' ? '전체 ' : DR.f === '1' ? '샀음 ' : DR.f === '0' ? '안 옴 ' : '칸 빠짐 ') + x.length + '건';
-    let h = '', last = '';
-    x.slice(0, DR.lim).forEach(r => {
-      if (DR.so === 'd' && r.d !== last) { last = r.d; h += `<div class="dr-dh">${drMd(r.d)}</div>`; }
-      h += drLine(r);
-      if (DR.open === r.key) h += `<div class="dr-dt">${drDetail(r)}</div>`;
-    });
-    if (x.length > DR.lim) h += `<button type="button" class="dr-more">${x.length - DR.lim}건 더 보기</button>`;
-    lc.innerHTML = h || '<div class="pk-none">해당 없음</div>';
-    lc.querySelectorAll('[data-k]').forEach(e => { e.onclick = () => { DR.open = DR.open === e.dataset.k ? '' : e.dataset.k; draw(); }; });
-    const mb = lc.querySelector('.dr-more'); if (mb) mb.onclick = () => { DR.lim = Infinity; draw(); };
-  };
-  ctl.querySelectorAll('[data-f]').forEach(b => { b.onclick = () => { DR.f = b.dataset.f; DR.open = ''; DR.lim = 20; draw(); }; });
-  const mk = ctl.querySelector('[data-k=mk]'), so = ctl.querySelector('[data-k=so]'), q = ctl.querySelector('input');
-  mk.value = DR.mk; so.value = DR.so; q.value = DR.q;
-  mk.onchange = () => { DR.mk = mk.value; draw(); }; so.onchange = () => { DR.so = so.value; draw(); }; q.oninput = () => { DR.q = q.value; draw(); };
-  drawCal.after = draw; DRRL.redraw = () => { if (lc.isConnected) draw(); }; draw();
-}
+/* 12/11 `매매기능삭제` (사용자 결정) : 하락률 탭(renderDrop · data/drop.json · 대기 막대 /drop/live · 실제 손익 /drop/real · 달력 셈 pkYmd · pkShiftYm)과 실시간 탭(#rt iframe /hoga/ · rtSet)을 지웠다. 옛 코드는 git(stock-report) */
 
 /* ── 도움말 (9/15, 8-3 ⑩ · 같은 날 저녁 사용자 결정으로 구역별 ? 로 재배치) ─────────────────
    "폰 화면의 이 표시가 무슨 뜻이고 보고 나서 뭘 하나" 만 답한다. 규칙이 강의 어디서 왔나는 강의기준_대조표(M·T·D·C·P·E·S·U 번호),
@@ -1945,7 +1581,7 @@ const HELP_SEC = {
     ['-13% 칩 (코드 뒤)', '위 거리가 25% 안(화면 숫자로 -24% 까지)인 종목은 숫자를 칩으로 표시한다. 종목명이 그어진 종목은 칩 없이 숫자만 — 훑을 때 건너뛰라는 표시와 겹치지 않게. 25 는 사용자가 정한 숫자로 강의 기준이 아니다. 판정 · 채점에 안 쓴다.'],   // 11/2 `세표25칩`
     ['종목명 · (005930) 누르기', '안드로이드에서 종목명을 누르면 영웅문S# 호가주문, (005930) 을 누르면 종목차트가 그 종목으로 바로 바뀐다(확인 창 없음). 화면만 바꾸고 주문은 안 낸다 — 주문 전에 영웅문 쪽 종목명을 본다. 반응이 없거나 오류 화면이면 키움이 주소를 바꾼 것 — 뒤로 가기 뒤 돋보기로. PC 에서는 누를 수 없다.'],   // 10/22 `세표영웅문링크` · `세표차트링크` (사용자 결정 A안 — 예시 글자 그대로)
     ['♡ · ♥ (등락률 옆)', '눌러서 그 종목을 고른다(♥) — 고른 종목은 제목 밑 \'관심\' 띠에 모인다. 다시 누르면 빠진다(♡). 대금 35위 밖 접힘 안 종목도 고를 수 있다. 사람이 고른 표시일 뿐 — 판정 · 채점 · 정렬 · 기록에 안 쓴다.'],   // 11/12 `세표관심` (사용자 승인 문구 그대로)
-    ['관심 n (제목 밑 띠)', '고른 순서대로 한 종목 두 줄 : 윗줄 ★·☆ · 섹터 이름표 · 종목명(카드와 같은 취소선 · 안드로이드면 누르면 영웅문 호가주문) · 등락률, 아랫줄 누적 · 1시간 · 10분 순위 · 거래대금 순위 칩 · 억 — 섹터 · 대금은 아래 카드와 같은 값. 지금 회차 세 표에 없는 종목은 한 줄 — 이름이 회색이고 \'이 회차 세 표 밖\'. 띠의 ♥ 를 누르면 빠진다. 날짜별로 PC(티마 \'계획\' 화면)와 호가창 탭 맨 위에 같이 보인다 — 다음 날은 빈 띠. PC 에 못 닿으면 이 폰에 두고 띠 머리에 \'PC 미반영 n\', 닿으면 저절로 맞춘다.'],
+    ['관심 n (제목 밑 띠)', '고른 순서대로 한 종목 두 줄 : 윗줄 ★·☆ · 섹터 이름표 · 종목명(카드와 같은 취소선 · 안드로이드면 누르면 영웅문 호가주문) · 등락률, 아랫줄 누적 · 1시간 · 10분 순위 · 거래대금 순위 칩 · 억 — 섹터 · 대금은 아래 카드와 같은 값. 지금 회차 세 표에 없는 종목은 한 줄 — 이름이 회색이고 \'이 회차 세 표 밖\'. 띠의 ♥ 를 누르면 빠진다. 날짜별로 티마 앱 캡처 위 \'관심\' 줄과 호가창 탭 맨 위에 같이 보인다 — 다음 날은 빈 띠. PC 에 못 닿으면 이 폰에 두고 띠 머리에 \'PC 미반영 n\', 닿으면 저절로 맞춘다.'],
     ['~~종목명~~ 취소선', '훑을 때 건너뛰라는 표시 — 셋 중 하나면 긋는다. ① 거래대금 35위 밖(100위 밖 포함) — 이 종목은 위 목록에서 빠져 아래 ▸ 대금 35위 밖 접힘 안에 그어진 채로 있다. 35 = 강의 당일주도주 검색식의 "거래대금 순위 상위 35"(대조표 C4). 대금 순위 값이 없으면(윗줄 · 둘째 줄 오른쪽이 빈 줄) 이 이유로는 긋지 않고 위에 둔다. ② 종목명에 레버리지. ③ 신규주 = 상장 30일 이내("신규주" 표시와 같은 목록, 섹터명과 무관) — 상장일을 모르는 종목은 긋지 않는다. 판정에 안 쓴다 — ★ · ☆ · 코드 · 오른쪽 숫자 · 둘째 줄부터는 그대로 둔다.'],   // 10/19 세표35숨김 (사용자 결정) : ① 은 접힘 안에서 보인다
     ['15위 안 n/m회차 (셋째 줄 오른쪽)', '09:00 칸부터 제목 회차 칸까지 자료가 있는 10분 칸 m 개 중 이 종목이 세 표 모두 15위 안이었던 칸 n 개. 15:20 카드 화면에 저녁 칸(15:30 ~ 20:00)이 온 뒤엔 그 저녁 칸도 m · n 에 합쳐 센다(저녁만 센 수는 펼친 그래프 밑 "저녁 15위 안 n/m회차"). 칸 =키움 10분 표의 기준 시각(09:00 · 09:10 … 15:20, 하루 39칸) — 수집 회차의 칸(09:05 회차 = 09:00 칸 · 10:00 ~ 14:00 정각 · 14:50 · 15:00 · 15:10 · 15:20)은 수집 회차 자료, 나머지 29칸은 따로 10분마다 받는 자료다. 자료가 없는 칸은 m 에 안 세고, 한 간격만 못 받은 칸은 m 에 세고 n 에 안 센다. 카드에 나오는 종목은 제목 회차에 세 표 모두 20위 안인 종목 그대로 — 칸 수만 15위로 센다(사용자가 정한 숫자). 누르면 그래프가 펼쳐진다(▸ → ▾). 10분 자료가 없는 날(11/11 까지)은 칸 대신 수집 회차(약 1시간)로 센다 — ▸ · 그래프 없음.'],   // 11/11 `세표10분`
     ['★ (이름 앞)', '15위 안 n/m회차 에서 n = m — 09:00 칸부터 제목 회차까지(저녁 칸이 온 뒤엔 저녁 칸까지) 자료가 있는 모든 10분 칸에서 세 표 모두 15위 안이었던 종목. 첫 칸뿐인 아침엔 15위 안 종목이 모두 붙고, 한 간격이라도 못 받은 칸이 있는 날은 아무도 안 붙는다(n/m 과 같은 뜻 — 칸 수 하한은 두지 않는다). 10분 자료가 없는 날은 칸 대신 수집 회차로 같은 뜻(n = m).'],   // 11/11 `세표10분`
@@ -1962,33 +1598,7 @@ const HELP_SEC = {
     ['[단기과열 예고] 점선 칩', '오늘 이 가격으로 마감하면 요건에 닿는다 — 뉴하트 1강 HTS 수식(단기과열적출 · 단기과열발동 · 투자경고예고)을 글자 그대로 키움 일봉(KRX 단독)에 넣어 계산. 오늘 봉 = 그 회차(14:50 · 15:00 · 15:10 · 15:20) 진행 값이라 마감 값과 다를 수 있다. 지난 종가는 정규장 15:30 종가로 되돌려 쓰지만 고가 · 저가 · 거래대금은 애프터마켓 체결이 섞인 값이다. 영웅문 HTS 일봉 화살표는 애프터마켓까지 든 종가로 그려서 가끔 하루 갈린다(10/13 대조 10종목 25거래일 중 3일 — 동양고속 10/8 예고 · 코셈 9/28 · 9/29). 같은 종류가 이미 지정이면(단기과열 → 단기과열 예고 · 발동, 투자경고 · 투자위험 → 투자경고 예고) 안 보인다. 우선주 · 일봉이 56일 안 되는 신규주는 계산하지 않는다(칩 없음).'],
     ['지정? · 요건? (회색 칩)', '모른다는 표시 — 칩이 없는 것(해당 없음)과 다르다. 지정? = 종목마스터가 오늘 것이 아님(07:30 갱신 실패) · 투자주의 칸이 없는 마스터 · 이 종목 계산 기록 없음. 요건? = 일봉을 못 받음 · 오늘 봉 없음 · 종가 되돌리기 실패 · 토큰 없음 · 시간 초과(이유 수는 제목 밑 줄).'],
     ['경고칩 줄 (제목 밑)', '14:50 · 15:00 · 15:10 · 15:20 수집 회차 끝에 계산한다(화면보다 약 2분 앞 값). "경고칩 hh:mm:ss 계산 · 마스터 m/d" = 그 회차 계산 시각과 쓴 종목마스터 날짜, 뒤의 불명 · 실패 · 시간초과 = 이 카드에 보이는 종목 중 회색 칩 수. "경고칩 없음 — 이 회차 계산 안 됨" = 그 회차 계산 파일이 없다 — 종목 줄에 칩이 없어도 해당 없음이 아니다. 15:20 카드는 줄 끝에 "· 호가 hh:mm:ss" — 호가 칩이 쓴 15:10 호가를 받은 시각. 관문6(사람 판단)을 돕는 표시일 뿐 판정 · 채점에 안 쓴다.'],
-    ['기준 없음', '세 간격 · 14위는 사용자 매수 습관이지 강의 기준이 아니다(강의 D7 은 30초 간격 유지, 5위 이내는 상따 문맥). 그래서 순위 값에 따른 기준선 · 색은 없다(굵은 숫자는 글자와 가르는 모양일 뿐, ★ 은 사용자 숫자 15 의 모든 칸, ☆ 은 빠진 칸 10% 미만 — 10분 자료가 없는 날은 한 회차 빠짐) — 14 는 사람이 눈으로 본다. 관문6(사람 판단)을 돕는 표시일 뿐 판정 · 채점에 안 쓴다.']],
-  // 12/1 `하락률탭` : 도움말 글은 초안(기록 D:\stock docs\하락률탭_기록.md '도움말 초안')
-  'drop.wait': [
-    ['대기', '계획 조건을 통과했고 매수 창 결과가 아직 안 채워진 종목 전부(계획을 걸었는지와 무관). 다음 거래일 09:00 뒤 회차부터 보이고, 그날 저녁 오후확인에서 결과를 채우면 여기서 빠져 아래 전체 목록으로 간다(화면에도 그때 바로).'],
-    ['오른쪽 숫자', 'N — 1차 매수 자리 = 고가라인 × (100 − N)%. 빨간 글자 = 강세장 방식(그 종목 시장의 15:00 지수가 20일선 위인 날)으로 잰 종목이고, 괄호 = 지금 방식이면 N.'],
-    ['차례', 'N 이 작은 것부터. 같으면 기록에 적힌 차례.'],
-    ['실시간 막대', '내 기기(Tailscale 이 켜진 폰 · PC)에서 이 탭을 보고 있으면 매수 창(NXT 08:00 ~ 08:15 · KRX 09:00 ~ 09:15) 동안 약 0.5초마다 찬다(1분봉으로 다시 맞춤). 막대 · 빨간 선은 아래 전체 목록과 같은 자(빨간 선 = 1차, 닿으면 2 · 3차도), 검은 선 = 지금 가격. 회색 = 아직 · 안 옴, 초록 = 닿음, 테두리만 = 칸 빠짐.'],
-    ['막대 옆 글', '시각 = 지금까지 가장 깊이 내려온 1분봉(첫 = 창 첫 1분). %p 남음 = 1차 자리까지. 닿음 = 그 자리까지 내려왔다는 것 — 실제 체결과 다르다. 못 받음 = 새 값을 못 받음(시각 = 마지막으로 받은 때 · 막대는 그때 값). 창이 끝난 값은 저녁에 채우는 결과와 같은 셈.'],
-    ['막대가 없으면', 'Tailscale 이 꺼졌거나 PC 서버에 못 닿을 때 — 종목 · 장 · N 만 보인다(09:00 뒤 회차부터).']],
-  'drop.hist': [
-    ['1차 자리', '매수 창 안 저가가 1차 매수 자리까지 몇 %p 남았나. 점선 아래는 1차 자리를 지나 더 내려간 것.'],
-    ['고가라인', '저가가 그때 고가라인에서 몇 % 내려왔나.'],
-    ['막대', '회색 = 안 옴 · 테두리만 = 칸 빠짐 · 초록 = 샀음. 오른쪽 숫자 = 그 칸 건수.']],
-  'drop.cal': [
-    ['칸', '날짜 = 매수하는 날. 큰 숫자 = 통과 종목 수, 산 n = 가상으로 산 종목 수. 빈칸 = 그날 실은 종목 없음.'],
-    ['주황', '그날 산 종목이 셋 이상. 동시 2종목 한도(U1)면 실제로는 다 못 산다 — 손익 합계에는 한도를 넣지 않았다.'],
-    ['누르면', '아래 전체 목록이 그날 것만 보인다. 다시 누르면 풀린다.']],
-  'drop.list': [
-    ['줄', '매수일 · 종목명 · 장 · N · 결과. 산 줄은 몇 차까지 샀나와 가상 손익(400만 원씩 · 세금 전).'],
-    ['실제', '계획으로 건 날의 그 종목 당일 실현손익(키움 · 세금 · 수수료 뒤 · 그날 그 종목의 다른 매매도 들어간다). 내 기기(Tailscale)에서만 보이고 공개 자료에는 없다. 그때 실제로 건 금액 · 방식이라 400만 가상과 다르다.'],
-    ['막대', '칠한 길이 = 고가라인에서 저가까지 내려온 거리. 빨간 선 = 매수 자리(산 줄은 1 · 2 · 3차, 안 산 줄은 1차), 파란 선 = 손절(N + 4%).'],
-    ['1차', '저가가 1차 매수 자리에서 얼마나 — − 는 남은 %p, + 는 지나서 더 내려간 %p.'],
-    ['고가라인 · 낮은 쪽', '저가가 그 봉의 고가라인 · 낮은 쪽(전날 15:30 종가와 20:00 가격 중 낮은 값)에서 몇 %. 낮은 쪽의 + 는 저가가 낮은 쪽보다 위라는 뜻.'],
-    ['시각 · 첫', '저가가 난 1분. 첫 = 매수 창 첫 1분.'],
-    ['안 옴 · 칸 빠짐', '안 옴 = 매수 창 15분 안에 1차 자리까지 안 내려옴. 칸 빠짐 = 장 시작 뒤 고가라인이 올라, 매수 세 칸이 모두 진입 조건 ②(칸 × 1.04 ≤ 낮은 쪽 · 강세장 × 1.02)를 어겨 빠진 적이 있음.'],
-    ['빨간 글자', '강세장 방식으로 잰 종목(그 종목 시장의 전날 15:00 지수가 20일선 위). N 뒤 괄호 = 지금 방식이면 N.'],
-    ['줄을 누르면', '산 종목 = 2분봉(고가라인에서 내려온 %) · 산 것 · 판 것 · 손익. 안 산 종목 = 거리 한 줄. 다시 누르면 접힌다.']]
+    ['기준 없음', '세 간격 · 14위는 사용자 매수 습관이지 강의 기준이 아니다(강의 D7 은 30초 간격 유지, 5위 이내는 상따 문맥). 그래서 순위 값에 따른 기준선 · 색은 없다(굵은 숫자는 글자와 가르는 모양일 뿐, ★ 은 사용자 숫자 15 의 모든 칸, ☆ 은 빠진 칸 10% 미만 — 10분 자료가 없는 날은 한 회차 빠짐) — 14 는 사람이 눈으로 본다. 관문6(사람 판단)을 돕는 표시일 뿐 판정 · 채점에 안 쓴다.']]
 };
 const HELP = {
   live: { title: '장중 탭', lead: '관찰 전용. 판정은 여기서 하지 않는다. 구역별 표시의 뜻은 각 제목 옆 ? 로.', groups: [
@@ -2007,27 +1617,7 @@ const HELP = {
       ['1억 · 합계', '1억 = 그 회차 10칸 중 1억 이상 칸 수. 합계 = 10칸 합(막대 높이는 그날 모든 종목 가운데 가장 큰 합계 기준). 종목 줄 오른쪽 "1억 이상 n / m칸" = 그날 그 종목이 든 회차(장중 · 저녁)를 모두 합친 수.'],
       ['15:20 · 1억', '15:20 회차는 종가 동시호가 중이라 매수 칸이 3칸뿐이어서 뺀다. 1억은 강의 숫자(C10 — 장중 탭 호가 1억 칩과 같은 표시).'],
       ['저녁', '11/20 부터 저녁 회차(16시 · 17시 · 18시 · 19시 · 20시 — 20시는 20:00 장 끝 잔량)마다 그 회차 저녁 조회순위 10분 표 종목의 호가(KRX · NXT 저녁장 통합)를 받아, 종목을 펼치면 장중 표 아래 "저녁" 표로 보인다 — 칸 · 색 · 1억 · 합계는 장중과 같은 꼴 · 같은 자. 저녁 표의 · = 그 회차엔 저녁 세 표에 없었음. 저녁에 한 번도 안 든 종목은 "저녁 · 기록 없음" 한 줄. 저녁에만 든 종목은 \'호가 기록 없음\'. 종목 줄 "1억 이상 n / m칸" 은 저녁 회차까지 합친다.'],
-      ['날짜 · 갱신', '날짜 줄은 장중 탭과 같다(고른 날을 두 탭이 같이 쓴다). 호가 기록은 10/19 부터. 장중엔 회차 갱신(09:12 ~ 15:12)마다 그날 회차가 늘어나고, 저녁엔 갱신(16:07 ~ 19:07 · 20:12)마다 저녁 칸이 늘어난다.']]]] },
-  // 11/23 `실시간탭` 회차 3 : 도움말 글은 초안(기록 D:\stock docs\호가금액_기록.md 18절)
-  rt: { title: '실시간 탭', lead: 'PC 의 호가 금액 화면(hoga-live)을 이 탭 안에 그대로 띄운다 — 고른 한 종목의 매도 · 매수 10호가와 칸마다 걸린 돈. 보기만 — 판정 · 채점 · 표본과 무관하다.', groups: [
-    ['읽기', [
-      ['창 시간', 'NXT 가능 종목 08:00 ~ 08:45 · KRX 전용 09:00 ~ 09:45 에만 키움에 붙어 호가가 움직인다. 그 밖은 "시간 밖".'],   // 12/7 `호가보유손익` : 30분 → 45분
-      ['내 보유 · 평가손익', '고른 종목을 갖고 있으면 종목 이름 아래 카드에 평가손익(원) · 손익률 · 수량 · 평단 · 평가금액. 수량은 F존 회차가 5초마다 읽은 잔고, 평단은 그 회차의 체결 기록으로 셈(F존 회차와 같은 식), 손익은 지금 현재가로 — 수수료 · 세금 빼기 전이라 HTS 평가손익보다 그만큼 좋게 보인다. F존 회차가 다루는 종목(계획 · F존 쓰는 종베)만 — HTS 손 매수 종목은 안 보이고, 손 매수가 섞이면 평단을 안 셈. 이익 빨강 · 손실 파랑.'],
-      ['내 기기에서만', 'Tailscale(내 기기끼리만)로 PC 서버에 닿는다. 안 보이면 Tailscale 을 켜거나 아래 "새 창으로 열기".'],
-      ['다른 탭으로 가면', '화면을 내려 키움 연결이 끊긴다. 돌아오면 다시 붙는다.'],
-      ['대기', '키움에 붙는 중이면 "대기". 두 번째 앱키를 써서 F존 자동매수 · 수집 회차가 도는 동안에도 비켜 주지 않고 붙어 있다(11/23 두 키 실측 6/6).']]]] },
-  // 12/1 `하락률탭` : 도움말 글은 초안(기록 D:\stock docs\하락률탭_기록.md '도움말 초안')
-  drop: { title: '하락률 탭', lead: '계획 조건을 통과한 종목이 다음 거래일 매수 창에서 얼마나 내려왔나, 그 자리대로 샀다면 어떻게 됐나를 모은 기록. 가상 · 400만 원씩 · 세금 전. 조건을 고른 기간이라 N 을 새로 고르는 근거로 쓰지 않는다. 판정 · 채점 · 표본 · 계획 조건과 무관하다.', groups: [
-    ['읽기', [
-      ['기간 단추', '왼쪽 = 조건을 고른 기간(매수일 10/20 ~ 11/30), 오른쪽 = 12/1 매수일부터 매일 쌓는 기록. 둘은 섞지 않는다 — 누르면 요약 · 거리 · 달력 · 전체가 그 기간 값으로 바뀐다. 대기는 어느 기간이든 같다.'],
-      ['매수 창', 'NXT 되는 종목 08:00 ~ 08:15 · KRX 전용 09:00 ~ 09:15(개장이 늦는 날은 그만큼 뒤로). 이 탭의 저가 · 시각은 그 15분 안 값이다.'],
-      ['통과 · 하락 · 강세', '진입 조건 여섯을 통과해 최소 N 이 나온 종목 수. 강세 = 강세장 방식(그 종목 시장의 전날 15:00 지수가 20일선 위)으로 잰 종목, 하락 = 나머지(지금 방식).'],
-      ['샀음 · n일에 몰림', '매수 세 칸 중 하나라도 닿아 가상으로 산 종목 수 · 산 날 수. 종목마다 따로 세 칸 합쳐 400만 원까지 — 동시 2종목 한도는 넣지 않았다.'],
-      ['1차까지 1%p 안', '안 산 종목 가운데 저가가 1차 매수 자리까지 1%p 안으로 온 수.'],
-      ['저가가 창 첫 1분', '매수 창 첫 1분에 저가가 난 수 · 그 가운데 산 것.'],
-      ['손익', '산 종목마다 매수 · 매도 · 손절(N + 4%) · 정리(08:45 · 09:45) 규칙을 1분봉에 대 본 가상 손익의 합. 실제 체결이 아니다. 줄을 펼치면 세금 · 수수료 어림을 뺀 값도 있다.'],
-      ['안 싣는 종목', '내려온 폭이 N 을 넘었는데 칸이 먼저 빠져 안 산 종목(못 삼) · 1분봉을 못 구했거나 값이 어긋난 종목 — 건수에도 안 센다.'],
-      ['갱신', '결과는 매수일 저녁 오후확인(20:15 뒤)에서 채우고 화면에도 그때 바로 올린다(12/1 저녁부터). 대기는 다음 거래일 09:12 회차부터.']]]] }
+      ['날짜 · 갱신', '날짜 줄은 장중 탭과 같다(고른 날을 두 탭이 같이 쓴다). 호가 기록은 10/19 부터. 장중엔 회차 갱신(09:12 ~ 15:12)마다 그날 회차가 늘어나고, 저녁엔 갱신(16:07 ~ 19:07 · 20:12)마다 저녁 칸이 늘어난다.']]]] }
 };
 const HELP_COMMON = [
   ['하루 루틴 — 언제 무엇을 보나', [
@@ -2081,7 +1671,7 @@ applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dar
 const AL_FROM = '20260917';
 let DATES = [];
 let CUR = 'live';   // 10/8 사용자 요청 : 처음 열면 언제나 장중 탭 (옛 8-3 ① '판정 전이면 장중, 판정 뒤엔 마감' 을 대신함)
-const HERO = { drop: ['하락률', '계획 조건을 통과한 종목이 매수 창까지 내려온 거리'], live: ['장중', '매시 07분 갱신 · 저녁 20:12 까지'], hoga: ['호가창', '장중 회차마다 갱신 · 저녁 20:12 까지'], rt: ['실시간', 'NXT 08:00~08:45 · KRX 09:00~09:45'] };   // 12/7 `호가보유손익` : 30분 → 45분 (사용자 '보유 가능한 시간은 장 열리고 45분')   // 11/18 `저녁호가` : 15:12 까지 → 저녁 20:12 까지
+const HERO = { live: ['장중', '매시 07분 갱신 · 저녁 20:12 까지'], hoga: ['호가창', '장중 회차마다 갱신 · 저녁 20:12 까지'] };   // 12/11 `매매기능삭제` : 실시간 · 하락률 뺌   // 11/18 `저녁호가` : 15:12 까지 → 저녁 20:12 까지
 function setHero(tab) {
   document.getElementById('heroTitle').textContent = HERO[tab][0];
   document.getElementById('heroSub').textContent = HERO[tab][1];
@@ -2089,7 +1679,7 @@ function setHero(tab) {
 function renderDatebar(cur) {
   const bar = document.getElementById('datebar'); bar.innerHTML = '';
   if (!DATES.length) { bar.hidden = true; return; }
-  bar.hidden = CUR !== 'live' && CUR !== 'hoga';   // 실시간 · 하락률 탭에는 날짜 줄 없음 · 호가창 탭은 장중과 같은 날짜 줄 (11/17 `호가창탭`)
+  bar.hidden = false;   // 장중 · 호가창 탭이 같은 날짜 줄 (11/17 `호가창탭`) — 12/11 `매매기능삭제` : 날짜 줄 없던 실시간 · 하락률 탭을 지워 숨길 탭 없음
   const idx = DATES.indexOf(cur);
   const older = el('button', null, '◀'); older.setAttribute('aria-label', '이전 거래일');
   const newer = el('button', null, '▶'); newer.setAttribute('aria-label', '다음 거래일');
@@ -2123,25 +1713,7 @@ const HERO_TABS = HERO_EL.querySelector('.tabs');
 const STICK = document.getElementById('stick');
 STICK.firstElementChild.appendChild(HERO_TABS.cloneNode(true));
 
-const TAB_ORDER = ['live', 'hoga', 'rt', 'drop'];   // 12/1 `탭삭제` : 'pick' · 'review' 뺌   // 11/12 시계열숨김 : 'series' 뺌 · 11/16 `선별탭` : 밀면 장중 ↔ 선별 ↔ 복기 · 11/17 `호가창탭` : 장중 ↔ 호가창 ↔ 선별 · 11/23 `실시간탭` 회차 3 : 호가창 ↔ 실시간 ↔ 선별 · 12/1 `하락률탭` : 실시간 ↔ 하락률 ↔ 선별
-// 11/23 `실시간탭` 회차 3 : 호가 금액 실시간 화면(hoga-live)을 #rt 의 iframe 으로. 그 서버는 이 사이트(frameAncestor)만 끼울 수 있게 한다.
-const RT_URL = 'https://node.tail180b94.ts.net/hoga/';
-const RT_ORIGIN = 'https://node.tail180b94.ts.net';
-function rtSet(on) {
-  const f = document.getElementById('rtFrame'); if (!f) return;
-  const want = on ? RT_URL + '?theme=' + (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light') : 'about:blank';
-  if (f.getAttribute('src') !== want) f.setAttribute('src', want);
-}
-// 그 화면이 알려 주는 높이만 받는다 — 그 출처 · 그 iframe · {hl:'h', h:숫자} · 200 ~ 4000px
-window.addEventListener('message', e => {
-  if (e.origin !== RT_ORIGIN) return;
-  const f = document.getElementById('rtFrame'); if (!f || e.source !== f.contentWindow) return;
-  const d = e.data; if (!d || typeof d !== 'object' || d.hl !== 'h') return;
-  const h = Number(d.h); if (!Number.isFinite(h) || h < 200 || h > 4000) return;
-  f.style.height = Math.round(h) + 'px';
-});
-// 다크 단추(또는 폰 설정)로 모드가 바뀌면 실시간 탭이 보일 때만 새 모드로 다시 띄운다
-new MutationObserver(() => { if (CUR === 'rt') rtSet(true); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+const TAB_ORDER = ['live', 'hoga'];   // 12/11 `매매기능삭제` : 'rt' · 'drop' 뺌   // 12/1 `탭삭제` : 'pick' · 'review' 뺌   // 11/12 시계열숨김 : 'series' 뺌 · 11/16 `선별탭` : 밀면 장중 ↔ 선별 ↔ 복기 · 11/17 `호가창탭` : 장중 ↔ 호가창 ↔ 선별 · 11/23 `실시간탭` 회차 3 : 호가창 ↔ 실시간 ↔ 선별 · 12/1 `하락률탭` : 실시간 ↔ 하락률 ↔ 선별
 // how : 'stick' = 고정 막대에서 누름 / 'swipe' = 좌우로 밈 — 둘 다 새 탭의 처음이 막대 바로 아래에 오게
 function switchTab(tab, how) {
   CUR = tab;
@@ -2150,10 +1722,6 @@ function switchTab(tab, how) {
   setHero(CUR);
   if (HELP_OPEN) renderHelp(CUR);   // 8-3 ⑩ 도움말이 열려 있으면 새 탭 내용으로
   if (CUR === 'hoga') hcWant();   // 11/17 `호가창탭` : 호가창 탭이 보일 때 고른 날 호가 파일을 받는다
-  rtSet(CUR === 'rt');   // 11/23 `실시간탭` 회차 3 : 보이면 화면을 띄우고, 다른 탭이면 내린다(about:blank — 키움 연결이 끊긴다)
-  drLvGo();   // 12/1 `하락률실시간` : 하락률 탭이 보이면 대기 막대를 받기 시작, 떠나면 멈춤
-  const bar = document.getElementById('datebar');
-  if (bar.childElementCount) bar.hidden = CUR !== 'live' && CUR !== 'hoga';
   const top = HERO_EL.offsetHeight - STICK.offsetHeight;
   if (how === 'stick' || (how === 'swipe' && window.scrollY > top)) window.scrollTo(0, top);
   syncStick();
@@ -2207,8 +1775,6 @@ async function loadAll() {
   try { dates = arr((await getJson('data/dates.json')).dates); } catch (e) { }
   DATES = dates.map(String).filter(x => x >= AL_FROM).sort().reverse();   // 9/28 `옛날짜빼기` : 9/16 이전(KRX 자)은 날짜 줄에 안 넣는다
   loadDate(viewing && DATES.includes(viewing) ? viewing : null, DATES);
-  try { renderDrop(await getJson('data/drop.json')); }   // 12/1 `하락률탭` : pages-export v3.16. 없거나 틀린 파일이면 이 탭만 글 한 줄
-  catch (e) { const b = document.getElementById('drop'); b.innerHTML = ''; add(b, el('div', 'empty', '하락률 자료를 못 불러왔습니다 : ' + e.message)); }
 }
 loadAll();
 // 9/13 : 홈 화면 앱(특히 아이폰)은 새로고침 버튼이 없어서, 5분 넘게 떠나 있다 돌아오면 자료를 다시 불러온다
