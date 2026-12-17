@@ -299,7 +299,7 @@ details summary{cursor:pointer;color:var(--sub);font-size:12px;padding:8px 0}
 .bk-sec{margin:0 -12px}
 .bk-frame{display:block;width:100%;height:0;border:0;background:transparent}
 .bk-note{padding:24px 12px;text-align:center;color:var(--sub);font-size:13px;line-height:1.6}
-/* 12/17 `평단탭` (사용자 결정 — 배치 예시 승인) : 네 번째 탭 '평단' = 분할매수 1 ~ 5차 평단 계산기(사용자 엑셀 표 그대로 — 매수가 · 수량만 넣고 나머지는 계산).
+/* 12/17 `평단탭` (사용자 결정 — 배치 예시 승인) : 네 번째 탭 '평단' = 분할매수 1 ~ 7차 평단 계산기(사용자 엑셀 표 그대로 — 매수가 · 수량만 넣고 나머지는 계산).
    계산 · 저장은 이 기기 브라우저 안(localStorage 'stock-report.avg')뿐 — 서버 · 공개 저장소로 안 간다. 판정 · 채점 · 기준 무관(익절 % 는 사용자 숫자) */
 #avg{max-width:460px;margin:0 auto}   /* 넓은 화면(860px 이상 · 본문 960)에서도 표는 다른 탭 왼쪽 열 폭 — 칸이 휑하게 늘지 않게, 가운데(사용자 요청 '한쪽으로 쏠리지 않게') */
 .avg-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 8px 10px;margin-bottom:10px;box-shadow:var(--shadow)}
@@ -1667,7 +1667,7 @@ const HELP = {
       ['처음 열 때만', '복기 탭을 처음 누를 때 화면을 받는다. 장중 · 호가창만 보면 복기 화면은 안 부른다.'],
       ['끌기 · 확대', '차트 위에서 옆으로 끌면 시간이 움직이고 두 손가락은 확대 · 축소 — 탭은 안 넘어간다(탭은 위 막대로). 위아래로 밀면 페이지가 내려간다. 날짜는 복기 화면 안의 ◀ ▶.']]]] },
   // 12/17 `평단탭`
-  avg: { title: '평단 탭', lead: '분할매수 1 ~ 5차 평단가 계산기 — 사용자 엑셀 표와 같은 식. 매수가 · 수량만 넣으면 나머지는 계산한다. 판정 · 채점 · 기준과 무관.', groups: [
+  avg: { title: '평단 탭', lead: '분할매수 1 ~ 7차 평단가 계산기 — 사용자 엑셀 표와 같은 식. 매수가 · 수량만 넣으면 나머지는 계산한다. 판정 · 채점 · 기준과 무관.', groups: [
     ['읽기', [
       ['저장', '이 기기 브라우저(localStorage)에만 남는다 — 폰과 노트북은 따로. 서버 · 공개 사이트로 보내지 않는다.'],
       ['비우기', '매수가 · 수량을 모두 지운다(확인 한 번). 익절 % 는 그대로.'],
@@ -1813,11 +1813,11 @@ window.addEventListener('message', e => {
   bkSendTheme();
 });
 new MutationObserver(bkSendTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-/* 12/17 `평단탭` (사용자 결정 — 배치 예시 승인) : 분할매수 1 ~ 5차 평단 계산기 — 사용자 엑셀 표(E 차수 · F 매수가 · G 매수간격 · H 수량 · I 매수금액 · J 누적 평단가 · K 익절가, K10 = 익절 %) 식 그대로.
+/* 12/17 `평단탭` (사용자 결정 — 배치 예시 승인) : 분할매수 1 ~ 7차 평단 계산기 — 사용자 엑셀 표(E 차수 · F 매수가 · G 매수간격 · H 수량 · I 매수금액 · J 누적 평단가 · K 익절가, K10 = 익절 %) 식 그대로.
    넣는 칸 = 매수가 · 수량 · 머리글 % 셋. 계산은 이 페이지 안에서만, 저장은 이 기기 localStorage(AVG_KEY) 하나 — fetch · 서버 주소 없음(공개 사이트 · 실제 매매 금액 공개 안 함).
    엑셀과 같은 뜻 : 간격 = IF(F="","",F/F앞−1) · 금액 = F×H(0 이면 -) · 평단 = IF(H="","",SUM(I)/SUM(H)) · 익절 = IF(J="","",J×(1+K10)). 엑셀의 #DIV/0!(앞 매수가 · 수량 합 0)은 빈칸 */
 const AVG_KEY = 'stock-report.avg';
-const AVG_N = 5;   // 차수 줄 수(엑셀 1 ~ 5차)
+const AVG_N = 7;   // 차수 줄 수 — 엑셀은 1 ~ 5차, 같은 날 사용자 요청 '분할매수 7차까지 늘려줘' 로 7. 옛 5칸 저장 값은 그대로 읽고 6 · 7차는 빈칸(avgLoad)
 const AVG_PCT0 = '2';   // 처음 익절 % (엑셀 K10 처음 값) — 사용자 숫자, 판정 기준 아님
 const AVG = { p: Array(AVG_N).fill(''), q: Array(AVG_N).fill(''), t: AVG_PCT0, cells: null };
 const avgWon = v => String(Math.round(Number(v.toPrecision(15)))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');   // 원 단위 반올림 · 천 단위 쉼표 — 엑셀처럼 유효숫자 15자리로 맞춘 뒤(소수 % 의 이진 오차로 ….5 가 ….4999… 가 되어 내려가지 않게)
@@ -1836,8 +1836,8 @@ function avgGapText(g) { if (g === null || !isFinite(g)) return ''; const s = (g
 function avgLoad() {
   let o = null; try { o = JSON.parse(localStorage.getItem(AVG_KEY) || 'null'); } catch (e) { o = null; }
   if (!o || typeof o !== 'object') return;
-  const five = x => Array.from({ length: AVG_N }, (_, i) => (Array.isArray(x) && typeof x[i] === 'string' ? x[i] : ''));
-  AVG.p = five(o.p); AVG.q = five(o.q); if (typeof o.t === 'string') AVG.t = o.t;
+  const fit = x => Array.from({ length: AVG_N }, (_, i) => (Array.isArray(x) && typeof x[i] === 'string' ? x[i] : ''));   // 칸 수가 달라도 앞에서부터 AVG_N 칸
+  AVG.p = fit(o.p); AVG.q = fit(o.q); if (typeof o.t === 'string') AVG.t = o.t;
 }
 function avgSave() { try { localStorage.setItem(AVG_KEY, JSON.stringify({ p: AVG.p, q: AVG.q, t: AVG.t })); } catch (e) { } }
 function avgShow() {   // 계산 칸만 다시 쓴다(넣는 칸은 그대로 — 글쇠 위치 유지)
@@ -1890,7 +1890,7 @@ function avgInit() {
   };
   const sc = add(el('div', 'avg-sc'), tb); sc.setAttribute('data-noswipe', '');
   add(card, sc, add(el('div', 'avg-ft'), el('span', null, '이 기기 브라우저에만 저장'), clr));
-  add(sec, labelWith('분할매수 1 ~ 5차', 'avg.tb'), card);
+  add(sec, labelWith(`분할매수 1 ~ ${AVG_N}차`, 'avg.tb'), card);
   avgShow();
 }
 avgInit();
