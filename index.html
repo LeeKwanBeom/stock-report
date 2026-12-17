@@ -314,7 +314,8 @@ details summary{cursor:pointer;color:var(--sub);font-size:12px;padding:8px 0}
 .avg-in{width:100%;box-sizing:border-box;margin:0;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;text-align:right;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:4px 3px}
 .avg-in:focus{outline:none;border-color:var(--brand)}
 .avg-pc{width:2.6em;padding:1px 2px;font-size:11.5px;font-weight:700;color:var(--wine)}
-@supports (field-sizing:content){.avg-in{field-sizing:content;width:auto;min-width:100%}.avg-pc{min-width:2.4em}}   /* 넣은 글자가 칸보다 길면 칸(열)이 늘어난다 — 안 되는 브라우저는 열 폭 그대로 */
+@supports (field-sizing:content){.avg-in{field-sizing:content;width:auto;min-width:100%}.avg-pc{min-width:2.4em}}
+@media (max-width:430px){.avg-card{padding:6px 4px 10px}.avg-tb th{padding:4px 1px 6px;font-size:11px}.avg-tb td{padding:5px 1px;font-size:12px}.avg-in{padding:4px 2px;font-size:12.5px}}   /* 12/17 `평단탭차수` : 8칸이 된 뒤 폰 폭(375px 계측)에서 엑셀 예시 크기가 4px 넘쳐 — 좁은 화면만 칸 여백 · 글자를 조금 줄임 */   /* 넣은 글자가 칸보다 길면 칸(열)이 늘어난다 — 안 되는 브라우저는 열 폭 그대로 */
 .avg-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:0 2px;font-size:11.5px;color:var(--sub)}
 .avg-clr{padding:5px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--wine);font:inherit;font-size:12px;cursor:pointer}
 </style>
@@ -1638,7 +1639,8 @@ const HELP_SEC = {
     ['매수간격', '이번 매수가 ÷ 앞 차수 매수가 − 1, 소수 둘째 자리 %. 1차와 매수가가 빈 줄은 빈칸.'],
     ['매수금액', '매수가 × 수량. 둘 중 하나가 비면 -.'],
     ['누적 평단가', '1차부터 이 차수까지 매수금액 합 ÷ 수량 합. 이 차수 수량이 비면 빈칸.'],
-    ['2% (머리글)', '그 줄 누적 평단가 × (1 + 이 %) = 익절가. 머리글 숫자를 눌러 바꾼다(처음 2). 호가 단위로 맞추지 않은 값이다.'],
+    ['누적 2% (머리글)', '그 줄 누적 평단가 × (1 + 이 %) = 누적 평단 기준 익절가. 머리글 숫자를 눌러 바꾼다(처음 2). 호가 단위로 맞추지 않은 값이다.'],
+    ['차수 2% (맨 오른쪽)', '그 차수 매수가 × (1 + 같은 %) = 그 차수 매수가 기준 익절가. 매수가가 빈 줄은 빈칸. % 는 왼쪽 누적 칸 머리글 숫자를 같이 쓴다.'],
     ['표시', '원 단위 반올림 · 천 단위 쉼표 — 계산은 소수 그대로.']]
 };
 const HELP = {
@@ -1819,7 +1821,7 @@ new MutationObserver(bkSendTheme).observe(document.documentElement, { attributes
 const AVG_KEY = 'stock-report.avg';
 const AVG_N = 7;   // 차수 줄 수 — 엑셀은 1 ~ 5차, 같은 날 사용자 요청 '분할매수 7차까지 늘려줘' 로 7. 옛 5칸 저장 값은 그대로 읽고 6 · 7차는 빈칸(avgLoad)
 const AVG_PCT0 = '2';   // 처음 익절 % (엑셀 K10 처음 값) — 사용자 숫자, 판정 기준 아님
-const AVG = { p: Array(AVG_N).fill(''), q: Array(AVG_N).fill(''), t: AVG_PCT0, cells: null };
+const AVG = { p: Array(AVG_N).fill(''), q: Array(AVG_N).fill(''), t: AVG_PCT0, cells: null, pc1: null };
 const avgWon = v => String(Math.round(Number(v.toPrecision(15)))).replace(/\B(?=(\d{3})+(?!\d))/g, ',');   // 원 단위 반올림 · 천 단위 쉼표 — 엑셀처럼 유효숫자 15자리로 맞춘 뒤(소수 % 의 이진 오차로 ….5 가 ….4999… 가 되어 내려가지 않게)
 function avgCalc(p, q, t) {   // 순수 함수 : 매수가 · 수량(글자 5개씩) · 익절 %(글자) → 줄마다 { gap, amt, avg, tp } — null = 빈칸
   const P = p.map(num), Q = q.map(num), T = num(t) === null ? 0 : num(t) / 100;
@@ -1829,7 +1831,7 @@ function avgCalc(p, q, t) {   // 순수 함수 : 매수가 · 수량(글자 5개
     sA += amt; sQ += Q[i] === null ? 0 : Q[i];
     const g = i > 0 && f !== null && P[i - 1] ? f / P[i - 1] - 1 : null;
     const a = Q[i] !== null && sQ ? sA / sQ : null;
-    return { gap: g, amt, avg: a, tp: a === null ? null : a * (1 + T) };
+    return { gap: g, amt, avg: a, tp: a === null ? null : a * (1 + T), tp1: f === null ? null : f * (1 + T) };   // tp1 = 그 차수 매수가 기준(12/17 `평단탭차수` — 엑셀이면 IF(F="","",F×(1+K10)))
   });
 }
 function avgGapText(g) { if (g === null || !isFinite(g)) return ''; const s = (g * 100).toFixed(2); return (s === '-0.00' ? '0.00' : s) + '%'; }
@@ -1847,7 +1849,9 @@ function avgShow() {   // 계산 칸만 다시 쓴다(넣는 칸은 그대로 �
     c.amt.textContent = r.amt && isFinite(r.amt) ? avgWon(r.amt) : '-';
     c.avg.textContent = r.avg === null || !isFinite(r.avg) ? '' : avgWon(r.avg);
     c.tp.textContent = r.tp === null || !isFinite(r.tp) ? '' : avgWon(r.tp);
+    c.tp1.textContent = r.tp1 === null || !isFinite(r.tp1) ? '' : avgWon(r.tp1);
   });
+  AVG.pc1.textContent = (num(AVG.t) === null ? '0' : String(AVG.t).trim()) + '%';   // 차수 칸 머리글 = 누적 칸과 같은 % (빈칸 · 숫자 아님 = 0, 계산과 같음)
 }
 function avgComma(s) {   // 칸을 떠날 때 : 숫자면 쉼표를 붙인 글자, 아니면 그대로
   const v = num(s); if (v === null) return String(s || '').trim();
@@ -1864,21 +1868,23 @@ function avgInit() {
   const sec = document.getElementById('avg'); sec.innerHTML = '';
   const card = el('div', 'avg-card'), tb = el('table', 'avg-tb'), hr = el('tr');
   const pct = avgInput('avg-pc', AVG.t, 'decimal', '익절 %', v => { AVG.t = v; });
-  const pth = add(el('th'), pct, document.createTextNode('%'));
+  const pth = add(el('th'), document.createTextNode('누적'), el('br'), pct, document.createTextNode('%'));
+  AVG.pc1 = el('span', null, '');
+  const pth1 = add(el('th'), document.createTextNode('차수'), el('br'), AVG.pc1);
   [['', ''], ['매수가'], ['매수', '간격'], ['수량'], ['매수', '금액'], ['누적', '평단가']].forEach(t => {
     const th = el('th'); t.forEach((s, k) => { if (k) th.appendChild(el('br')); th.appendChild(document.createTextNode(s)); }); hr.appendChild(th);
   });
-  hr.appendChild(pth);
-  const cg = el('colgroup'); ['', 'avg-cp', '', 'avg-cq', '', '', ''].forEach(c => cg.appendChild(el('col', c || null)));
+  hr.appendChild(pth); hr.appendChild(pth1);
+  const cg = el('colgroup'); ['', 'avg-cp', '', 'avg-cq', '', '', '', ''].forEach(c => cg.appendChild(el('col', c || null)));
   add(tb, cg, add(el('thead'), hr));
   const body = el('tbody'); AVG.cells = [];
   for (let i = 0; i < AVG_N; i++) {
-    const tr = el('tr'), c = { gap: el('td'), amt: el('td'), avg: el('td'), tp: el('td') };
+    const tr = el('tr'), c = { gap: el('td'), amt: el('td'), avg: el('td'), tp: el('td'), tp1: el('td') };
     const pi = avgInput('', AVG.p[i], 'numeric', `${i + 1}차 매수가`, v => { AVG.p[i] = v; });
     const qi = avgInput('', AVG.q[i], 'numeric', `${i + 1}차 수량`, v => { AVG.q[i] = v; });
     pi.addEventListener('change', () => { pi.value = avgComma(pi.value); AVG.p[i] = pi.value; avgSave(); });
     qi.addEventListener('change', () => { qi.value = avgComma(qi.value); AVG.q[i] = qi.value; avgSave(); });
-    add(tr, el('td', null, `${i + 1}차`), add(el('td'), pi), c.gap, add(el('td'), qi), c.amt, c.avg, c.tp);
+    add(tr, el('td', null, `${i + 1}차`), add(el('td'), pi), c.gap, add(el('td'), qi), c.amt, c.avg, c.tp, c.tp1);
     body.appendChild(tr); AVG.cells.push(c);
   }
   add(tb, body);
