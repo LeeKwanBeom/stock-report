@@ -1173,9 +1173,9 @@ function iq3Section(d, c2) {
           const iq3Hide = el('div', 'list');
           const fvBox = el('div', 'iq3-fv');
           const fvDraw = () => {
-            const v = fvGet(); fvMark(v); fvBox.innerHTML = ''; fvBox.hidden = !v.length;
-            if (!v.length) return;
-            const np = fsPend(fsGet(ymd));   // 11/18 `관심연동` : PC 에 아직 못 보낸 것(넣기 · 빼기) 수 — 있을 때만
+            const v = fvGet(), np = fsPend(fsGet(ymd));   // 11/18 `관심연동` : PC 에 아직 못 보낸 것(넣기 · 빼기) 수 — 있을 때만
+            fvMark(v); fvBox.innerHTML = ''; fvBox.hidden = !v.length && !np;   // 12/27 : 마지막 ♥ 를 뺀 것이 PC 에 못 갔을 때도 '관심 0 · PC 미반영 n' 을 보인다
+            if (fvBox.hidden) return;
             add(fvBox, el('div', 'iq3-fvh', `관심 ${v.length}` + (np ? ` · PC 미반영 ${np}` : '')));
             v.forEach(([c, n]) => {
               const f = fvInfo[c];
