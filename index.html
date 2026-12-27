@@ -327,25 +327,25 @@ html.sw-on,html.sw-on body{overflow:hidden;overscroll-behavior:none}   /* 감시
 <header class="hero">
   <div class="wrap">
     <div class="tabs">
-      <button data-tab="live" class="on">장중</button>
+      <button data-tab="live">장중</button>
       <button data-tab="hoga">호가창</button><!-- 11/17 `호가창탭` : 장중 바로 오른쪽 (.tabs 칸 수 repeat 4 · TAB_ORDER) -->
       <!-- 11/12 시계열숨김 (사용자 "시계열 탭 사용 안 함 · 추천대로 숨겨") : 탭 버튼만 뺐다 · 12/7 `조건검색끄기` (사용자 결정 "추천대로 전부") : 화면 코드(renderSeries · #series · 도움말 · .sg CSS)와 JSON 칸(condFlow · condTimes · inqFlow — pages-export v3.18)도 지움. 되살리기는 git(stock-report 13b75260) -->
       <!-- 12/11 `매매기능삭제` (사용자 결정) : 실시간 · 하락률 탭 지움 — #rt · #drop 섹션 · 그 CSS · JS · 도움말 (.tabs 칸 수 repeat 2 · TAB_ORDER) -->
-      <button data-tab="sw">감시</button><!-- 12/24 `종목감시` (사용자 결정 — 탭 자리 승인) : 호가창 오른쪽 · 종목 감시 화면 iframe(#sw) (.tabs 칸 수 repeat 5 · TAB_ORDER) -->
+      <button data-tab="sw" class="on">감시</button><!-- 12/24 `종목감시` (사용자 결정 — 탭 자리 승인) : 호가창 오른쪽 · 종목 감시 화면 iframe(#sw) (.tabs 칸 수 repeat 5 · TAB_ORDER) -->
       <button data-tab="bk">복기</button><!-- 12/11 `복기탭` (사용자 결정 — A안 · 배치 예시 승인) : 호가창 오른쪽 · 매매 복기 화면 iframe(#bk) (.tabs 칸 수 repeat 3 · TAB_ORDER) -->
       <button data-tab="avg">평단</button><!-- 12/17 `평단탭` (사용자 결정 — 배치 예시 승인) : 복기 오른쪽 · 분할매수 평단 계산기(#avg) (.tabs 칸 수 repeat 4 · TAB_ORDER) -->
     </div>
-    <div class="hrow"><h1 id="heroTitle">장중</h1><button class="hbtn" id="helpBtn" aria-label="이 탭 읽는 법" aria-expanded="false" aria-controls="help">?</button><a class="hd-tima" href="https://node.tail180b94.ts.net/" target="_blank" rel="noopener">티마 ↗</a><button class="thm-btn" id="themeBtn" type="button"><span class="thm-dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg>다크</span><span class="thm-lt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>밝게</span></button></div>
-    <div class="hsrow"><div class="hsub" id="heroSub">매시 07분 갱신 · 저녁 20:12 까지</div></div>
+    <div class="hrow"><h1 id="heroTitle">감시</h1><button class="hbtn" id="helpBtn" hidden aria-label="이 탭 읽는 법" aria-expanded="false" aria-controls="help">?</button><a class="hd-tima" href="https://node.tail180b94.ts.net/" target="_blank" rel="noopener">티마 ↗</a><button class="thm-btn" id="themeBtn" type="button"><span class="thm-dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg>다크</span><span class="thm-lt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>밝게</span></button></div>
+    <div class="hsrow"><div class="hsub" id="heroSub"></div></div>
   </div>
 </header>
 <div class="stick" id="stick" aria-hidden="true"><div class="wrap"></div></div>
 <div class="wrap">
   <div id="help" class="help" hidden></div>
   <div class="datebar" id="datebar" hidden></div>
-  <section id="live"><div class="empty">불러오는 중</div></section>
+  <section id="live" hidden><div class="empty">불러오는 중</div></section>
   <section id="hoga" hidden><div class="empty">불러오는 중</div></section>
-  <section id="sw" class="sw-sec" hidden><div class="bk-note" id="swNote">불러오는 중</div></section><!-- 12/24 `종목감시` : iframe 은 이 탭을 처음 열 때 swWant 가 만든다 -->
+  <section id="sw" class="sw-sec"><div class="bk-note" id="swNote">불러오는 중</div></section><!-- 12/24 `종목감시` : iframe 은 이 탭을 처음 열 때 swWant 가 만든다 · 12/28 `감시첫탭` : 처음 탭이라 페이지를 열자마자 -->
   <section id="avg" hidden></section><!-- 12/17 `평단탭` : 표는 avgInit 이 그린다(처음 한 번) -->
   <section id="bk" class="bk-sec" hidden><div class="bk-note" id="bkNote">불러오는 중</div></section><!-- 12/11 `복기탭` : iframe 은 이 탭을 처음 열 때 bkWant 가 글 위에 만든다 -->
 </div>
@@ -1733,7 +1733,7 @@ applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dar
 // 9/28 `옛날짜빼기` (사용자 결정) : 날짜 줄(DATES)은 이 날짜부터 — 9/17 합산전환, 거래대금 KRX+NXT 통합 자. 그 전(KRX 자)은 dates.json · 날짜 JSON 에 그대로 있고 날짜 줄에만 안 넣는다.
 const AL_FROM = '20260917';
 let DATES = [];
-let CUR = 'live';   // 10/8 사용자 요청 : 처음 열면 언제나 장중 탭 (옛 8-3 ① '판정 전이면 장중, 판정 뒤엔 마감' 을 대신함)
+let CUR = 'sw';   // 12/28 `감시첫탭` (사용자 요청) : 처음 열면 언제나 감시 탭 — 위 HTML 의 on · hidden · 머리 글도 같은 탭으로 두고, 맨 아래 switchTab(CUR) 이 화면을 받는다 (10/8 '언제나 장중 탭' 을 대신함)
 const HERO = { live: ['장중', '매시 07분 갱신 · 저녁 20:12 까지'], hoga: ['호가창', '장중 회차마다 갱신 · 저녁 20:12 까지'], sw: ['감시', ''], bk: ['복기', '평일 저녁 20:20 회차 뒤 갱신 · 내 기기에서만'], avg: ['평단', '분할매수 평단 계산 · 이 기기에만 저장'] };   // 12/17 `평단탭` : avg 더함   // 12/11 `복기탭` : bk 더함   // 12/11 `매매기능삭제` : 실시간 · 하락률 뺌   // 11/18 `저녁호가` : 15:12 까지 → 저녁 20:12 까지
 function setHero(tab) {
   document.getElementById('heroTitle').textContent = HERO[tab][0];
@@ -1767,7 +1767,7 @@ async function loadDate(ymd, dates) {
   try { renderLive(d); } catch (e) { add(document.getElementById('live'), el('div', 'empty', '장중 화면 오류 : ' + e.message)); }
   IX_D = d; pollIndexLive(true);   /* 9/17 지수5분 : 5분 회차 파일이 더 새 것이면 지수 그림만 바꾼다 (기다리지 않는다) */
   renderDatebar(String(d.date || ''));
-  setHero(CUR);   // 처음 탭은 CUR 기본값(장중) 하나로 — 자료를 다시 불러와도 탭은 안 바꾼다(탭 이동은 사용자 몫)
+  setHero(CUR);   // 처음 탭은 CUR 기본값(감시) 하나로 — 자료를 다시 불러와도 탭은 안 바꾼다(탭 이동은 사용자 몫)
   hcSet(String(d.date || ''), null);   // 11/17 `호가창탭` : 호가창 탭도 이 날짜(보이고 있으면 그날 파일을 받는다)
   fsWant(String(d.date || ''));   // 11/18 `관심연동` : 이 날짜 ♥ 를 PC 와 맞춤(기다리지 않는다 — 못 닿으면 폰 것 그대로)
 }
@@ -2033,6 +2033,7 @@ async function loadAll() {
   DATES = dates.map(String).filter(x => x >= AL_FROM).sort().reverse();   // 9/28 `옛날짜빼기` : 9/16 이전(KRX 자)은 날짜 줄에 안 넣는다
   loadDate(viewing && DATES.includes(viewing) ? viewing : null, DATES);
 }
+switchTab(CUR, null);   // 12/28 `감시첫탭` : 처음 탭(감시) 화면을 바로 받는다 — 장중 자료는 아래 loadAll 이 전처럼 같이 받아 둔다
 loadAll();
 // 9/13 : 홈 화면 앱(특히 아이폰)은 새로고침 버튼이 없어서, 5분 넘게 떠나 있다 돌아오면 자료를 다시 불러온다
 document.addEventListener('visibilitychange', () => {
