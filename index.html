@@ -321,6 +321,36 @@ details summary{cursor:pointer;color:var(--sub);font-size:12px;padding:8px 0}
 html.sw-on,html.sw-on body{overflow:hidden;overscroll-behavior:none}   /* 감시 탭 동안 바깥은 안 굴러감 · 당겨서 새로 고침 안 함 */
 .avg-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:0 2px;font-size:11.5px;color:var(--sub)}
 .avg-clr{padding:5px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--wine);font:inherit;font-size:12px;cursor:pointer}
+/* ===== 12/28 `세탭모양` (사용자 예시 확정) : 감시 · 복기 · 평단 탭을 감시 탭(stock-watch.html 겉모양)과 같은 색 · 글꼴로. 숨긴 장중 · 호가창 탭을 다시 켜면 그 탭은 옛 색 그대로(:has) ===== */
+html:not(:has(#live:not([hidden]),#hoga:not([hidden]))){--bg:#f1f3f6;--card:#fff;--card2:#f6f8fa;--line:#e4e8ee;--line2:#e4e8ee;--rule:#e4e8ee;--text:#11151c;--ink2:#39424f;--sub:#5f6978;--muted:#5f6978;--chip:#edf0f4;--chipInk:#39424f;--brand:#c1121f;--wine:#11151c;--wineFill:#c1121f;--hdG:linear-gradient(135deg,#7a0c17 0%,#c1121f 58%,#e5383b 100%);--roseDash:#c9d0da;--noteBg:#edf0f4;--noteLine:#edf0f4;--up:#d0162b;--down:#1f5fd6;--shadow:0 1px 2px rgba(17,21,28,.05),0 6px 18px rgba(17,21,28,.05)}
+html[data-theme="dark"]:not(:has(#live:not([hidden]),#hoga:not([hidden]))){--bg:#0f1216;--card:#181c22;--card2:#12161b;--line:#2a313b;--line2:#2a313b;--rule:#2a313b;--text:#eef1f5;--ink2:#c5cdd8;--sub:#97a2b1;--muted:#97a2b1;--chip:#232932;--chipInk:#c5cdd8;--brand:#d92f3a;--wine:#eef1f5;--wineFill:#d92f3a;--hdG:linear-gradient(135deg,#3e0710 0%,#7a0c17 58%,#a81c28 100%);--roseDash:#3d4754;--noteBg:#232932;--noteLine:#232932;--up:#ff6672;--down:#6ba3ff;--shadow:0 1px 2px rgba(0,0,0,.3)}
+html:not(:has(#live:not([hidden]),#hoga:not([hidden]))) .wrap:not(.hero .wrap,.stick .wrap){font-family:"Segoe UI Variable Text","Segoe UI","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+#avg{font-variant-numeric:tabular-nums}
+#avg .avg-card{border-color:transparent}
+#avg .avg-tb th{font-weight:400;color:var(--sub)}
+#avg .avg-tb td:first-child{font-weight:800;color:var(--text)}
+#avg .avg-tb tbody tr:nth-child(even) td{background:none}
+#avg .avg-in{border-radius:8px;font-weight:700}
+#avg .avg-in:focus{border-color:var(--text);background:var(--card)}
+#avg .avg-pc{color:var(--text)}
+#avg .avg-clr{height:30px;padding:0 13px;border-radius:999px;background:var(--card);color:var(--text);font-size:12.5px;font-weight:700}
+#avg .label{align-items:center;min-height:42px;margin:14px 0 0;padding:7px 13px;border-radius:16px 16px 0 0;background:var(--hdG);color:#fff;font-size:15px;letter-spacing:0}
+#avg .label::after{background:none}
+#avg .label .hq2{width:22px;height:22px;border-color:rgba(255,255,255,.6);background:rgba(0,0,0,.15);color:#fff;font-size:12px}
+#avg .label .hq2[aria-expanded="true"]{border-color:#fff;background:#fff;color:#7a0c17}
+#avg .avg-card{margin-bottom:20px;border-radius:0 0 16px 16px}
+#avg .help-inline{margin:0;border:0;border-radius:0}
+@media(max-width:430px){#avg .label,#avg .help-inline{margin-left:-8px;margin-right:-8px}}
+/* 머리 · 탭 줄 : 붉은색은 그대로 · 글꼴 · 둥근 탭 · 가는 테두리만 */
+html:not(:has(#live:not([hidden]),#hoga:not([hidden]))){--heroShadow:none}
+html:not(:has(#live:not([hidden]),#hoga:not([hidden]))) :is(.hero,.stick) .wrap{font-family:"Segoe UI Variable Text","Segoe UI","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+html:not(:has(#live:not([hidden]),#hoga:not([hidden]))) .tabs{padding:2px;border-radius:999px}
+html:not(:has(#live:not([hidden]),#hoga:not([hidden]))) .tabs button{border-radius:999px;color:rgba(255,255,255,.86);font-size:13px;font-weight:700}
+html:not(:has(#live:not([hidden]),#hoga:not([hidden]))) .tabs button.on{color:#7a0c17;box-shadow:none}
+html:not(:has(#live:not([hidden]),#hoga:not([hidden]))) .hero h1{letter-spacing:-.3px}
+html:not(:has(#live:not([hidden]),#hoga:not([hidden]))) :is(.hbtn,.thm-btn,.hd-tima){border-width:1px}
+html:not(:has(#live:not([hidden]),#hoga:not([hidden]))) :is(.hbtn:not([aria-expanded="true"]),.thm-btn,.hd-tima){border-color:rgba(255,255,255,.6)}
+html:not(:has(#live:not([hidden]),#hoga:not([hidden]))) .hsub{color:rgba(255,255,255,.86)}
 </style>
 </head>
 <body>
