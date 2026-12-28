@@ -1827,7 +1827,7 @@ function bkLoad() {   // iframe 에 화면을 (다시) 띄움 — 처음 열 때
   f.style.height = '0px'; n.textContent = '불러오는 중'; n.hidden = false;
   clearTimeout(BK.timer);
   BK.timer = setTimeout(() => { if (BK.state !== 'load') return; BK.state = 'fail'; n.textContent = '복기 화면을 못 열었습니다 — 내 기기에서만 열림 · 첫 화면은 TradeChart 첫 실행 뒤. 복기 탭을 다시 누르면 다시 받습니다.'; }, BK_WAIT);
-  f.setAttribute('src', BK_URL + '?theme=' + BK.theme);
+  f.setAttribute('src', BK_URL + '?theme=' + BK.theme + '&r=' + Date.now());   // 12/28 : 열 때마다 다른 주소 — 같은 주소면 브라우저가 옛 화면 파일을 한동안 다시 쓴다(내 PC 서버가 캐시 머리를 안 붙임)
 }
 function bkWant(on) {   // 복기 탭이 보일 때 — 처음이면 iframe 을 만들고, 못 열린 채면 다시 받는다
   if (!on) return;
@@ -1878,7 +1878,7 @@ function swLoad() {
   SW.state = 'load'; SW.theme = bkTheme(); n.textContent = '불러오는 중'; n.hidden = false;
   clearTimeout(SW.timer);
   SW.timer = setTimeout(() => { if (SW.state !== 'load') return; SW.state = 'fail'; n.textContent = SW_FAIL; }, SW_WAIT);
-  SW.f.setAttribute('src', SW_URL + '?theme=' + SW.theme);
+  SW.f.setAttribute('src', SW_URL + '?theme=' + SW.theme + '&r=' + Date.now());   // 까닭은 bkLoad 와 같음(12/28)
   swPlace();
 }
 function swWant(on) {
