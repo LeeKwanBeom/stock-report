@@ -77,7 +77,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 "Pretendard 
 /* 9/13 : 윗변은 폰 상태 표시줄 색(theme-color = --heroA) 한 색으로 시작해 아래로 대각선 그라데이션에 섞임 */
 .hero{color:#fff;background:linear-gradient(180deg,var(--heroA) calc(env(safe-area-inset-top, 0px) + 6px),var(--heroFade) calc(env(safe-area-inset-top, 0px) + 44px)),linear-gradient(135deg,var(--heroA) 0%,var(--heroB) 58%,var(--heroC) 100%);box-shadow:var(--heroShadow)}
 .hero .wrap{padding:calc(14px + env(safe-area-inset-top, 0px)) 18px 18px}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:rgba(0,0,0,.18);margin-bottom:18px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:rgba(0,0,0,.18);margin-bottom:18px}
 .tabs button{padding:6px 0;border:0;border-radius:9px;background:transparent;color:rgba(255,255,255,.72);font:inherit;font-size:12.5px;cursor:pointer}
 .tabs button.on{background:#fff;color:#7a0c17;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .tabs button:focus-visible{outline:2px solid #fff;outline-offset:1px}
@@ -327,8 +327,8 @@ html.sw-on,html.sw-on body{overflow:hidden;overscroll-behavior:none}   /* 감시
 <header class="hero">
   <div class="wrap">
     <div class="tabs">
-      <button data-tab="live">장중</button>
-      <!-- 12/28 `호가창탭숨김` (사용자 결정) : 호가창 단추 숨김 — 감시 탭 '시간별 호가' 표가 대신한다. #hoga 섹션 · drawHoga · 자료 파일(data/hoga)은 그대로. 되돌리기 = 이 자리에 단추(data-tab hoga · 글 호가창) + .tabs 칸 수 repeat 5 + TAB_ORDER 의 live 뒤에 hoga -->
+      <!-- 12/28 `장중탭숨김` (사용자 결정) : 장중 단추 숨김 — 지수는 감시 탭 맨 윗줄 단추로 옮김. #live 섹션 · renderLive · 자료 파일 · 날짜 줄은 그대로. 되돌리기 = 이 자리에 단추(data-tab live · 글 장중) + .tabs 칸 수 repeat 4 + TAB_ORDER 맨 앞에 live -->
+      <!-- 12/28 `호가창탭숨김` (사용자 결정) : 호가창 단추 숨김 — 감시 탭 '시간별 호가' 표가 대신한다. #hoga 섹션 · drawHoga · 자료 파일(data/hoga)은 그대로. 되돌리기 = 이 자리에 단추(data-tab hoga · 글 호가창) + .tabs 칸 수 하나 더 + TAB_ORDER 의 sw 앞에 hoga -->
       <!-- 11/12 시계열숨김 (사용자 "시계열 탭 사용 안 함 · 추천대로 숨겨") : 탭 버튼만 뺐다 · 12/7 `조건검색끄기` (사용자 결정 "추천대로 전부") : 화면 코드(renderSeries · #series · 도움말 · .sg CSS)와 JSON 칸(condFlow · condTimes · inqFlow — pages-export v3.18)도 지움. 되살리기는 git(stock-report 13b75260) -->
       <!-- 12/11 `매매기능삭제` (사용자 결정) : 실시간 · 하락률 탭 지움 — #rt · #drop 섹션 · 그 CSS · JS · 도움말 (.tabs 칸 수 repeat 2 · TAB_ORDER) -->
       <button data-tab="sw" class="on">감시</button><!-- 12/24 `종목감시` (사용자 결정 — 탭 자리 승인) : 호가창 오른쪽 · 종목 감시 화면 iframe(#sw) (.tabs 칸 수 repeat 5 · TAB_ORDER) -->
@@ -1673,7 +1673,7 @@ const HELP = {
   bk: { title: '복기 탭', lead: 'PC 가 평일 저녁에 만드는 매매 복기 화면(체결 · 차트 · 회차 손익)을 이 탭 안에 띄운다. 보기만 — 판정 · 채점 · 표본과 무관하다.', groups: [
     ['읽기', [
       ['내 기기에서만', 'Tailscale(내 기기끼리만)로 PC 에 닿아 받는다. 금액 · 수량은 이 공개 사이트에 없고 PC 에서 바로 온다. 못 열리면 탭 안에 안내 한 줄 — Tailscale 을 켜고 복기 탭을 다시 누른다.'],
-      ['처음 열 때만', '복기 탭을 처음 누를 때 화면을 받는다. 장중만 보면 복기 화면은 안 부른다.'],
+      ['처음 열 때만', '복기 탭을 처음 누를 때 화면을 받는다. 그 전에는 복기 화면을 안 부른다.'],
       ['끌기 · 확대', '차트 위에서 옆으로 끌면 시간이 움직이고 두 손가락은 확대 · 축소 — 탭은 안 넘어간다(탭은 위 막대로). 위아래로 밀면 페이지가 내려간다. 날짜는 복기 화면 안의 ◀ ▶.']]]] },
   // 12/17 `평단탭`
   avg: { title: '평단 탭', lead: '분할매수 1 ~ 7차 평단가 계산기(종목 1 · 종목 2 두 표 — 값은 서로 따로) — 사용자 엑셀 표와 같은 식. 매수가 · 수량만 넣으면 나머지는 계산한다. 판정 · 채점 · 기준과 무관.', groups: [
@@ -1684,12 +1684,12 @@ const HELP = {
 };
 const HELP_COMMON = [
   ['하루 루틴 — 언제 무엇을 보나', [
-    ['09:10', '장중 탭. 맨 위 "지금 / 자료" 가 오늘 · 최근 회차인지(빨강 · 주황 없음) 확인. 모멘텀 · 조회순위는 보기만(M8).'],
-    ['지난 날짜', '날짜 줄 ◀ ▶ 또는 목록으로 — 9/17(통합 자) 부터.']]],
+    ['09:10', '감시 탭. 맨 윗줄 시계가 오늘 시각으로 흐르는지, 지수가 흐리지 않은지(묵은 값이 아닌지) 확인.'],
+    ['지난 날짜', '감시 탭은 맨 윗줄 ‹ 날짜 ›, 복기 탭은 그 화면 안의 ◀ ▶.']]],
   ['탭 고정 · 좌우 밀기 · 색', [
     ['탭 막대 고정', '조금이라도 스크롤하면 탭 막대가 맨 위에 붙는다. 거기서 탭을 누르면 새 탭의 처음이 막대 바로 아래에 온다.'],
-    ['좌우 밀기', '화면을 왼쪽으로 밀면 다음 탭, 오른쪽으로 밀면 이전 탭. 화면 가장자리는 폰의 뒤로 가기라 무시. 넓은 표(종목 순위표) 위에서는 표가 옆으로 스크롤된다. 지수 그림 위에서도 탭이 안 넘어간다(짚고 옆으로 끌면 값을 본다).'],
-    ['새로고침', '홈 화면 앱은 5분 넘게 떠나 있다 돌아오면 자료를 다시 불러온다. 맨 위 "지금" 시계는 1분마다 갱신. 장중 탭 지수 그림만 장중에 5분마다 새 봉으로 바뀐다.'],
+    ['좌우 밀기', '화면을 왼쪽으로 밀면 다음 탭, 오른쪽으로 밀면 이전 탭. 화면 가장자리는 폰의 뒤로 가기라 무시. 넓은 표(평단 탭) 위에서는 표가 옆으로 스크롤된다. 감시 · 복기 화면 위에서는 탭이 안 넘어간다(탭은 위 막대로).'],
+    ['새로고침', '홈 화면 앱은 5분 넘게 떠나 있다 돌아오면 자료를 다시 불러온다. 감시 탭은 스스로 계속 바뀐다.'],
     ['색', '빨강 = 상승 · 가속 · 대장 · 1위, 파랑 = 하락 · 감속(HTS 원색). 주황 = 주의(괴리 · 비고 · push 실패 · 오래된 자료). 크림슨 · 연분홍 배지 = 정보.']]]
 ];
 const HELP_FOOT = '뜻은 강의기준_대조표 번호(M 시장 · T 테마 · D 대장 · C 어종 · P 피뢰침 · E 진입 · S 매도 · U 계좌)로 잇는다. 기준 숫자는 대조표 · 판정 CSV 가 원본이라 여기에는 새로 적지 않는다.';
@@ -1777,7 +1777,7 @@ const HERO_TABS = HERO_EL.querySelector('.tabs');
 const STICK = document.getElementById('stick');
 STICK.firstElementChild.appendChild(HERO_TABS.cloneNode(true));
 
-const TAB_ORDER = ['live', 'sw', 'bk', 'avg'];   // 12/28 `호가창탭숨김` : 'hoga' 뺌(장중 ↔ 감시)   // 12/24 `종목감시` : 'sw' 더함(호가창 ↔ 감시 ↔ 복기)   // 12/17 `평단탭` : 'avg' 더함(복기 ↔ 평단)   // 12/11 `복기탭` : 'bk' 더함(호가창 ↔ 복기)   // 12/11 `매매기능삭제` : 'rt' · 'drop' 뺌   // 12/1 `탭삭제` : 'pick' · 'review' 뺌   // 11/12 시계열숨김 : 'series' 뺌 · 11/16 `선별탭` : 밀면 장중 ↔ 선별 ↔ 복기 · 11/17 `호가창탭` : 장중 ↔ 호가창 ↔ 선별 · 11/23 `실시간탭` 회차 3 : 호가창 ↔ 실시간 ↔ 선별 · 12/1 `하락률탭` : 실시간 ↔ 하락률 ↔ 선별
+const TAB_ORDER = ['sw', 'bk', 'avg'];   // 12/28 `장중탭숨김` : 'live' 뺌   // 12/28 `호가창탭숨김` : 'hoga' 뺌(장중 ↔ 감시)   // 12/24 `종목감시` : 'sw' 더함(호가창 ↔ 감시 ↔ 복기)   // 12/17 `평단탭` : 'avg' 더함(복기 ↔ 평단)   // 12/11 `복기탭` : 'bk' 더함(호가창 ↔ 복기)   // 12/11 `매매기능삭제` : 'rt' · 'drop' 뺌   // 12/1 `탭삭제` : 'pick' · 'review' 뺌   // 11/12 시계열숨김 : 'series' 뺌 · 11/16 `선별탭` : 밀면 장중 ↔ 선별 ↔ 복기 · 11/17 `호가창탭` : 장중 ↔ 호가창 ↔ 선별 · 11/23 `실시간탭` 회차 3 : 호가창 ↔ 실시간 ↔ 선별 · 12/1 `하락률탭` : 실시간 ↔ 하락률 ↔ 선별
 /* 12/11 `복기탭` (사용자 결정 — A안 · 배치 예시 승인) : PC 의 매매 복기 화면(trade-chart.html → 보기 폴더 D:\tima-view\trade · Tailscale Serve /trade/ · 내 기기끼리만)을 #bk 의 iframe 으로.
    iframe 은 복기 탭을 처음 열 때만 만든다(장중 · 호가창만 보면 그 주소를 안 부름) · 한 번 열면 다른 탭으로 가도 그대로 둔다(키움 연결 없는 정적 화면).
    높이 = 그 화면이 알려 주는 값({tc:'h', h}) — 그 출처 · 그 iframe 에서 온 것만. 알려 오기 전엔 높이 0 + '불러오는 중', BK_WAIT 안에 안 오면 안내 한 줄(내 기기가 아님 · 첫 실행 전 · Tailscale 꺼짐 — 늦게라도 오면 화면으로).
