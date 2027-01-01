@@ -77,7 +77,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 "Pretendard 
 /* 9/13 : 윗변은 폰 상태 표시줄 색(theme-color = --heroA) 한 색으로 시작해 아래로 대각선 그라데이션에 섞임 */
 .hero{color:#fff;background:linear-gradient(180deg,var(--heroA) calc(env(safe-area-inset-top, 0px) + 6px),var(--heroFade) calc(env(safe-area-inset-top, 0px) + 44px)),linear-gradient(135deg,var(--heroA) 0%,var(--heroB) 58%,var(--heroC) 100%);box-shadow:var(--heroShadow)}
 .hero .wrap{padding:calc(14px + env(safe-area-inset-top, 0px)) 18px 18px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:rgba(0,0,0,.18);margin-bottom:18px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:3px;border-radius:12px;background:rgba(0,0,0,.18);margin-bottom:18px}
 .tabs button{padding:6px 0;border:0;border-radius:9px;background:transparent;color:rgba(255,255,255,.72);font:inherit;font-size:12.5px;cursor:pointer}
 .tabs button.on{background:#fff;color:#7a0c17;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .tabs button:focus-visible{outline:2px solid #fff;outline-offset:1px}
@@ -341,6 +341,76 @@ html:not(:has(#live:not([hidden]),#hoga:not([hidden]))) .wrap:not(.hero .wrap,.s
 #avg .avg-card{margin-bottom:20px;border-radius:0 0 16px 16px}
 #avg .help-inline{margin:0;border:0;border-radius:0}
 @media(max-width:430px){#avg .label,#avg .help-inline{margin-left:-8px;margin-right:-8px}}
+/* ===== 1/1 `복리탭` (사용자 결정 — 배치 예시 승인) : 맨 끝 탭 '복리' = 복리 계획과 월말 실제 잔고. 제목 줄 · 카드 · 글꼴은 평단 탭(`세탭모양`)과 같게. 860px 부터 11칸 한 줄, 그 아래는 5칸(작은 값은 아랫줄 · 줄을 누르면 납입 · 수익률) ===== */
+#cmp{max-width:460px;margin:0 auto;font-variant-numeric:tabular-nums}
+#cmp [hidden]{display:none}
+#cmp .label{align-items:center;min-height:42px;margin:14px 0 0;padding:7px 13px;border-radius:16px 16px 0 0;background:var(--hdG);color:#fff;font-size:15px;letter-spacing:0}
+#cmp .label::after{background:none}
+#cmp .label .hq2{width:22px;height:22px;border-color:rgba(255,255,255,.6);background:rgba(0,0,0,.15);color:#fff;font-size:12px}
+#cmp .label .hq2[aria-expanded="true"]{border-color:#fff;background:#fff;color:#7a0c17}
+#cmp .help-inline{margin:0;border:0;border-radius:0}
+.cmp-card{background:var(--card);border-radius:0 0 16px 16px;padding:12px 13px;margin-bottom:20px;box-shadow:var(--shadow)}
+.cmp-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cmp-f{display:block;min-width:0;font-size:11.5px;color:var(--sub);white-space:nowrap}
+.cmp-box{display:flex;align-items:center;margin-top:3px;padding-right:9px;border:1px solid var(--line);border-radius:8px;background:var(--card2)}
+.cmp-box:focus-within{border-color:var(--text);background:var(--card)}
+.cmp-box input{flex:1;width:0;min-width:0;margin:0;padding:7px 5px 7px 8px;border:0;outline:none;background:none;color:var(--text);font:inherit;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.cmp-box span{font-size:12px}
+.cmp-box.cmp-bad,.cmp-in.cmp-bad{border-color:var(--warn);background:var(--warnBg)}
+.cmp-sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:13px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.cmp-sum>div:first-child{grid-column:1/-1}
+.cmp-sum dt{font-size:11.5px;color:var(--sub)}
+.cmp-sum dd{margin:0;font-size:16px;font-weight:800;line-height:1.3;letter-spacing:-.2px}
+.cmp-sum>div:first-child dd{font-size:25px;letter-spacing:-.6px;line-height:1.2}
+.cmp-sum small{display:block;font-size:11.5px;font-weight:400;letter-spacing:0;color:var(--sub)}
+.cmp-now{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--sub)}
+.cmp-now b{font-size:14.5px;color:var(--text)}
+.cmp-warn{margin:10px 0 0;padding:8px 11px;border-radius:10px;background:var(--warnBg);color:var(--warn);font-size:12.5px;line-height:1.5}
+.cmp-up{color:var(--up)}.cmp-dn{color:var(--down)}
+.cmp-bar{display:flex;flex-wrap:wrap;gap:6px}
+.cmp-btn{height:30px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.cmp-btn:disabled{opacity:.45;cursor:default}
+.cmp-msg{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:9px 0 0;padding:7px 11px;border-radius:10px;background:var(--chip);color:var(--chipInk);font-size:12.5px;line-height:1.5}
+.cmp-msg.cmp-bad{background:var(--warnBg);color:var(--warn)}
+.cmp-empty{margin:0;padding:22px 4px 14px;text-align:center;color:var(--sub);font-size:13px;line-height:1.6}
+.cmp-tb{width:100%;margin-top:8px;border-collapse:separate;border-spacing:0}
+.cmp-tb th{position:sticky;top:var(--cmpTop,0px);z-index:1;padding:5px 3px 6px;background:var(--card);border-bottom:1px solid var(--line);color:var(--sub);font-size:11px;font-weight:400;line-height:1.25;text-align:right;vertical-align:bottom;white-space:nowrap}
+.cmp-tb td{padding:5px 3px;border-bottom:1px solid var(--line);font-size:12.5px;line-height:1.3;text-align:right;white-space:nowrap}
+.cmp-tb th:first-child,.cmp-tb td:first-child{text-align:left}
+.cmp-tb tr:last-child td{border-bottom:0}
+.cmp-tb .cmp-yr td{background:var(--chip)}
+.cmp-tb small{display:block;margin-top:1px;font-size:10.5px;letter-spacing:-.03em;color:var(--sub);white-space:normal}
+.cmp-tb small span{white-space:nowrap}
+.cmp-end{font-weight:800}
+.cmp-in{width:58px;margin:0;padding:4px 5px;border:1px solid var(--line);border-radius:8px;background:var(--card2);color:var(--text);font:inherit;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.cmp-in:focus{outline:none;border-color:var(--text);background:var(--card)}
+.cmp-in.cmp-base{font-weight:400;color:var(--sub)}   /* 맨 위 값을 그대로 쓰는 칸 — 그 달만 고친 칸은 굵게 · 진한 테두리 */
+.cmp-in.cmp-own{border-color:var(--ink2);background:var(--card)}
+.cmp-m{display:block;margin:0;padding:0;border:0;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.cmp-m b{font-weight:800}
+.cmp-m b::after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 2px 5px;border:solid var(--sub);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.cmp-m[aria-expanded="true"] b::after{margin-bottom:-1px;transform:rotate(225deg)}
+.cmp-m .cmp-mine{display:block;color:var(--text);font-weight:700}
+.cmp-r{cursor:pointer}
+.cmp-r.cmp-open td{border-bottom-color:transparent}
+.cmp-d td{padding:0 3px 9px;color:var(--sub);font-size:12px}
+.cmp-d label{margin-right:14px}
+.cmp-d .cmp-in{width:74px;margin:0 3px 0 4px}
+.cmp-ft{margin:10px 0 0;font-size:11.5px;color:var(--sub)}
+@media (max-width:430px){#cmp .label,#cmp .help-inline,.cmp-card{margin-left:-8px;margin-right:-8px}.cmp-card{padding:12px 9px}.cmp-tb th,.cmp-tb td{padding-left:2px;padding-right:2px}}
+@media (min-width:860px){
+  #cmp{max-width:none}
+  .cmp-set{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  .cmp-sum{grid-template-columns:1.25fr 1fr 1fr;gap:16px}.cmp-sum>div:first-child{grid-column:auto}
+  .cmp-tb th,.cmp-tb td{padding-left:6px;padding-right:6px}
+  .cmp-tb th{font-size:11.5px}.cmp-tb td{font-size:13px}
+  .cmp-tb .cmp-ym{text-align:left}
+  .cmp-tb td:first-child{font-weight:800}
+  .cmp-tb .cmp-sep{border-left:1px solid var(--line)}
+  .cmp-tb .cmp-pct{margin-left:4px;font-size:11.5px;color:var(--sub)}
+  .cmp-in{width:66px;font-size:13px}.cmp-in.cmp-rt{width:48px}.cmp-in.cmp-ac{width:78px}
+}
+@media (min-width:860px) and (max-width:930px){.cmp-tb th,.cmp-tb td{padding-left:3px;padding-right:3px}.cmp-tb th{letter-spacing:-.03em}}
 /* 머리 · 탭 줄 : 붉은색은 그대로 · 글꼴 · 둥근 탭 · 가는 테두리만 */
 html:not(:has(#live:not([hidden]),#hoga:not([hidden]))){--heroShadow:none}
 html:not(:has(#live:not([hidden]),#hoga:not([hidden]))) :is(.hero,.stick) .wrap{font-family:"Segoe UI Variable Text","Segoe UI","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
@@ -364,6 +434,7 @@ html:not(:has(#live:not([hidden]),#hoga:not([hidden]))) .hsub{color:rgba(255,255
       <button data-tab="sw" class="on">감시</button><!-- 12/24 `종목감시` (사용자 결정 — 탭 자리 승인) : 호가창 오른쪽 · 종목 감시 화면 iframe(#sw) (.tabs 칸 수 repeat 5 · TAB_ORDER) -->
       <button data-tab="bk">복기</button><!-- 12/11 `복기탭` (사용자 결정 — A안 · 배치 예시 승인) : 호가창 오른쪽 · 매매 복기 화면 iframe(#bk) (.tabs 칸 수 repeat 3 · TAB_ORDER) -->
       <button data-tab="avg">평단</button><!-- 12/17 `평단탭` (사용자 결정 — 배치 예시 승인) : 복기 오른쪽 · 분할매수 평단 계산기(#avg) (.tabs 칸 수 repeat 4 · TAB_ORDER) -->
+      <button data-tab="cmp">복리</button><!-- 1/1 `복리탭` (사용자 결정 — 배치 예시 승인) : 맨 끝 · 복리 계획과 실제 잔고(#cmp) (.tabs 칸 수 repeat 4 · TAB_ORDER) -->
     </div>
     <div class="hrow"><h1 id="heroTitle">감시</h1><button class="hbtn" id="helpBtn" hidden aria-label="이 탭 읽는 법" aria-expanded="false" aria-controls="help">?</button><a class="hd-tima" href="https://node.tail180b94.ts.net/" target="_blank" rel="noopener">티마 ↗</a><button class="thm-btn" id="themeBtn" type="button"><span class="thm-dk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg>다크</span><span class="thm-lt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>밝게</span></button></div>
     <div class="hsrow"><div class="hsub" id="heroSub"></div></div>
@@ -377,6 +448,7 @@ html:not(:has(#live:not([hidden]),#hoga:not([hidden]))) .hsub{color:rgba(255,255
   <section id="hoga" hidden><div class="empty">불러오는 중</div></section>
   <section id="sw" class="sw-sec"><div class="bk-note" id="swNote">불러오는 중</div></section><!-- 12/24 `종목감시` : iframe 은 이 탭을 처음 열 때 swWant 가 만든다 · 12/28 `감시첫탭` : 처음 탭이라 페이지를 열자마자 -->
   <section id="avg" hidden></section><!-- 12/17 `평단탭` : 표는 avgInit 이 그린다(처음 한 번) -->
+  <section id="cmp" hidden></section><!-- 1/1 `복리탭` : 칸은 CMP.init 이 그린다(처음 한 번) -->
   <section id="bk" class="bk-sec" hidden><div class="bk-note" id="bkNote">불러오는 중</div></section><!-- 12/11 `복기탭` : iframe 은 이 탭을 처음 열 때 bkWant 가 글 위에 만든다 -->
 </div>
 <script>
@@ -1678,7 +1750,21 @@ const HELP_SEC = {
     ['평단 하락', '누적 평단가 ÷ 1차 매수가 − 1, 소수 둘째 자리 %. 1차 매수가나 이 차수 수량이 비면 빈칸.'],
     ['차수 2% (머리글)', '그 차수 매수가 × (1 + 이 %) = 그 차수 매수가 기준 익절가. 머리글 숫자를 눌러 바꾼다(처음 2). 호가 단위로 맞추지 않은 값이다. 매수가가 빈 줄은 빈칸.'],
     ['예상 손실 (맨 오른쪽)', '그 차수 매수가에 체결된 순간, 그때까지 산 전체 수량의 평가손익 = (그 차수 매수가 − 누적 평단가) × 누적 수량. 손실은 -, 평단보다 위에서 산 줄은 +. 수수료 · 세금은 빼지 않았다. 매수가나 수량이 빈 줄은 빈칸.'],
-    ['표시', '원 단위 반올림 · 천 단위 쉼표 — 계산은 소수 그대로.']]
+    ['표시', '원 단위 반올림 · 천 단위 쉼표 — 계산은 소수 그대로.']],
+  // 1/1 `복리탭`
+  'cmp.set': [
+    ['맨 위 값', '모든 달에 똑같이 쓰는 값. 시작 금액 · 납입은 만원으로 적는다. 끝에 원을 붙이면(10,000,000원) 원으로 읽는다.'],
+    ['매달 납입', '그달 초에 넣은 것으로 계산한다 — 넣은 달부터 수익이 붙는다. 중간부터 금액을 바꿀 때는 여기 말고 표에서 그 달부터 고친다(여기를 바꾸면 지난달 납입과 실제 수익까지 바뀐다).'],
+    ['하루 수익률', '산 금액 대비, 세금 · 수수료를 뺀 뒤 남는 수익률. 표의 필요 금액에만 쓴다.'],
+    ['아래 한 줄', '마지막으로 적은 실제 잔고에서 남은 달을 계획대로 갔을 때의 금액과, 처음 계획보다 얼마나 많고 적은지.']],
+  'cmp.tb': [
+    ['납입 · 수익률', '그 달만 다르면 그 달 칸을 고친다. 휴대폰은 그 달 줄을 누르면 펼쳐진다. 돈을 뺀 달은 납입에 - 로 적고, 비우면 맨 위 값으로 돌아간다.'],
+    ['계획 수익 · 계획 잔고', '(월초 잔고 + 납입) × 수익률, 그리고 그 셋을 더한 월말 금액. 실제 잔고를 적어도 바뀌지 않는다. 세금 · 수수료는 따로 빼지 않는다.'],
+    ['하루 계획 수익', '계획 수익 ÷ 20일(한 달 거래일). 장이 덜 열리는 달도 20일로 나눈다.'],
+    ['필요 금액', '하루 계획 수익 ÷ 맨 위 하루 수익률 — 그 수익률로 벌려면 사야 하는 금액. 수익이 0 이하인 달은 —.'],
+    ['실제 잔고', '월말의 현금 + 주식 평가금액(만원)을 적는 칸. 비우면 안 적은 달.'],
+    ['실제 수익', '이번 실제 잔고 − 앞 실제 잔고 − 그달 납입. % 는 앞 실제 잔고 + 납입 대비. 달을 건너뛰고 적으면 2개월 합처럼 나온다.'],
+    ['계획과 차이', '실제 잔고 − 계획 잔고. 빨강 = 계획보다 많음, 파랑 = 적음.']]
 };
 const HELP = {
   live: { title: '장중 탭', lead: '관찰 전용. 판정은 여기서 하지 않는다. 구역별 표시의 뜻은 각 제목 옆 ? 로.', groups: [
@@ -1710,7 +1796,13 @@ const HELP = {
     ['읽기', [
       ['저장', '이 기기 브라우저(localStorage)에만 남는다 — 폰과 노트북은 따로. 서버 · 공개 사이트로 보내지 않는다.'],
       ['비우기', '그 종목 표의 매수가 · 수량만 모두 지운다(확인 한 번) — 다른 종목 표는 그대로. 익절 % 는 그대로.'],
-      ['식', '칸마다 뜻은 표 제목 옆 ? 로.']]]] }
+      ['식', '칸마다 뜻은 표 제목 옆 ? 로.']]]] },
+  // 1/1 `복리탭`
+  cmp: { title: '복리 탭', lead: '한 달 수익률로 불어나는 계획과 월말 실제 잔고를 나란히 보는 계산기. 판정 · 채점 · 기준과 무관.', groups: [
+    ['읽기', [
+      ['저장', '이 기기 브라우저(localStorage)에만 남는다 — 폰과 PC 는 따로. 서버 · 공개 사이트로 보내지 않는다. 인터넷 기록을 지우면 같이 지워진다.'],
+      ['파일로 저장 · 불러오기', '적은 값을 파일 하나로 내려받고, 다른 기기에서 그 파일을 불러온다. 불러오면 지금 값이 파일 값으로 바뀐다 — 바로 뜨는 불러오기 전으로 단추로 되돌린다.'],
+      ['식', '칸마다 뜻은 제목 옆 ? 로.']]]] }
 };
 const HELP_COMMON = [
   ['하루 루틴 — 언제 무엇을 보나', [
@@ -1764,7 +1856,7 @@ applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dar
 const AL_FROM = '20260917';
 let DATES = [];
 let CUR = 'sw';   // 12/28 `감시첫탭` (사용자 요청) : 처음 열면 언제나 감시 탭 — 위 HTML 의 on · hidden · 머리 글도 같은 탭으로 두고, 맨 아래 switchTab(CUR) 이 화면을 받는다 (10/8 '언제나 장중 탭' 을 대신함)
-const HERO = { live: ['장중', '매시 07분 갱신 · 저녁 20:12 까지'], hoga: ['호가창', '장중 회차마다 갱신 · 저녁 20:12 까지'], sw: ['감시', ''], bk: ['복기', '평일 저녁 20:20 회차 뒤 갱신 · 내 기기에서만'], avg: ['평단', '분할매수 평단 계산 · 이 기기에만 저장'] };   // 12/17 `평단탭` : avg 더함   // 12/11 `복기탭` : bk 더함   // 12/11 `매매기능삭제` : 실시간 · 하락률 뺌   // 11/18 `저녁호가` : 15:12 까지 → 저녁 20:12 까지
+const HERO = { live: ['장중', '매시 07분 갱신 · 저녁 20:12 까지'], hoga: ['호가창', '장중 회차마다 갱신 · 저녁 20:12 까지'], sw: ['감시', ''], bk: ['복기', '평일 저녁 20:20 회차 뒤 갱신 · 내 기기에서만'], avg: ['평단', '분할매수 평단 계산 · 이 기기에만 저장'], cmp: ['복리', '복리 계획과 실제 잔고 · 이 기기에만 저장'] };   // 1/1 `복리탭` : cmp 더함   // 12/17 `평단탭` : avg 더함   // 12/11 `복기탭` : bk 더함   // 12/11 `매매기능삭제` : 실시간 · 하락률 뺌   // 11/18 `저녁호가` : 15:12 까지 → 저녁 20:12 까지
 function setHero(tab) {
   document.getElementById('heroTitle').textContent = HERO[tab][0];
   document.getElementById('heroSub').textContent = HERO[tab][1];
@@ -1773,7 +1865,7 @@ function setHero(tab) {
 function renderDatebar(cur) {
   const bar = document.getElementById('datebar'); bar.innerHTML = '';
   if (!DATES.length) { bar.hidden = true; return; }
-  bar.hidden = CUR === 'bk' || CUR === 'avg' || CUR === 'sw';   // 12/17 `평단탭` : 평단 탭도 날짜 줄 없음 · 장중 · 호가창 탭이 같은 날짜 줄 (11/17 `호가창탭`) — 12/11 `매매기능삭제` : 날짜 줄 없던 실시간 · 하락률 탭을 지워 숨길 탭 없음 · 12/11 `복기탭` : 복기 탭엔 날짜 줄 없음(날짜는 복기 화면 안 ◀ ▶)
+  bar.hidden = CUR === 'bk' || CUR === 'avg' || CUR === 'cmp' || CUR === 'sw';   // 12/17 `평단탭` : 평단 탭도 날짜 줄 없음 · 장중 · 호가창 탭이 같은 날짜 줄 (11/17 `호가창탭`) — 12/11 `매매기능삭제` : 날짜 줄 없던 실시간 · 하락률 탭을 지워 숨길 탭 없음 · 12/11 `복기탭` : 복기 탭엔 날짜 줄 없음(날짜는 복기 화면 안 ◀ ▶)
   const idx = DATES.indexOf(cur);
   const older = el('button', null, '◀'); older.setAttribute('aria-label', '이전 거래일');
   const newer = el('button', null, '▶'); newer.setAttribute('aria-label', '다음 거래일');
@@ -1807,7 +1899,7 @@ const HERO_TABS = HERO_EL.querySelector('.tabs');
 const STICK = document.getElementById('stick');
 STICK.firstElementChild.appendChild(HERO_TABS.cloneNode(true));
 
-const TAB_ORDER = ['sw', 'bk', 'avg'];   // 12/28 `장중탭숨김` : 'live' 뺌   // 12/28 `호가창탭숨김` : 'hoga' 뺌(장중 ↔ 감시)   // 12/24 `종목감시` : 'sw' 더함(호가창 ↔ 감시 ↔ 복기)   // 12/17 `평단탭` : 'avg' 더함(복기 ↔ 평단)   // 12/11 `복기탭` : 'bk' 더함(호가창 ↔ 복기)   // 12/11 `매매기능삭제` : 'rt' · 'drop' 뺌   // 12/1 `탭삭제` : 'pick' · 'review' 뺌   // 11/12 시계열숨김 : 'series' 뺌 · 11/16 `선별탭` : 밀면 장중 ↔ 선별 ↔ 복기 · 11/17 `호가창탭` : 장중 ↔ 호가창 ↔ 선별 · 11/23 `실시간탭` 회차 3 : 호가창 ↔ 실시간 ↔ 선별 · 12/1 `하락률탭` : 실시간 ↔ 하락률 ↔ 선별
+const TAB_ORDER = ['sw', 'bk', 'avg', 'cmp'];   // 1/1 `복리탭` : 'cmp' 더함(평단 ↔ 복리)   // 12/28 `장중탭숨김` : 'live' 뺌   // 12/28 `호가창탭숨김` : 'hoga' 뺌(장중 ↔ 감시)   // 12/24 `종목감시` : 'sw' 더함(호가창 ↔ 감시 ↔ 복기)   // 12/17 `평단탭` : 'avg' 더함(복기 ↔ 평단)   // 12/11 `복기탭` : 'bk' 더함(호가창 ↔ 복기)   // 12/11 `매매기능삭제` : 'rt' · 'drop' 뺌   // 12/1 `탭삭제` : 'pick' · 'review' 뺌   // 11/12 시계열숨김 : 'series' 뺌 · 11/16 `선별탭` : 밀면 장중 ↔ 선별 ↔ 복기 · 11/17 `호가창탭` : 장중 ↔ 호가창 ↔ 선별 · 11/23 `실시간탭` 회차 3 : 호가창 ↔ 실시간 ↔ 선별 · 12/1 `하락률탭` : 실시간 ↔ 하락률 ↔ 선별
 /* 12/11 `복기탭` (사용자 결정 — A안 · 배치 예시 승인) : PC 의 매매 복기 화면(trade-chart.html → 보기 폴더 D:\tima-view\trade · Tailscale Serve /trade/ · 내 기기끼리만)을 #bk 의 iframe 으로.
    iframe 은 복기 탭을 처음 열 때만 만든다(장중 · 호가창만 보면 그 주소를 안 부름) · 한 번 열면 다른 탭으로 가도 그대로 둔다(키움 연결 없는 정적 화면).
    높이 = 그 화면이 알려 주는 값({tc:'h', h}) — 그 출처 · 그 iframe 에서 온 것만. 알려 오기 전엔 높이 0 + '불러오는 중', BK_WAIT 안에 안 오면 안내 한 줄(내 기기가 아님 · 첫 실행 전 · Tailscale 꺼짐 — 늦게라도 오면 화면으로).
@@ -1997,6 +2089,206 @@ function avgInit() {
   });
 }
 avgInit();
+/* 1/1 `복리탭` (사용자 결정 — 배치 예시 승인) : 복리 계획 + 월말 실제 잔고. 넣는 칸 = 맨 위 조건 다섯 · 달마다 납입 · 수익률 · 실제 잔고, 나머지는 계산.
+   계산 · 저장은 이 기기 브라우저 안(localStorage 'stock-report.cmp')뿐 — fetch · 서버 주소 없음(공개 사이트 · 실제 금액 공개 안 함). 그래서 시작 금액 · 납입 처음 값도 코드에 안 적고 비워 둔다.
+   파일(복리계산_날짜.json)은 PC 의 D:\stock 복리계산.html 과 같은 꼴 — 서로 불러올 수 있다. 판정 · 채점 · 기준 무관(수익률 · 20일은 사용자 숫자) */
+const CMP = (() => {
+  const KEY = 'stock-report.cmp', APP = 'compound-calc', MAXM = 120;
+  const DAYS = 20;   // 한 달 거래일(사용자 숫자) — 하루 계획 수익 = 계획 수익 ÷ 20
+  const YM0 = [2027, 1];   // 1개월 = 27년 1월(사용자 지정)
+  const ym = i => { const m = YM0[1] - 1 + i; return `${(YM0[0] + Math.floor(m / 12)) % 100}년 ${m % 12 + 1}월`; };
+  const TOP = {   // 맨 위 조건 — day = 산 금액 대비 하루 수익률
+    start: v => v >= 0, rate: v => v >= -100 && v <= 1000,
+    months: v => Number.isInteger(v) && v >= 1 && v <= MAXM, monthly: () => true, day: v => v > 0 && v <= 100
+  };
+  // 꼴이 맞는 값만 받는다 — 지난번에 넣은 값 · 불러온 파일이 같은 길을 쓴다. c · r · a = 달마다 납입 · 수익률 · 월말 실제 잔고(번호 0 = 1개월)
+  function clean(o) {
+    const s = { start: null, rate: 10, months: 24, monthly: 0, day: 2, c: {}, r: {}, a: {} }, ok = { c: () => true, r: TOP.rate, a: v => v >= 0 }; o = o || {};
+    for (const k in TOP) if (Number.isFinite(o[k]) && TOP[k](o[k])) s[k] = o[k];
+    for (const k in ok) for (const i in o[k] || {}) if (/^\d+$/.test(i) && i < MAXM && Number.isFinite(o[k][i]) && ok[k](o[k][i])) s[k][i] = o[k][i];
+    return s;
+  }
+  // 계획 : 월초 잔고 + 납입 → 그 합에 그달 수익률 → 월말 잔고. 남은 금액보다 많이 빼려 하면 남은 만큼만 뺀다.
+  function calc(s) {
+    const out = []; let bal = s.start || 0, put = bal, added = 0, taken = 0;
+    for (let i = 0; i < s.months; i++) {
+      const want = i in s.c ? s.c[i] : s.monthly, rate = i in s.r ? s.r[i] : s.rate;
+      const c = Math.max(want, -bal), base = bal + c, gain = base * rate / 100;
+      const need = gain > 0 ? gain / DAYS / (s.day / 100) : null;   // 하루 계획 수익을 하루 수익률로 벌 때 사야 하는 금액
+      bal = base + gain; put += c; if (c > 0) added += c; else taken -= c;
+      out.push({ want, c, rate, gain, need, short: need !== null && need > base + 1e-6, end: bal });
+    }
+    return { rows: out, end: bal, put, added, taken, gain: bal - put };
+  }
+  // 실제 : 수익 = 이번 실제 잔고 − 앞 실제 잔고(없으면 시작 금액) − 그사이 납입. 사이 달을 비웠으면 span 달 치 합. end = 마지막 실제 잔고에서 남은 달을 계획대로 간 금액
+  function actual(s, rows) {
+    const out = []; let prev = s.start || 0, last = -1, sum = 0, end = null;
+    rows.forEach((x, i) => {
+      sum += x.want; if (!(i in s.a)) return;
+      const base = prev + sum, gain = s.a[i] - base, span = i - last;
+      out[i] = { gain, span, pct: span === 1 && base > 0 ? gain / base * 100 : null, diff: s.a[i] - x.end };
+      prev = s.a[i]; last = i; sum = 0;
+    });
+    if (last >= 0) { end = s.a[last]; for (const x of rows.slice(last + 1)) end = (end + Math.max(x.want, -end)) * (1 + x.rate / 100); }
+    return { rows: out, last, end };
+  }
+  const fmt = v => v.toLocaleString('ko-KR', { maximumFractionDigits: 4 });
+  function parse(t) {
+    const u = /\d\s*원\s*$/.test(t) ? 1e4 : 1;   // '10,834,000원' 처럼 원으로 적으면 만원으로 바꿔 받는다
+    t = String(t).replace(/[,\s만원%]/g, '').replace(/[−–]/g, '-');
+    return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) / u : null;
+  }
+  function won(v) {   // v = 만원
+    let n = Math.round(Math.abs(v)); const neg = v < 0 && n > 0 ? '−' : '', p = [];
+    const jo = Math.floor(n / 1e8); n -= jo * 1e8; const eok = Math.floor(n / 1e4); n -= eok * 1e4;
+    if (jo) p.push(fmt(jo) + '조'); if (eok) p.push(fmt(eok) + '억'); if (n && !jo || !p.length) p.push(fmt(n) + '만');
+    return neg + p.join(' ');
+  }
+  const sign = v => (Math.round(v) > 0 ? '+' : '') + won(v);
+  const daily = v => Math.abs(v) >= 1000 ? sign(v) : (v >= 0.05 ? '+' : v <= -0.05 ? '−' : '') + Math.abs(v).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '만';   // 하루치는 작아서 천원 자리까지
+  const pc = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.round(Math.abs(v) * 10) / 10) + '%';
+  const paint = (e, v, t) => { e.textContent = t; e.classList.toggle('cmp-up', Math.round(v) > 0); e.classList.toggle('cmp-dn', Math.round(v) < 0); };
+
+  const S = clean(null), WIDE = window.matchMedia('(min-width:860px)'), U = {};   // U = 한 번 만들고 다시 쓰는 칸들
+  let cells = [], openRow = -1;
+
+  function inp(cls, label) { const x = el('input', 'cmp-in' + (cls ? ' ' + cls : '')); x.type = 'text'; x.maxLength = 16; x.setAttribute('autocomplete', 'off'); x.setAttribute('aria-label', label); return x; }
+  function wire(x, i, k, base, ok) {
+    x.addEventListener('input', () => {
+      const blank = x.value.trim() === '';
+      if (blank && !base) { x.classList.remove('cmp-bad'); delete S[k][i]; show(); return; }   // 실제 잔고는 비우면 안 적은 달
+      const v = blank ? S[base] : parse(x.value), good = v !== null && ok(v);
+      x.classList.toggle('cmp-bad', !good); if (!good) return;
+      if (base && v === S[base]) delete S[k][i]; else S[k][i] = v;
+      show();
+    });
+    x.addEventListener('focus', () => x.select());
+    x.addEventListener('blur', () => { x.classList.remove('cmp-bad'); show(); });
+    x.addEventListener('keydown', e => {   // Enter · 위아래 = 같은 칸의 다음 · 앞 달
+      const d = e.key === 'Enter' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (!d || e.isComposing) return;
+      const n = cells[i + d]; if (n && (k === 'a' || WIDE.matches)) { e.preventDefault(); n[k + 'i'].focus(); }
+    });
+    return x;
+  }
+  const sp = cls => el('span', cls);
+  function build() {
+    const wide = WIDE.matches, tb = el('table', 'cmp-tb'), hr = el('tr'), body = el('tbody');
+    (wide ? ['개월', '연월', '납입(만원)', '수익률(%)', '계획 수익', '하루 계획 수익', '필요 금액', '계획 잔고', '실제 잔고(만원)', '실제 수익', '계획과 차이']
+      : ['개월', '계획 잔고|수익 · 하루', '필요 금액', '실제 잔고|만원 · 수익', '계획과|차이']).forEach(t => {
+      const th = el('th', t === '연월' ? 'cmp-ym' : t.startsWith('실제 잔고') ? 'cmp-sep' : null);
+      t.split('|').forEach((s, j) => { if (j) th.appendChild(el('br')); th.appendChild(document.createTextNode(s)); });
+      if (t === '필요 금액') U.needT = th;
+      hr.appendChild(th);
+    });
+    cells = [];
+    for (let i = 0; i < S.months; i++) {
+      const n = `${i + 1}개월`, tr = el('tr', (i + 1) % 12 ? '' : 'cmp-yr');
+      const c = { gain: sp(), day: sp(), need: sp(), end: sp('cmp-end'), aGain: sp(), pct: sp('cmp-pct'), diff: sp(), mine: null,
+        ci: wire(inp('', `${n} 납입 만원`), i, 'c', 'monthly', () => true), ri: wire(inp('cmp-rt', `${n} 수익률 %`), i, 'r', 'rate', TOP.rate), ai: wire(inp('cmp-ac', `${n} 실제 잔고 만원`), i, 'a', null, v => v >= 0) };
+      c.ai.setAttribute('inputmode', 'decimal'); c.ai.setAttribute('enterkeyhint', 'next');
+      const td = (...k) => add(el('td'), ...k), txt = s => document.createTextNode(s);
+      if (wide) {
+        const y = el('td', 'cmp-ym', ym(i)), a = td(c.ai); a.className = 'cmp-sep';
+        add(tr, el('td', null, String(i + 1)), y, td(c.ci), td(c.ri), td(c.gain), td(c.day), td(c.need), td(c.end), a, td(c.aGain, c.pct), td(c.diff));
+        body.appendChild(tr);
+      } else {
+        tr.classList.add('cmp-r'); c.mine = sp('cmp-mine');
+        const m = el('button', 'cmp-m'), d = el('tr', 'cmp-d' + ((i + 1) % 12 ? '' : ' cmp-yr')), dd = el('td'); m.type = 'button'; dd.colSpan = 5; d.hidden = true;
+        m.setAttribute('aria-label', `${n} ${ym(i)} 납입 · 수익률 고치기`); m.setAttribute('aria-expanded', 'false');
+        add(m, el('b', null, String(i + 1)), add(el('small'), el('span', null, ym(i)), c.mine));
+        add(tr, td(m), td(c.end, add(el('small'), c.gain, txt(' · '), add(sp(), txt('하루 '), c.day))), td(c.need), td(c.ai, add(el('small'), c.aGain, txt(' '), c.pct)), td(c.diff));
+        add(dd, add(el('label', null, '납입'), c.ci, txt('만원')), add(el('label', null, '수익률'), c.ri, txt('%'))); d.appendChild(dd);
+        c.open = on => { d.hidden = !on; tr.classList.toggle('cmp-open', on); m.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+        tr.addEventListener('click', e => { if (e.target.closest('input')) return; const on = d.hidden; if (openRow >= 0 && cells[openRow]) cells[openRow].open(false); openRow = on ? i : -1; c.open(on); });   // 한 번에 한 달만 펼침
+        add(body, tr, d);
+      }
+      cells.push(c);
+    }
+    add(tb, add(el('thead'), hr), body); U.tb.replaceWith(tb); U.tb = tb;
+    if (!wide && openRow >= 0 && cells[openRow]) cells[openRow].open(true); else openRow = -1;
+  }
+  function show() {
+    const none = S.start === null, act = document.activeElement;
+    for (const k in TOP) if (U[k] !== act) U[k].value = S[k] === null ? '' : fmt(S[k]);
+    U.sum.hidden = U.now.hidden = U.tb.hidden = none; U.empty.hidden = !none; U.save.disabled = none;
+    if (none) { U.warn.hidden = true; U.reset.disabled = true; return; }
+    const R = calc(S), A = actual(S, R.rows), over = [], lack = [];
+    const put = (x, v, own) => { if (x !== act) x.value = fmt(v); x.classList.toggle('cmp-own', own); x.classList.toggle('cmp-base', !own); };
+    R.rows.forEach((x, i) => {
+      const c = cells[i], a = A.rows[i]; put(c.ci, x.want, i in S.c); put(c.ri, x.rate, i in S.r);
+      c.end.textContent = won(x.end); paint(c.gain, x.gain, sign(x.gain)); paint(c.day, x.gain, daily(x.gain / DAYS));
+      c.need.textContent = x.need === null ? '—' : won(x.need); if (x.short) lack.push(i + 1); if (x.c !== x.want) over.push(i + 1);
+      if (c.ai !== act) c.ai.value = a ? fmt(S.a[i]) : '';
+      paint(c.aGain, a ? a.gain : 0, a ? sign(a.gain) : ''); paint(c.diff, a ? a.diff : 0, a ? sign(a.diff) : '');
+      c.pct.textContent = !a ? '' : a.span > 1 ? `${a.span}개월 합` : a.pct === null ? '' : pc(a.pct);
+      if (c.mine) c.mine.textContent = [i in S.c ? `납입 ${fmt(S.c[i])}` : '', i in S.r ? fmt(S.r[i]) + '%' : ''].filter(Boolean).join(' · ').replace(/-/g, '−');   // 접힌 줄에도 그 달만 고친 값이 보이게
+    });
+    U.needT.textContent = ''; if (WIDE.matches) U.needT.textContent = `필요 금액(${fmt(S.day)}%)`; else add(U.needT, document.createTextNode('필요 금액'), el('br'), document.createTextNode(`${fmt(S.day)}%`));
+    U.endT.textContent = `${S.months}개월 뒤 계획 잔고`; U.end.textContent = won(R.end) + '원';
+    const sm = (e, big, small) => { e.textContent = big; e.appendChild(el('small', null, small)); };
+    sm(U.put, won(R.put) + '원', `시작 ${won(S.start)} + 납입 ${won(R.added)}` + (R.taken > 0 ? ` − 뺀 돈 ${won(R.taken)}` : ''));
+    paint(U.gain, R.gain, ''); sm(U.gain, sign(R.gain) + '원', R.put > 0 ? `넣은 돈의 ${pc(R.gain / R.put * 100)}` : '넣은 돈보다 뺀 돈이 많아 %는 없음');
+    const left = S.months - 1 - A.last;
+    if (A.last < 0) U.now.textContent = `실제 잔고를 적으면, 거기서 남은 달을 계획대로 갔을 때 ${S.months}개월 뒤 금액이 여기 나옵니다.`;
+    else {
+      const d = sp(); paint(d, A.end - R.end, sign(A.end - R.end)); const b = el('b', null, won(A.end) + '원');
+      U.now.replaceChildren(...(left ? [`${ym(A.last)} 실제 잔고 ${won(S.a[A.last])}원에서 남은 ${left}개월을 계획대로 가면 `, b] : [`${ym(A.last)} 실제 잔고 `, b]), ' · 계획보다 ', d);
+    }
+    const list = a => `${a.slice(0, 5).join(' · ')}개월째${a.length > 5 ? ` 등 ${a.length}번은` : '는'}`, W = [];
+    if (over.length) W.push(`${list(over)} 남은 금액보다 많이 빼려고 해서, 남은 금액까지만 뺀 것으로 계산했습니다.`);
+    if (lack.length) W.push(`${list(lack)} 필요 금액이 그달 자금(월초 잔고 + 납입)보다 많습니다 — 하루 ${fmt(S.day)}%로는 계획 수익을 채울 수 없습니다.`);
+    U.warn.hidden = !W.length; U.warn.textContent = W.join(' ');
+    U.reset.disabled = !R.rows.some((x, i) => i in S.c || i in S.r);
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
+  }
+  function take(o) { Object.assign(S, clean(o)); openRow = -1; build(); show(); }
+  function say(t, undo) {   // undo = 불러오기 전 값(글자) · null = 잘못된 파일
+    const m = U.msg; m.hidden = false; m.classList.toggle('cmp-bad', undo === null); m.textContent = t; if (!undo) return;
+    const b = el('button', 'cmp-btn', '불러오기 전으로'); b.type = 'button';
+    b.onclick = () => { take(JSON.parse(undo)); say('불러오기 전 값으로 돌렸습니다.'); }; m.appendChild(b);
+  }
+  function save() {
+    const d = new Date(), p = n => String(n).padStart(2, '0'), day = `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`, a = el('a');
+    a.download = `복리계산_${day}.json`; a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: APP, saved: day, ...S }, null, 1)], { type: 'application/json' }));
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    say(`${a.download} 로 저장합니다 — 다운로드 폴더에서 확인하세요.`);
+  }
+  async function load(e) {
+    const f = e.target.files[0]; if (!f) return; let o = null;
+    try { o = JSON.parse(await f.text()); } catch (x) { }
+    e.target.value = '';
+    if (!o || o.app !== APP) { say(`${f.name} 은 복리 계산에서 저장한 파일이 아니라 불러오지 않았습니다.`, null); return; }
+    const before = JSON.stringify(S); take(o); say(`${f.name} 을 불러왔습니다 — 실제 잔고 ${Object.keys(S.a).length}달.`, before);
+  }
+  function init() {
+    const sec = document.getElementById('cmp'); sec.innerHTML = '';
+    const set = el('div', 'cmp-set');
+    [['start', '시작 금액', '만원'], ['rate', '한 달 수익률', '%'], ['months', '기간', '개월'], ['monthly', '매달 납입', '만원'], ['day', '하루 수익률(산 금액 대비)', '%']].forEach(([k, t, u]) => {
+      const x = U[k] = el('input'), box = add(el('span', 'cmp-box'), x, el('span', null, u)); x.type = 'text'; x.maxLength = 16; x.setAttribute('inputmode', 'decimal'); x.setAttribute('autocomplete', 'off');
+      x.addEventListener('input', () => {
+        const v = k === 'monthly' && x.value.trim() === '' ? 0 : parse(x.value), good = v !== null && TOP[k](v);
+        box.classList.toggle('cmp-bad', !good); if (!good) return;
+        S[k] = v; if (k === 'months') build(); show();
+      });
+      x.addEventListener('focus', () => x.select()); x.addEventListener('blur', () => { box.classList.remove('cmp-bad'); show(); });
+      set.appendChild(add(el('label', 'cmp-f', t), box));
+    });
+    const btn = (t, f) => { const b = el('button', 'cmp-btn', t); b.type = 'button'; b.onclick = f; return b; }, cell = (t, k) => { U[k] = el('dd'); const dt = el('dt', null, t); if (k === 'end') U.endT = dt; return add(el('div'), dt, U[k]); };
+    U.sum = add(el('dl', 'cmp-sum'), cell('', 'end'), cell('넣은 돈 합계', 'put'), cell('계획 수익', 'gain'));
+    U.now = el('p', 'cmp-now'); U.warn = el('p', 'cmp-warn'); U.msg = el('p', 'cmp-msg'); U.msg.hidden = true; U.msg.setAttribute('role', 'status');
+    const file = el('input'); file.type = 'file'; file.accept = '.json,application/json'; file.id = 'cmpFile'; file.hidden = true; file.onchange = load;
+    U.save = btn('파일로 저장', save); U.reset = btn('납입 · 수익률 되돌리기', () => { S.c = {}; S.r = {}; show(); });
+    U.empty = el('p', 'cmp-empty', '맨 위에 시작 금액을 넣으면 달마다 표가 나옵니다. 전에 저장한 파일이 있으면 불러오기를 누르세요.'); U.tb = el('table');
+    add(sec, labelWith('복리 계획', 'cmp.set'), add(el('div', 'cmp-card'), set, U.sum, U.now, U.warn),
+      labelWith('달마다 계획과 실제', 'cmp.tb'), add(el('div', 'cmp-card'), add(el('div', 'cmp-bar'), U.save, btn('불러오기', () => file.click()), U.reset, file), U.msg, U.empty, U.tb, el('p', 'cmp-ft', '이 기기 브라우저에만 저장')));
+    let kept = null; try { kept = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }   // 지난번에 넣은 값
+    take(kept);
+    WIDE.addEventListener('change', () => { build(); show(); });   // 폭이 860 을 넘나들 때만 다시 그림(값은 그대로)
+    const top = () => sec.style.setProperty('--cmpTop', STICK.offsetHeight + 'px'); window.addEventListener('resize', top); top();   // 머리글이 고정 탭 막대 바로 아래에 붙게
+  }
+  return { S, calc, actual, init };
+})();
+CMP.init();
 // how : 'stick' = 고정 막대에서 누름 / 'swipe' = 좌우로 밈 — 둘 다 새 탭의 처음이 막대 바로 아래에 오게
 function switchTab(tab, how) {
   CUR = tab;
@@ -2007,7 +2299,7 @@ function switchTab(tab, how) {
   if (CUR === 'hoga') hcWant();   // 11/17 `호가창탭` : 호가창 탭이 보일 때 고른 날 호가 파일을 받는다
   swWant(CUR === 'sw');   // 12/24 `종목감시` : 감시 탭이 보일 때 — 처음이면 iframe 을 만든다
   bkWant(CUR === 'bk');   // 12/11 `복기탭` : 복기 탭이 보일 때 — 처음이면 iframe 을 만든다
-  const bar = document.getElementById('datebar'); if (bar.childElementCount) bar.hidden = CUR === 'bk' || CUR === 'avg' || CUR === 'sw';   // 12/11 `복기탭` : 날짜 줄은 장중 · 호가창만 (12/17 `평단탭` 도 없음)
+  const bar = document.getElementById('datebar'); if (bar.childElementCount) bar.hidden = CUR === 'bk' || CUR === 'avg' || CUR === 'cmp' || CUR === 'sw';   // 12/11 `복기탭` : 날짜 줄은 장중 · 호가창만 (12/17 `평단탭` 도 없음)
   const top = HERO_EL.offsetHeight - STICK.offsetHeight;
   if (CUR === 'sw') window.scrollTo(0, 0);   // 12/24 `종목감시` : 감시 화면은 머리 바로 아래에 붙는다
   else if (how === 'stick' || (how === 'swipe' && window.scrollY > top)) window.scrollTo(0, top);
